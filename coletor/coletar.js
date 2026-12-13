@@ -69,7 +69,7 @@ function calcularScore(h, confianca) {
   return Math.max(0, Math.min(100, score));
 }
 
-// E-mail de abuso do dono do bloco de IP, pelo RDAP (registro público dos RIRs).
+// E-mail de abuso do dono do bloco de IP, pelo RDAP (registro público dos RIRs; a ARIN redireciona para o registro certo).
 async function buscarAbuso(hosts) {
   const achar = (entidades, papel) => {
     for (const e of entidades || []) {
@@ -83,12 +83,14 @@ async function buscarAbuso(hosts) {
     return '';
   };
   await emLotes(hosts, 4, async h => {
-    try {
-      const r = await fetch('https://rdap.org/ip/' + encodeURIComponent(h.ip), { signal: AbortSignal.timeout(15000), headers: { Accept: 'application/rdap+json' } });
-      if (!r.ok) return;
-      const dados = await r.json();
-      h.abuso = achar(dados.entities, 'abuse') || achar(dados.entities, 'technical') || '';
-    } catch { /* RDAP fora do ar: tenta na próxima coleta */ }
+    for (let tentativa = 0; tentativa < 2 && !h.abuso; tentativa++) {
+      try {
+        const r = await fetch('https://rdap.arin.net/registry/ip/' + encodeURIComponent(h.ip), { signal: AbortSignal.timeout(20000), headers: { Accept: 'application/rdap+json' } });
+        if (!r.ok) continue;
+        const dados = await r.json();
+        h.abuso = achar(dados.entities, 'abuse') || achar(dados.entities, 'technical') || '';
+      } catch { /* registro lento ou fora do ar: tenta de novo, depois só na próxima coleta */ }
+    }
   });
 }
 
