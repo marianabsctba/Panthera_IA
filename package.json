@@ -1,0 +1,15 @@
+{
+  "name": "panthera-ia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Console de inteligência de ameaças sobre agentes de IA ofensivos expostos na internet",
+  "license": "MIT",
+  "scripts": {
+    "servir": "node ferramentas/servir.js",
+    "coletar": "node coletor/coletar.js",
+    "conferir": "node coletor/coletar.js --so-conferir"
+  },
+  "dependencies": {
+    "maxmind": "5.1.1"
+  }
+}

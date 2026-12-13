@@ -1,0 +1,203 @@
+// Coleta da Panthera IA: busca candidatos, confere cada um, calcula score e grava a base.
+// Uso: node coletor/coletar.js [--so-conferir] [--agente NOME]
+//   --so-conferir  não consulta os buscadores; só reconfere o que já está na base
+//   --agente NOME  limita a um agente (útil para testar uma assinatura)
+'use strict';
+
+const fs = require('fs');
+const caminho = require('path');
+const { buscarCandidatos, fontesConfiguradas } = require('./fontes');
+const { buscarAbertas } = require('./fontes-abertas');
+const { conferir, enderecoPublico } = require('./conferir');
+const { abrirGeo } = require('./geo');
+const { gerarFeeds } = require('./feeds');
+
+const RAIZ = caminho.join(__dirname, '..');
+const ARQ_ASSINATURAS = caminho.join(__dirname, 'assinaturas.json');
+const ARQ_HOSTS = caminho.join(RAIZ, 'dados', 'hosts.json');
+const ARQ_AGENTES = caminho.join(RAIZ, 'dados', 'agentes.json');
+const ARQ_RELATOS = caminho.join(__dirname, 'relatos.txt');
+const CAMPOS = ['ip', 'dominio', 'agentes', 'conf', 'score', 'portas', 'pais', 'cidade', 'lat', 'lon', 'asn', 'provedor', 'primeiro', 'ultimo', 'fontes', 'sinais', 'tags', 'abuso', 'dias'];
+const DIAS_PARA_SAIR = 30;
+const NUNCA_LISTAR = new Set(fs.readFileSync(caminho.join(__dirname, 'nunca-listar.txt'), 'utf8').split(/\r?\n/).map(l => l.split('#')[0].trim()).filter(Boolean));
+// texto de fora (provedor, domínio, abuso) sai sem caracteres que possam virar marcação
+const limpar = (v, max = 300) => String(v ?? '').replace(/[<>"`\u0000-\u001f\u007f]/g, '').slice(0, max);
+const PARALELO = 16;
+const DIA = 86400000;
+
+// Provedores de CDN e borda: um IP deles é dividido por muita gente, então o score fica limitado.
+const CDN = /cloudflare|akamai|fastly|cloudfront|edgecast|stackpath|incapsula|imperva|sucuri|cdn77|bunny|gcore|vercel|netlify/i;
+
+const argumentos = process.argv.slice(2);
+const soConferir = argumentos.includes('--so-conferir');
+const filtroAgente = argumentos.includes('--agente') ? argumentos[argumentos.indexOf('--agente') + 1] : null;
+// datas de observação no horário de Brasília (UTC-3)
+const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+
+function lerJson(arquivo, padrao) {
+  try { return JSON.parse(fs.readFileSync(arquivo, 'utf8')); } catch { return padrao; }
+}
+
+function carregarBase() {
+  const bruto = lerJson(ARQ_HOSTS, { campos: CAMPOS, hosts: [] });
+  const i = Object.fromEntries(bruto.campos.map((c, k) => [c, k]));
+  const base = new Map();
+  for (const r of bruto.hosts) {
+    const h = Object.fromEntries(CAMPOS.map(c => [c, r[i[c]]]));
+    h.agentes = h.agentes ? h.agentes.split('|') : [];
+    h.sinais = h.sinais ? h.sinais.split('|') : [];
+    h.tags = h.tags ? h.tags.split('|') : [];
+    h.portas = h.portas ? String(h.portas).split(' ').map(Number) : [];
+    h.vistoPor = new Set();
+    h.dias = Number(h.dias) || 1;
+    base.set(h.ip, h);
+  }
+  return base;
+}
+
+// Score de 0 a 100: sinais da conferência (até 60), fontes independentes (até 25) e recência (até 15).
+function calcularScore(h, confianca) {
+  const peso = { alta: 1, media: 0.85, baixa: 0.65 }[confianca] || 0.65;
+  const sinais = h.confirmado ? 35 + Math.round(25 * Math.min(1, h.proporcao || 0)) : Math.min(30, h.sinais.length * 10);
+  const fontes = Math.min(25, (h.fontes || 0) * 10);
+  const dias = Math.max(0, (Date.parse(hoje) - Date.parse(h.ultimo)) / DIA);
+  const recencia = Math.round(15 * Math.pow(0.5, dias / 10));
+  let score = Math.round((sinais + fontes + recencia) * peso);
+  if (CDN.test(h.provedor || '')) score = Math.min(score, 25);
+  if (!h.confirmado) score = Math.min(score, 49);
+  return Math.max(0, Math.min(100, score));
+}
+
+// E-mail de abuso do dono do bloco de IP, pelo RDAP (registro público dos RIRs).
+async function buscarAbuso(hosts) {
+  const achar = (entidades, papel) => {
+    for (const e of entidades || []) {
+      if ((e.roles || []).includes(papel)) {
+        const email = ((e.vcardArray || [])[1] || []).find(v => v[0] === 'email');
+        if (email) return email[3];
+      }
+      const dentro = achar(e.entities, papel);
+      if (dentro) return dentro;
+    }
+    return '';
+  };
+  await emLotes(hosts, 4, async h => {
+    try {
+      const r = await fetch('https://rdap.org/ip/' + encodeURIComponent(h.ip), { signal: AbortSignal.timeout(15000), headers: { Accept: 'application/rdap+json' } });
+      if (!r.ok) return;
+      const dados = await r.json();
+      h.abuso = achar(dados.entities, 'abuse') || achar(dados.entities, 'technical') || '';
+    } catch { /* RDAP fora do ar: tenta na próxima coleta */ }
+  });
+}
+
+async function emLotes(itens, n, tarefa) {
+  let k = 0;
+  await Promise.all(Array.from({ length: n }, async () => { while (k < itens.length) await tarefa(itens[k++]); }));
+}
+
+async function principal() {
+  const assinaturas = lerJson(ARQ_ASSINATURAS, []).filter(a => !filtroAgente || a.nome === filtroAgente);
+  if (!assinaturas.length) throw new Error('nenhuma assinatura em coletor/assinaturas.json');
+  const porNome = new Map(assinaturas.map(a => [a.nome, a]));
+  const base = carregarBase();
+  const geo = await abrirGeo();
+  const fontes = fontesConfiguradas();
+  console.log(`${assinaturas.length} assinaturas, ${base.size} hosts na base, fontes: urlscan, certificados, github${fontes.length ? ', ' + fontes.join(', ') : ''}`);
+
+  // 1. candidatos: buscadores, relatos aprovados e o que já está na base
+  const candidatos = [];
+  if (!soConferir) {
+    for (const a of assinaturas) {
+      if (!a.certificados && a.slug && a.slug.length >= 6) a.certificados = [a.slug];
+      for (const c of await buscarAbertas(a)) candidatos.push({ ...c, agente: a.nome });
+      for (const c of await buscarCandidatos(a)) candidatos.push({ ...c, agente: a.nome });
+    }
+  }
+  for (const linha of (fs.existsSync(ARQ_RELATOS) ? fs.readFileSync(ARQ_RELATOS, 'utf8') : '').split(/\r?\n/)) {
+    const [ip, porta, agente] = linha.split('#')[0].trim().split(/\s+/);
+    if (ip && porNome.has(agente)) candidatos.push({ ip, porta: Number(porta) || 0, dominio: '', fonte: 'relato', agente });
+  }
+  for (const h of base.values()) {
+    for (const ag of h.agentes) if (porNome.has(ag)) candidatos.push({ ip: h.ip, porta: h.portas[0] || 0, dominio: h.dominio, fonte: 'base', agente: ag });
+  }
+
+  // agrupa por ip e agente, juntando as fontes que viram
+  const grupos = new Map();
+  for (const c of candidatos) {
+    if (!enderecoPublico(c.ip) || NUNCA_LISTAR.has(c.ip)) continue;
+    const k = c.ip + '|' + c.agente;
+    const g = grupos.get(k) || { ip: c.ip, agente: c.agente, portas: new Set(), dominio: '', fontes: new Set() };
+    if (c.porta) g.portas.add(c.porta);
+    if (c.dominio && !g.dominio) g.dominio = c.dominio;
+    if (c.fonte !== 'base') g.fontes.add(c.fonte);
+    grupos.set(k, g);
+  }
+  console.log(`${grupos.size} candidatos para conferir`);
+
+  // 2. conferência
+  let confirmados = 0, conferidos = 0;
+  await emLotes([...grupos.values()], PARALELO, async g => {
+    const assinatura = porNome.get(g.agente);
+    const r = await conferir({ ip: g.ip, porta: [...g.portas][0] || 0 }, assinatura);
+    conferidos++;
+    const atual = base.get(g.ip);
+    if (!r.ok && !g.fontes.size) return; // já estava na base e não respondeu: só envelhece
+    const h = atual || { ip: g.ip, dominio: '', agentes: [], portas: [], sinais: [], tags: [], primeiro: hoje, vistoPor: new Set(), fontes: 0 };
+    if (!h.agentes.includes(g.agente)) h.agentes.push(g.agente);
+    for (const p of g.portas) if (!h.portas.includes(p)) h.portas.push(p);
+    if (r.porta && !h.portas.includes(r.porta)) h.portas.push(r.porta);
+    if (g.dominio && !h.dominio) h.dominio = g.dominio;
+    for (const f of g.fontes) h.vistoPor.add(f);
+    h.fontes = Math.max(h.fontes || 0, h.vistoPor.size);
+    if (h.ultimo !== hoje) h.dias = (h.dias || 0) + 1;
+    h.ultimo = hoje;
+    h.confirmado = !!r.ok;
+    h.proporcao = r.proporcao || 0;
+    h.sinais = r.sinais || [];
+    h.tags = [...new Set([...(h.tags || []), assinatura.papel].filter(Boolean))];
+    if (r.ok) confirmados++;
+    base.set(g.ip, h);
+  });
+  console.log(`${conferidos} conferidos, ${confirmados} confirmados agora`);
+
+  // 3. contato de abuso do provedor (RDAP), só para quem ainda não tem
+  await buscarAbuso([...base.values()].filter(h => !h.abuso && h.ultimo === hoje).slice(0, 300));
+
+  // 4. localização, score e limpeza
+  const anteriores = new Set(carregarBase().keys());
+  const saida = [];
+  const final = [];
+  for (const h of base.values()) {
+    const dias = (Date.parse(hoje) - Date.parse(h.ultimo)) / DIA;
+    if (dias > DIAS_PARA_SAIR || NUNCA_LISTAR.has(h.ip)) continue;
+    if (h.confirmado === undefined) h.confirmado = h.conf === 'c';
+    Object.assign(h, Object.fromEntries(Object.entries(geo(h.ip)).filter(([, v]) => v !== '' && v != null && v !== 0)));
+    const confianca = (porNome.get(h.agentes[0]) || {}).confianca_da_assinatura;
+    h.score = calcularScore(h, confianca);
+    h.conf = h.score >= 50 ? 'c' : 'p';
+    h.ativo = (Date.parse(hoje) - Date.parse(h.ultimo)) / DIA < 7;
+    final.push(h);
+    saida.push(CAMPOS.map(c => {
+      const v = h[c];
+      if (c === 'portas') return (v || []).filter(p => Number.isInteger(p) && p > 0 && p < 65536).sort((a, b) => a - b).join(' ');
+      if (Array.isArray(v)) return limpar(v.map(x => limpar(x, 200)).join('|'), c === 'sinais' ? 2000 : 300);
+      if (['dominio', 'cidade', 'provedor', 'abuso'].includes(c)) return limpar(v);
+      return v ?? (c === 'lat' || c === 'lon' ? null : '');
+    }));
+  }
+  saida.sort((a, b) => String(b[13]).localeCompare(String(a[13])) || b[4] - a[4]);
+  const gerado = new Date().toISOString();
+  const atuais = new Set(final.map(h => h.ip));
+  const mudancas = { novos: [...atuais].filter(ip => !anteriores.has(ip)).length, sairam: [...anteriores].filter(ip => !atuais.has(ip)).length };
+  fs.writeFileSync(ARQ_HOSTS, JSON.stringify({ meta: { gerado, total: saida.length, versao: 1, mudancas }, campos: CAMPOS, hosts: saida }));
+  gerarFeeds(final.sort((a, b) => b.ultimo.localeCompare(a.ultimo) || b.score - a.score), gerado);
+  console.log(`desde a coleta anterior: ${mudancas.novos} novos, ${mudancas.sairam} saíram`);
+
+  // 5. ficha pública dos agentes (sem as consultas)
+  const fichas = lerJson(ARQ_ASSINATURAS, []).map(a => ({ nome: a.nome, slug: a.slug, papel: a.papel, descricao: a.descricao, repo: a.repo, portas: a.portas }));
+  fs.writeFileSync(ARQ_AGENTES, JSON.stringify(fichas, null, 1));
+  console.log(`base gravada: ${saida.length} hosts`);
+}
+
+principal().catch(erro => { console.error(erro.message); process.exit(1); });

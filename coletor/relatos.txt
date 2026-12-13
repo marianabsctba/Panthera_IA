@@ -1,0 +1,2 @@
+# Hosts de relatos aprovados, um por linha: IP PORTA AGENTE
+# O coletor confere cada um antes de entrar na base.

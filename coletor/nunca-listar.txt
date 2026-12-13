@@ -1,0 +1,25 @@
+# Endereços que nunca entram na base nem nos feeds, mesmo que uma assinatura bata.
+# Bloquear qualquer um deles derrubaria serviço essencial de quem usa os feeds.
+# Um por linha; comentários depois de #.
+
+# DNS públicos
+1.1.1.1
+1.0.0.1
+8.8.8.8
+8.8.4.4
+9.9.9.9
+149.112.112.112
+208.67.222.222
+208.67.220.220
+94.140.14.14
+94.140.15.15
+2606:4700:4700::1111
+2606:4700:4700::1001
+2001:4860:4860::8888
+2001:4860:4860::8844
+
+# GitHub Pages (onde o próprio site roda)
+185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153

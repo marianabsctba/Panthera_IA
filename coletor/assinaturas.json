@@ -1,0 +1,4628 @@
+[
+  {
+    "nome": "ARTEX",
+    "slug": "artex",
+    "repo": "https://github.com/BaaRai/ARTEX",
+    "licenca": "AGPL-3.0",
+    "descricao": "Sistema autônomo de pentest com agentes LLM, console Next.js servido por binário Go.",
+    "papel": "console",
+    "portas": [
+      8787,
+      8788
+    ],
+    "titulo": [
+      "ARTEX — Autonomous Penetration Testing Console"
+    ],
+    "favicon": {
+      "caminho": "/favicon.ico",
+      "mmh3": -576220750,
+      "md5": "cd3ebd16437d6d3963592f7365dd3980"
+    },
+    "strings": [
+      "Autonomous Penetration Testing Console",
+      "Console for the LLM-driven autonomous penetration testing system",
+      "LLM 驱动的自主渗透测试系统控制台",
+      "自主渗透测试控制台",
+      "artex_token",
+      "_next/static"
+    ],
+    "rotas": [
+      "/api/health",
+      "/api/ready",
+      "/api/auth/",
+      "/api/tasks/{id}/chat",
+      "/api/conversations/{id}",
+      "/api/exploration/findings/{id}/traffic",
+      "/api/target-gate/posture",
+      "/api/traffic/ingest"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"ARTEX\"",
+        "http.title:\"ARTEX\" port:8787",
+        "http.title:\"Autonomous Penetration Testing Console\"",
+        "http.title:\"Autonomous Penetration Testing Console\" port:8787",
+        "http.title:\"自主渗透测试控制台\"",
+        "http.title:\"自主渗透测试控制台\" port:8787",
+        "http.favicon.hash:-576220750",
+        "http.favicon.hash:81682008",
+        "http.html:\"Console for the LLM-driven autonomous penetration testing system\"",
+        "http.html:\"LLM 驱动的自主渗透测试系统控制台\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"ARTEX\"",
+        "services.http.response.html_title:\"ARTEX\" and services.port=8787",
+        "services.http.response.html_title:\"Autonomous Penetration Testing Console\"",
+        "services.http.response.html_title:\"Autonomous Penetration Testing Console\" and services.port=8787",
+        "services.http.response.html_title:\"自主渗透测试控制台\"",
+        "services.http.response.html_title:\"自主渗透测试控制台\" and services.port=8787",
+        "services.http.response.favicons.md5_hash:\"cd3ebd16437d6d3963592f7365dd3980\"",
+        "services.http.response.favicons.md5_hash:\"e14fa4f2f1f6dfdd606c7267877fb72e\"",
+        "services.http.response.body:\"Console for the LLM-driven autonomous penetration testing system\"",
+        "services.http.response.body:\"LLM 驱动的自主渗透测试系统控制台\""
+      ],
+      "netlas": [
+        "http.title:\"ARTEX\"",
+        "http.title:\"ARTEX\" AND port:8787",
+        "http.title:\"Autonomous Penetration Testing Console\"",
+        "http.title:\"Autonomous Penetration Testing Console\" AND port:8787",
+        "http.title:\"自主渗透测试控制台\"",
+        "http.title:\"自主渗透测试控制台\" AND port:8787",
+        "http.favicon.hash_sha256:8b567c0244f2dbee787165aea9c4ddabaaafb0fdb3b29899ac898c60a589856b",
+        "http.favicon.hash_sha256:c0dfdcdc8d00a81f9b6c4d7d0a3390bcfd8e979a2f32237c1a58c28cd9e9ba70",
+        "http.body:\"Console for the LLM-driven autonomous penetration testing system\"",
+        "http.body:\"LLM 驱动的自主渗透测试系统控制台\""
+      ],
+      "zoomeye": [
+        "title=\"ARTEX\"",
+        "title=\"ARTEX\" && port=8787",
+        "title=\"Autonomous Penetration Testing Console\"",
+        "title=\"Autonomous Penetration Testing Console\" && port=8787",
+        "title=\"自主渗透测试控制台\"",
+        "title=\"自主渗透测试控制台\" && port=8787",
+        "iconhash=\"-576220750\"",
+        "iconhash=\"81682008\"",
+        "http.body=\"Console for the LLM-driven autonomous penetration testing system\"",
+        "http.body=\"LLM 驱动的自主渗透测试系统控制台\""
+      ],
+      "criminalip": [
+        "title: \"ARTEX\"",
+        "title: \"ARTEX\" port: 8787",
+        "title: \"Autonomous Penetration Testing Console\"",
+        "title: \"Autonomous Penetration Testing Console\" port: 8787",
+        "title: \"自主渗透测试控制台\"",
+        "title: \"自主渗透测试控制台\" port: 8787"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "_next/static",
+        "Autonomous Penetration Testing Console"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "UI/API em 8787 e proxy de gravação sem autenticação em 8788 (loopback por padrão, 0.0.0.0 na imagem Docker). /api/health responde {\"ok\":true} sem token (com sessão inclui \"service\":\"artex\"). Login sempre com usuário ARTEX; token em localStorage/cookie artex_token. /icon.png atual: mmh3 81682008. Forks renomeados (FORANG, 月落, WSARTEX, ScopeWeaver, Pojun, AntiFox) mantêm o final do título em chinês ou a descrição; hashes históricos de favicon citados por terceiros (ThreatDefence): -1898746557, -1356779733, -397770841 (não recalculados aqui). Na confirmação, aceitar também '自主渗透测试控制台' ou 'LLM 驱动的自主渗透测试系统控制台' no lugar do título em inglês."
+  },
+  {
+    "nome": "CyberStrikeAI",
+    "slug": "cyberstrikeai",
+    "repo": "https://github.com/Sycun/CyberStrikeAI",
+    "licenca": "Apache-2.0",
+    "descricao": "Console Go de pentest com agentes de IA, que também gera implantes, sobe listeners de C2 e gerencia webshells.",
+    "papel": "c2",
+    "portas": [
+      8080
+    ],
+    "titulo": [
+      "CyberStrikeAI"
+    ],
+    "favicon": {
+      "caminho": "/static/favicon.ico",
+      "mmh3": -1349384020,
+      "md5": "7d794e98f48497b767fceb032ef28e3e"
+    },
+    "strings": [
+      "cyberstrike-theme",
+      "/static/site.webmanifest",
+      "/static/app/assets/",
+      "auth_token"
+    ],
+    "rotas": [
+      "/api/auth/login",
+      "/api/agent/stream",
+      "/api/multi-agent/stream",
+      "/api/terminal/ws",
+      "/api/terminal/run/stream",
+      "/api/webshell/exec"
+    ],
+    "tls_autoassinado": true,
+    "certificados": [
+      "cyberstrikeai",
+      "cyberstrike"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"CyberStrikeAI\"",
+        "http.title:\"CyberStrikeAI\" port:8080",
+        "http.favicon.hash:-1349384020",
+        "http.favicon.hash:-1149488178",
+        "http.html:\"cyberstrike-theme\"",
+        "ssl.cert.subject.cn:\"CyberStrikeAI\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"CyberStrikeAI\"",
+        "services.http.response.html_title:\"CyberStrikeAI\" and services.port=8080",
+        "services.http.response.favicons.md5_hash:\"7d794e98f48497b767fceb032ef28e3e\"",
+        "services.http.response.favicons.md5_hash:\"8675aef8c3ffdbe15bb2638291887954\"",
+        "services.http.response.body:\"cyberstrike-theme\"",
+        "services.tls.certificates.leaf_data.subject.common_name:\"CyberStrikeAI\""
+      ],
+      "netlas": [
+        "http.title:\"CyberStrikeAI\"",
+        "http.title:\"CyberStrikeAI\" AND port:8080",
+        "http.favicon.hash_sha256:483ddc84a99698971d21d4ac6eb6057fbedb575ab12d7cff51434b305665d4b7",
+        "http.favicon.hash_sha256:856389bf09dd8e0815a232a63d190a5608e65a176e50717abad73cceefa0226e",
+        "http.body:\"cyberstrike-theme\"",
+        "certificate.subject.common_name:\"CyberStrikeAI\""
+      ],
+      "zoomeye": [
+        "title=\"CyberStrikeAI\"",
+        "title=\"CyberStrikeAI\" && port=8080",
+        "iconhash=\"-1349384020\"",
+        "iconhash=\"-1149488178\"",
+        "http.body=\"cyberstrike-theme\"",
+        "ssl.cert.subject.cn=\"CyberStrikeAI\""
+      ],
+      "criminalip": [
+        "title: \"CyberStrikeAI\"",
+        "title: \"CyberStrikeAI\" port: 8080"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "<title>CyberStrikeAI",
+        "cyberstrike-theme"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Repositório original Ed1s0nZ/CyberStrikeAI (depois AIPentest/CyberStrikeAI) retorna 404 no GitHub; o código foi lido no fork mantido Sycun/CyberStrikeAI. HTTPS em 0.0.0.0:8080 com certificado autoassinado gerado na partida (CN=CyberStrikeAI, ECDSA P-256, SAN localhost/127.0.0.1, validade de 1 ano a partir do start). Cookie de sessão auth_token. Favicon antigo citado por terceiros: -1389405690 (não recalculado). /static/logo.png: mmh3 -1149488178 (hash que terceiros associam ao favicon de abr-jul/2026). Builds upstream recentes teriam a classe brand-wordmark__core na tela de login (não presente neste fork)."
+  },
+  {
+    "nome": "PentAGI",
+    "slug": "pentagi",
+    "repo": "https://github.com/vxcontrol/pentagi",
+    "licenca": "MIT",
+    "descricao": "Sistema de agentes autônomos (Go + React) que executam pentest em containers Kali por engajamento.",
+    "papel": "console",
+    "portas": [
+      8443,
+      8080
+    ],
+    "titulo": [
+      "PentAGI"
+    ],
+    "favicon": {
+      "caminho": "/favicon/favicon.ico",
+      "mmh3": -1596753120,
+      "md5": "d2fbb03231198e21b2e866363272a3d4"
+    },
+    "strings": [
+      "/favicon/favicon-96x96.png",
+      "/favicon/site.webmanifest",
+      "PentAGI"
+    ],
+    "rotas": [
+      "/api/v1/info",
+      "/api/v1/graphql/playground",
+      "/api/v1/swagger/index.html"
+    ],
+    "tls_autoassinado": true,
+    "certificados": [
+      "pentagi"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"PentAGI\"",
+        "http.title:\"PentAGI\" port:8443",
+        "http.favicon.hash:-1596753120",
+        "http.favicon.hash:1567951828",
+        "ssl.cert.issuer.cn:\"PentAGI CA\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"PentAGI\"",
+        "services.http.response.html_title:\"PentAGI\" and services.port=8443",
+        "services.http.response.favicons.md5_hash:\"d2fbb03231198e21b2e866363272a3d4\"",
+        "services.http.response.favicons.md5_hash:\"c7bf380529c43568d4bcad5e52c90c32\"",
+        "services.tls.certificates.leaf_data.issuer.common_name:\"PentAGI CA\""
+      ],
+      "netlas": [
+        "http.title:\"PentAGI\"",
+        "http.title:\"PentAGI\" AND port:8443",
+        "http.favicon.hash_sha256:ec0eb56172d3c3fd926c7cee40c36624aee63369f3fab227408b5575756232bb",
+        "http.favicon.hash_sha256:2a620e3c5f7b49dfc6f5278352607f7931f8c38ef9d4689908af65538dd95366",
+        "certificate.issuer.common_name:\"PentAGI CA\""
+      ],
+      "zoomeye": [
+        "title=\"PentAGI\"",
+        "title=\"PentAGI\" && port=8443",
+        "iconhash=\"-1596753120\"",
+        "iconhash=\"1567951828\"",
+        "ssl.cert.issuer.cn=\"PentAGI CA\""
+      ],
+      "criminalip": [
+        "title: \"PentAGI\"",
+        "title: \"PentAGI\" port: 8443"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/api/v1/info",
+      "deve_conter": [
+        "\"status\":\"success\"",
+        "\"type\":\"guest\"",
+        "\"providers\""
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Compose publica HTTPS em 127.0.0.1:8443 (PENTAGI_LISTEN_IP/PORT); binário isolado escuta HTTP 0.0.0.0:8080. Certificado gerado pelo entrypoint: emissor 'C=US, ST=NY, L=NY, O=PentAGI, OU=Project, CN=PentAGI CA', servidor CN=localhost O=PentAGI, SAN pentagi.local. /api/v1/info responde sem sessão. Confirmar em duas etapas: GET / com <title>PentAGI</title> e GET /api/v1/info com os campos acima (o JSON sozinho é genérico). /favicon/favicon-96x96.png mmh3 1567951828; favicon.svg -1149811074. Containers de trabalho expõem portas 28000-29999."
+  },
+  {
+    "nome": "DeepAudit",
+    "slug": "deepaudit",
+    "repo": "https://github.com/lintsinghua/DeepAudit",
+    "licenca": "AGPL-3.0",
+    "descricao": "Plataforma de auditoria de código com equipe de agentes de IA e verificação de PoC em sandbox.",
+    "papel": "exploracao",
+    "portas": [
+      3000,
+      8000
+    ],
+    "titulo": [
+      "DeepAudit"
+    ],
+    "favicon": {
+      "caminho": "/logo_deepaudit.png",
+      "mmh3": -757437337,
+      "md5": "c0e1513d2d79dda98209cde3885b5f47"
+    },
+    "strings": [
+      "Welcome to DeepAudit API",
+      "/logo_deepaudit.png"
+    ],
+    "rotas": [
+      "/",
+      "/health",
+      "/docs",
+      "/api/v1/"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "deepaudit"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"DeepAudit\"",
+        "http.title:\"DeepAudit\" port:3000",
+        "http.favicon.hash:-757437337",
+        "http.html:\"Welcome to DeepAudit API\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"DeepAudit\"",
+        "services.http.response.html_title:\"DeepAudit\" and services.port=3000",
+        "services.http.response.favicons.md5_hash:\"c0e1513d2d79dda98209cde3885b5f47\"",
+        "services.http.response.body:\"Welcome to DeepAudit API\""
+      ],
+      "netlas": [
+        "http.title:\"DeepAudit\"",
+        "http.title:\"DeepAudit\" AND port:3000",
+        "http.favicon.hash_sha256:63e81620181b1795051f40ef1c8bcd8e5e3f4df5fb1e22d60a31e251e352ad29",
+        "http.body:\"Welcome to DeepAudit API\""
+      ],
+      "zoomeye": [
+        "title=\"DeepAudit\"",
+        "title=\"DeepAudit\" && port=3000",
+        "iconhash=\"-757437337\"",
+        "http.body=\"Welcome to DeepAudit API\""
+      ],
+      "criminalip": [
+        "title: \"DeepAudit\"",
+        "title: \"DeepAudit\" port: 3000"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "<title>DeepAudit</title>",
+        "/logo_deepaudit.png"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "Console nginx na 3000 (3000:80) e API FastAPI na 8000. GET / na porta da API responde {\"message\": \"Welcome to DeepAudit API\", \"docs\": \"/docs\"} (usar como segunda confirmação). O favicon.png do repositório (mmh3 1006568909) é idêntico ao do AutoCVE, que derivou do DeepAudit: não usar sozinho para distinguir os dois. Título curto e genérico; exigir também o caminho do logo."
+  },
+  {
+    "nome": "Cairn",
+    "slug": "cairn",
+    "repo": "https://github.com/oritera/Cairn",
+    "licenca": "AGPL-3.0",
+    "descricao": "Motor Python que coordena agentes de código de terceiros num grafo de fatos para explorar alvos.",
+    "papel": "console",
+    "portas": [
+      8000
+    ],
+    "titulo": [
+      "Cairn"
+    ],
+    "favicon": {
+      "caminho": "/static/favicon.svg",
+      "mmh3": 2122036463,
+      "md5": "9a2385448ecd124556f605ad7c10b5e6"
+    },
+    "strings": [
+      "reasonBeaconPulse",
+      "/static/vendor/cytoscape-elk.js",
+      "/static/vendor/alpine.min.js",
+      "Fact-graph based collaborative exploration protocol"
+    ],
+    "rotas": [
+      "/projects",
+      "/openapi.json",
+      "/docs",
+      "/hints",
+      "/intents",
+      "/settings",
+      "/export"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Cairn\"",
+        "http.title:\"Cairn\" port:8000",
+        "http.favicon.hash:2122036463",
+        "http.html:\"reasonBeaconPulse\"",
+        "http.html:\"Fact-graph based collaborative exploration protocol\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Cairn\"",
+        "services.http.response.html_title:\"Cairn\" and services.port=8000",
+        "services.http.response.favicons.md5_hash:\"9a2385448ecd124556f605ad7c10b5e6\"",
+        "services.http.response.body:\"reasonBeaconPulse\"",
+        "services.http.response.body:\"Fact-graph based collaborative exploration protocol\""
+      ],
+      "netlas": [
+        "http.title:\"Cairn\"",
+        "http.title:\"Cairn\" AND port:8000",
+        "http.favicon.hash_sha256:f835600952e0c44dd1ea6c861fdfab704e2ef7f94905c14387e1e50de89a8b3d",
+        "http.body:\"reasonBeaconPulse\"",
+        "http.body:\"Fact-graph based collaborative exploration protocol\""
+      ],
+      "zoomeye": [
+        "title=\"Cairn\"",
+        "title=\"Cairn\" && port=8000",
+        "iconhash=\"2122036463\"",
+        "http.body=\"reasonBeaconPulse\"",
+        "http.body=\"Fact-graph based collaborative exploration protocol\""
+      ],
+      "criminalip": [
+        "title: \"Cairn\"",
+        "title: \"Cairn\" port: 8000"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "reasonBeaconPulse",
+        "/static/vendor/cytoscape"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "FastAPI sem autenticação em nenhuma rota; cairn serve usa 127.0.0.1:8000, mas o docker-compose publica 8000:8000. /openapi.json traz title Cairn e description 'Fact-graph based collaborative exploration protocol' (confirmação alternativa). Header server: uvicorn. Build renomeado com título 衍迹 citado por terceiros."
+  },
+  {
+    "nome": "RedAmon",
+    "slug": "redamon",
+    "repo": "https://github.com/samugit83/redamon",
+    "licenca": "MIT",
+    "descricao": "Framework de red team com IA que mapeia a superfície de ataque num grafo e executa exploração com agentes.",
+    "papel": "console",
+    "portas": [
+      3000,
+      8090
+    ],
+    "titulo": [
+      "RedAmon"
+    ],
+    "favicon": {
+      "caminho": "/favicon.ico",
+      "mmh3": 964522141,
+      "md5": "620b55364a1b370943ceeab58e1f49a3"
+    },
+    "strings": [
+      "Security reconnaissance and vulnerability assessment dashboard",
+      "redamon-theme",
+      "__REDAMON_WS__",
+      "redamon-auth",
+      "RedAmon Agent API"
+    ],
+    "rotas": [
+      "/api/version/check",
+      "/api/mcp-server",
+      "/api/health",
+      "/login",
+      "/health (8090)",
+      "/openapi.json (8090)",
+      "/host-ip (8090)",
+      "/tunnel-status (8090)"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "redamon"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"RedAmon\"",
+        "http.title:\"RedAmon\" port:3000",
+        "http.favicon.hash:964522141",
+        "http.favicon.hash:-1953467025",
+        "http.html:\"Security reconnaissance and vulnerability assessment dashboard\"",
+        "http.html:\"redamon-theme\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"RedAmon\"",
+        "services.http.response.html_title:\"RedAmon\" and services.port=3000",
+        "services.http.response.favicons.md5_hash:\"620b55364a1b370943ceeab58e1f49a3\"",
+        "services.http.response.favicons.md5_hash:\"dca9c654ddce6aa63d1187c509a89345\"",
+        "services.http.response.body:\"Security reconnaissance and vulnerability assessment dashboard\"",
+        "services.http.response.body:\"redamon-theme\""
+      ],
+      "netlas": [
+        "http.title:\"RedAmon\"",
+        "http.title:\"RedAmon\" AND port:3000",
+        "http.favicon.hash_sha256:94309d127e1669150c5fd002b4dfd5c7168ee654d4022f6ecb8ad376d92e8ac5",
+        "http.favicon.hash_sha256:ee50a0eb4fc75bda9e004889c2d3c43b0b4c15178aeea66e2eda52e338674201",
+        "http.body:\"Security reconnaissance and vulnerability assessment dashboard\"",
+        "http.body:\"redamon-theme\""
+      ],
+      "zoomeye": [
+        "title=\"RedAmon\"",
+        "title=\"RedAmon\" && port=3000",
+        "iconhash=\"964522141\"",
+        "iconhash=\"-1953467025\"",
+        "http.body=\"Security reconnaissance and vulnerability assessment dashboard\"",
+        "http.body=\"redamon-theme\""
+      ],
+      "criminalip": [
+        "title: \"RedAmon\"",
+        "title: \"RedAmon\" port: 3000"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/login",
+      "deve_conter": [
+        "redamon-theme",
+        "Security reconnaissance and vulnerability assessment dashboard"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Webapp Next.js em 3000 (WEBAPP_PORT) e API de agentes FastAPI em 8090 (AGENT_PORT, todas as interfaces no compose). Sem sessão, páginas redirecionam para /login; cookie redamon-auth. /api/version/check responde sem login com current_version. Na 8090, /openapi.json tem title 'RedAmon Agent API'. /favicon.png mmh3 -1953467025. Deploy single-host com nginx pode usar Basic realm RedAmon e certificado autoassinado sem o nome do produto."
+  },
+  {
+    "nome": "Viper",
+    "slug": "viper",
+    "repo": "https://github.com/FunnyWolf/Viper",
+    "licenca": null,
+    "descricao": "Plataforma gráfica de simulação de adversário e red team (C2 sobre Metasploit) com agente LLM embutido.",
+    "papel": "c2",
+    "portas": [
+      60000
+    ],
+    "titulo": [],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [],
+    "rotas": [
+      "/#/user/login"
+    ],
+    "tls_autoassinado": true,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "port:60000 ssl"
+      ],
+      "censys": [
+        "services.port=60000 and services.tls:*"
+      ],
+      "netlas": [
+        "port:60000 AND protocol:https"
+      ],
+      "zoomeye": [
+        "port=60000 && service=\"https\""
+      ],
+      "criminalip": [
+        "port: 60000"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "baixa",
+    "observacoes": "O repositório público só tem documentação; o código do front e do back vem na imagem Docker viperplatform/viper, então não há título, favicon nem strings tiradas do código. Pela documentação: console HTTPS (nginx com certificado autoassinado) na porta 60000, login em https://<ip>:60000/#/user/login, usuário root; handlers em portas vizinhas (59990-60000 no compose de exemplo). O script nginxconfig/nobody.sh adiciona Basic auth para esconder o console. Licença: o repositório não declara licença no GitHub. Assinatura por porta apenas é fraca; confirmar manualmente baixando o HTML do console e extraindo título/favicon reais antes de automatizar."
+  },
+  {
+    "nome": "StrikeAgent AtkBrain-Flash",
+    "slug": "strikeagent-atkbrain-flash",
+    "repo": "https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash",
+    "licenca": "AGPL-3.0",
+    "descricao": "Plataforma chinesa de pentest com agentes de IA (Pi + DeepSeek), focada em CTF e ambientes controlados.",
+    "papel": "console",
+    "portas": [
+      2334,
+      2333
+    ],
+    "titulo": [
+      "StrikeAgent_AtkBrain-Flash · 红队 AI 渗透平台",
+      "StrikeAgent · AI for offensive security"
+    ],
+    "favicon": {
+      "caminho": "./favicon.svg",
+      "mmh3": 1031160153,
+      "md5": "1163c3ed0d965c9c9b8adc3eaac45966"
+    },
+    "strings": [
+      "__ATKBRAIN_BASE__",
+      "不请求 Google Fonts：Kali/Windows",
+      "StrikeAgent · AI for offensive security —— 面向攻防的智能体平台。",
+      "https://github.com/orgs/Yean-Sec"
+    ],
+    "rotas": [
+      "/<entrada aleatória de 8 caracteres>/"
+    ],
+    "tls_autoassinado": true,
+    "certificados": [
+      "atkbrain",
+      "strikeagent"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"StrikeAgent_AtkBrain-Flash · 红队 AI 渗透平台\"",
+        "http.title:\"StrikeAgent_AtkBrain-Flash · 红队 AI 渗透平台\" port:2334",
+        "http.title:\"StrikeAgent · AI for offensive security\"",
+        "http.title:\"StrikeAgent · AI for offensive security\" port:2334",
+        "http.favicon.hash:1031160153",
+        "http.html:\"__ATKBRAIN_BASE__\"",
+        "http.html:\"面向攻防的智能体平台\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"StrikeAgent_AtkBrain-Flash · 红队 AI 渗透平台\"",
+        "services.http.response.html_title:\"StrikeAgent_AtkBrain-Flash · 红队 AI 渗透平台\" and services.port=2334",
+        "services.http.response.html_title:\"StrikeAgent · AI for offensive security\"",
+        "services.http.response.html_title:\"StrikeAgent · AI for offensive security\" and services.port=2334",
+        "services.http.response.favicons.md5_hash:\"1163c3ed0d965c9c9b8adc3eaac45966\"",
+        "services.http.response.body:\"__ATKBRAIN_BASE__\"",
+        "services.http.response.body:\"面向攻防的智能体平台\""
+      ],
+      "netlas": [
+        "http.title:\"StrikeAgent_AtkBrain-Flash · 红队 AI 渗透平台\"",
+        "http.title:\"StrikeAgent_AtkBrain-Flash · 红队 AI 渗透平台\" AND port:2334",
+        "http.title:\"StrikeAgent · AI for offensive security\"",
+        "http.title:\"StrikeAgent · AI for offensive security\" AND port:2334",
+        "http.favicon.hash_sha256:c234c920a650654bd68b938cbb35ee98f6b0b9b1ad626db4e1bda29bea6ca99b",
+        "http.body:\"__ATKBRAIN_BASE__\"",
+        "http.body:\"面向攻防的智能体平台\""
+      ],
+      "zoomeye": [
+        "title=\"StrikeAgent_AtkBrain-Flash · 红队 AI 渗透平台\"",
+        "title=\"StrikeAgent_AtkBrain-Flash · 红队 AI 渗透平台\" && port=2334",
+        "title=\"StrikeAgent · AI for offensive security\"",
+        "title=\"StrikeAgent · AI for offensive security\" && port=2334",
+        "iconhash=\"1031160153\"",
+        "http.body=\"__ATKBRAIN_BASE__\"",
+        "http.body=\"面向攻防的智能体平台\""
+      ],
+      "criminalip": [
+        "title: \"StrikeAgent_AtkBrain-Flash · 红队 AI 渗透平台\"",
+        "title: \"StrikeAgent_AtkBrain-Flash · 红队 AI 渗透平台\" port: 2334",
+        "title: \"StrikeAgent · AI for offensive security\"",
+        "title: \"StrikeAgent · AI for offensive security\" port: 2334"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "StrikeAgent",
+        "不请求 Google Fonts"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "App em HTTP 2333 e console via HTTPS 2334 (Caddy com certificado autoassinado). O console só abre num prefixo aleatório de 8 caracteres (security_entry); sem ele, a raiz devolve HTTP 200 com uma página de apresentação (cópia do StrikeAgent-Web) titulada 'StrikeAgent · AI for offensive security'. O mesmo título existe no site público do projeto, por isso a confirmação exige também o comentário HTML sobre Google Fonts, que só existe na cópia local. Credencial padrão admin/admin no .env.example. O favicon é o mesmo nas duas páginas."
+  },
+  {
+    "nome": "Strix",
+    "slug": "strix",
+    "repo": "https://github.com/usestrix/strix",
+    "licenca": "Apache-2.0",
+    "descricao": "Ferramenta de pentest com agentes de IA; o comando 'strix view' serve um visualizador web dos resultados.",
+    "papel": "console",
+    "portas": [
+      8080
+    ],
+    "titulo": [
+      "Strix Results"
+    ],
+    "favicon": {
+      "caminho": "./logo.png",
+      "mmh3": -566184040,
+      "md5": "c25fd702de374ec0f0c95d737f50c277"
+    },
+    "strings": [
+      "StrixViewer/1.0",
+      "Strix Results"
+    ],
+    "rotas": [
+      "/api/runs",
+      "/api/run",
+      "/api/capabilities",
+      "/api/auth/status",
+      "/api/agents/steer",
+      "/api/vulnerabilities",
+      "/api/report"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Strix Results\"",
+        "http.title:\"Strix Results\" port:8080",
+        "http.favicon.hash:-566184040",
+        "\"StrixViewer\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Strix Results\"",
+        "services.http.response.html_title:\"Strix Results\" and services.port=8080",
+        "services.http.response.favicons.md5_hash:\"c25fd702de374ec0f0c95d737f50c277\"",
+        "services.http.response.headers.server:\"StrixViewer\""
+      ],
+      "netlas": [
+        "http.title:\"Strix Results\"",
+        "http.title:\"Strix Results\" AND port:8080",
+        "http.favicon.hash_sha256:a6d5ca4b84523e651c7151d0bcb6bc0c132ecc311566bb48ed2da6c82efcb9eb",
+        "http.headers.server:\"StrixViewer\""
+      ],
+      "zoomeye": [
+        "title=\"Strix Results\"",
+        "title=\"Strix Results\" && port=8080",
+        "iconhash=\"-566184040\"",
+        "http.header.server=\"StrixViewer\""
+      ],
+      "criminalip": [
+        "title: \"Strix Results\"",
+        "title: \"Strix Results\" port: 8080"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/api/capabilities",
+      "deve_conter": [
+        "\"can_steer\""
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "O núcleo é CLI; o visualizador (strix view) usa porta aleatória em 127.0.0.1 por padrão e só fica exposto com --host. Header Server: StrixViewer/1.0 em todas as respostas (melhor sinal; conferir no cabeçalho junto com o JSON de /api/capabilities). Porta 8080 é a observada por terceiros em consoles expostos, não um padrão do código."
+  },
+  {
+    "nome": "AutoCVE",
+    "slug": "autocve",
+    "repo": "https://github.com/larlarua/AutoCVE",
+    "licenca": "AGPL-3.0",
+    "descricao": "Plataforma de descoberta de CVEs com agentes que auditam código-fonte e verificam as falhas (derivada do DeepAudit).",
+    "papel": "exploracao",
+    "portas": [
+      3000,
+      8000
+    ],
+    "titulo": [
+      "AutoCVE"
+    ],
+    "favicon": {
+      "caminho": "/autocve_icon.svg",
+      "mmh3": -452211495,
+      "md5": "908e32f0eaa890d498eca00e6183adbf"
+    },
+    "strings": [
+      "Welcome to AutoCVE API",
+      "demo@example.com",
+      "/autocve_icon.svg"
+    ],
+    "rotas": [
+      "/",
+      "/health",
+      "/docs"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "autocve"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"AutoCVE\"",
+        "http.title:\"AutoCVE\" port:3000",
+        "http.favicon.hash:-452211495",
+        "http.html:\"Welcome to AutoCVE API\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"AutoCVE\"",
+        "services.http.response.html_title:\"AutoCVE\" and services.port=3000",
+        "services.http.response.favicons.md5_hash:\"908e32f0eaa890d498eca00e6183adbf\"",
+        "services.http.response.body:\"Welcome to AutoCVE API\""
+      ],
+      "netlas": [
+        "http.title:\"AutoCVE\"",
+        "http.title:\"AutoCVE\" AND port:3000",
+        "http.favicon.hash_sha256:cee31b02b9b3893cd82bfc741a06a558d410d6337eff46042a2f268fcd986b86",
+        "http.body:\"Welcome to AutoCVE API\""
+      ],
+      "zoomeye": [
+        "title=\"AutoCVE\"",
+        "title=\"AutoCVE\" && port=3000",
+        "iconhash=\"-452211495\"",
+        "http.body=\"Welcome to AutoCVE API\""
+      ],
+      "criminalip": [
+        "title: \"AutoCVE\"",
+        "title: \"AutoCVE\" port: 3000"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "<title>AutoCVE</title>",
+        "/autocve_icon.svg"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Console nginx na 3000 e API FastAPI na 8000. GET / na API responde 'Welcome to AutoCVE API' com a conta demo (demo@example.com / demo123) sem login. Mantém o favicon.png do DeepAudit (mmh3 1006568909) no public/, mas o HTML aponta para /autocve_icon.svg."
+  },
+  {
+    "nome": "Xalgorix",
+    "slug": "xalgorix",
+    "repo": "https://github.com/xalgorix/xalgorix",
+    "licenca": "Apache-2.0",
+    "descricao": "Agente de pentest em Go que verifica cada achado com exploração, com dashboard web.",
+    "papel": "console",
+    "portas": [
+      9137
+    ],
+    "titulo": [
+      "Xalgorix — Security Scanner"
+    ],
+    "favicon": {
+      "caminho": "/logo.png",
+      "mmh3": 248472114,
+      "md5": "7ce3d0eeae5c13ad1cf02ed0062c99b9"
+    },
+    "strings": [
+      "Xalgorix autonomous security scanner dashboard.",
+      "xalgorix.theme",
+      "Operator console access",
+      "xalgorix_session",
+      "xalgorix-oob-ok:"
+    ],
+    "rotas": [
+      "/api/auth/status",
+      "/api/scan",
+      "/api/scans",
+      "/api/findings",
+      "/api/version",
+      "/api/settings/llm",
+      "/ws",
+      "/robots.txt"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "xalgorix"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Xalgorix\"",
+        "http.title:\"Xalgorix\" port:9137",
+        "http.favicon.hash:248472114",
+        "http.html:\"xalgorix.theme\"",
+        "http.html:\"Xalgorix autonomous security scanner dashboard.\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Xalgorix\"",
+        "services.http.response.html_title:\"Xalgorix\" and services.port=9137",
+        "services.http.response.favicons.md5_hash:\"7ce3d0eeae5c13ad1cf02ed0062c99b9\"",
+        "services.http.response.body:\"xalgorix.theme\"",
+        "services.http.response.body:\"Xalgorix autonomous security scanner dashboard.\""
+      ],
+      "netlas": [
+        "http.title:\"Xalgorix\"",
+        "http.title:\"Xalgorix\" AND port:9137",
+        "http.favicon.hash_sha256:8925c407162e52796838ff5de5a246dc34c673f156c1a575d20b996c8f725903",
+        "http.body:\"xalgorix.theme\"",
+        "http.body:\"Xalgorix autonomous security scanner dashboard.\""
+      ],
+      "zoomeye": [
+        "title=\"Xalgorix\"",
+        "title=\"Xalgorix\" && port=9137",
+        "iconhash=\"248472114\"",
+        "http.body=\"xalgorix.theme\"",
+        "http.body=\"Xalgorix autonomous security scanner dashboard.\""
+      ],
+      "criminalip": [
+        "title: \"Xalgorix\"",
+        "title: \"Xalgorix\" port: 9137"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/api/auth/status",
+      "deve_conter": [
+        "\"auth_enabled\"",
+        "\"authenticated\""
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Porta padrão 9137. Confirmar em duas etapas: GET / com 'xalgorix.theme' no HTML e GET /api/auth/status com o JSON acima (sem login). Todas as respostas trazem X-Robots-Tag: noindex, nofollow, noarchive; sem header Server; /favicon.ico dá 404. Cookie xalgorix_session. Listener OOB opcional responde 'xalgorix-oob-ok:'. Ícones antigos citados por terceiros: 770611025, -1852521790, -559517389."
+  },
+  {
+    "nome": "CyberStrike",
+    "slug": "cyberstrike",
+    "repo": "https://github.com/CyberStrikeus/CyberStrike",
+    "licenca": "AGPL-3.0",
+    "descricao": "Harness de segurança ofensiva em TypeScript com agentes de IA e servidor web (cyberstrike serve/web).",
+    "papel": "console",
+    "portas": [
+      4096
+    ],
+    "titulo": [
+      "CyberStrike"
+    ],
+    "favicon": {
+      "caminho": "/favicon-v3.svg",
+      "mmh3": -77318574,
+      "md5": "8f8e98720d50a20e41286b1f25a999f1"
+    },
+    "strings": [
+      "cs-theme-preload-script",
+      "/cs-theme-preload.js",
+      "Autonomous offensive security agent — AI-powered pentesting.",
+      "x-cyberstrike-directory"
+    ],
+    "rotas": [],
+    "tls_autoassinado": false,
+    "certificados": [
+      "cyberstrike"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"CyberStrike\"",
+        "http.title:\"CyberStrike\" port:4096",
+        "http.favicon.hash:-77318574",
+        "http.favicon.hash:1046299466",
+        "http.html:\"cs-theme-preload\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"CyberStrike\"",
+        "services.http.response.html_title:\"CyberStrike\" and services.port=4096",
+        "services.http.response.favicons.md5_hash:\"8f8e98720d50a20e41286b1f25a999f1\"",
+        "services.http.response.favicons.md5_hash:\"67d9f3d17dedb9954175d97c2a998531\"",
+        "services.http.response.body:\"cs-theme-preload\""
+      ],
+      "netlas": [
+        "http.title:\"CyberStrike\"",
+        "http.title:\"CyberStrike\" AND port:4096",
+        "http.favicon.hash_sha256:0fc60c89b200d71510acedc3e75e98c7b3798229048b4a212612c6eb4b07cf1a",
+        "http.favicon.hash_sha256:0baf92488e6774c84d9932f48e0127ad9ecfd86e9028b74835e7f05b852c741f",
+        "http.body:\"cs-theme-preload\""
+      ],
+      "zoomeye": [
+        "title=\"CyberStrike\"",
+        "title=\"CyberStrike\" && port=4096",
+        "iconhash=\"-77318574\"",
+        "iconhash=\"1046299466\"",
+        "http.body=\"cs-theme-preload\""
+      ],
+      "criminalip": [
+        "title: \"CyberStrike\"",
+        "title: \"CyberStrike\" port: 4096"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "cs-theme-preload",
+        "<title>"
+      ],
+      "nao_deve_conter": [
+        "CyberStrikeAI"
+      ]
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Servidor na 4096 (se ocupada, o código não cai em porta aleatória). CORS permite o header x-cyberstrike-directory. Sem relação com CyberStrikeAI. /favicon-v3.ico mmh3 1046299466. A estrutura do front vem do opencode, mas os arquivos de favicon são próprios (conferido contra sst/opencode)."
+  },
+  {
+    "nome": "AIDA",
+    "slug": "aida",
+    "repo": "https://github.com/Vasco0x4/AIDA",
+    "licenca": "AGPL-3.0",
+    "descricao": "Plataforma que transforma qualquer LLM num pentester autônomo, com escopo definido pelo operador e ferramentas em container.",
+    "papel": "console",
+    "portas": [
+      31337,
+      8000
+    ],
+    "titulo": [
+      "AIDA - AI-Driven Security Assessment"
+    ],
+    "favicon": {
+      "caminho": "/favicon.svg",
+      "mmh3": -632879052,
+      "md5": "7f74c57bf9f8b2a911a7e147842dacc6"
+    },
+    "strings": [
+      "AI-Driven Security Assessment",
+      "\"message\":\"AIDA API\""
+    ],
+    "rotas": [
+      "/",
+      "/health",
+      "/docs"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"AIDA - AI-Driven Security Assessment\"",
+        "http.title:\"AIDA - AI-Driven Security Assessment\" port:31337",
+        "http.favicon.hash:-632879052"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"AIDA - AI-Driven Security Assessment\"",
+        "services.http.response.html_title:\"AIDA - AI-Driven Security Assessment\" and services.port=31337",
+        "services.http.response.favicons.md5_hash:\"7f74c57bf9f8b2a911a7e147842dacc6\""
+      ],
+      "netlas": [
+        "http.title:\"AIDA - AI-Driven Security Assessment\"",
+        "http.title:\"AIDA - AI-Driven Security Assessment\" AND port:31337",
+        "http.favicon.hash_sha256:f453ee78df2c25676bd3dac2894142662ac5f95d17ef2bb74bd9a46002ddeafe"
+      ],
+      "zoomeye": [
+        "title=\"AIDA - AI-Driven Security Assessment\"",
+        "title=\"AIDA - AI-Driven Security Assessment\" && port=31337",
+        "iconhash=\"-632879052\""
+      ],
+      "criminalip": [
+        "title: \"AIDA - AI-Driven Security Assessment\"",
+        "title: \"AIDA - AI-Driven Security Assessment\" port: 31337"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "<title>AIDA - AI-Driven Security Assessment</title>"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Console na 31337 (bind 127.0.0.1 salvo FRONTEND_BIND alterado), dev em 5173, API na 8000 cujo GET / responde {\"message\":\"AIDA API\",\"tagline\":\"AI-Driven Security Assessment\",...}."
+  },
+  {
+    "nome": "Decepticon",
+    "slug": "decepticon",
+    "repo": "https://github.com/BitterSecurity/Decepticon",
+    "licenca": "Apache-2.0",
+    "descricao": "Agente autônomo de hacking para red team baseado em LangGraph, com sandbox de execução.",
+    "papel": "console",
+    "portas": [
+      3000,
+      9999,
+      2024
+    ],
+    "titulo": [
+      "Decepticon — Autonomous Red Team Platform"
+    ],
+    "favicon": {
+      "caminho": "/logo.png",
+      "mmh3": -1814445533,
+      "md5": "0d9eb87ab032844a4bed864085981964"
+    },
+    "strings": [
+      "AI-powered autonomous red team testing framework with real-time attack monitoring and vulnerability management.",
+      "Decepticon sandbox daemon"
+    ],
+    "rotas": [
+      "/api/health",
+      "/healthz (9999)",
+      "/openapi.json (9999)",
+      "/docs (9999)",
+      "/_decepticon/bundles (2024)"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "decepticon"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Decepticon\"",
+        "http.title:\"Decepticon\" port:3000",
+        "http.favicon.hash:-1814445533",
+        "http.html:\"AI-powered autonomous red team testing framework with real-time attack monitoring\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Decepticon\"",
+        "services.http.response.html_title:\"Decepticon\" and services.port=3000",
+        "services.http.response.favicons.md5_hash:\"0d9eb87ab032844a4bed864085981964\"",
+        "services.http.response.body:\"AI-powered autonomous red team testing framework with real-time attack monitoring\""
+      ],
+      "netlas": [
+        "http.title:\"Decepticon\"",
+        "http.title:\"Decepticon\" AND port:3000",
+        "http.favicon.hash_sha256:3bd7f5a8f315b398fc9ec1ccd8c5e47dadaf67923051b1e89a5ac2acb0501f65",
+        "http.body:\"AI-powered autonomous red team testing framework with real-time attack monitoring\""
+      ],
+      "zoomeye": [
+        "title=\"Decepticon\"",
+        "title=\"Decepticon\" && port=3000",
+        "iconhash=\"-1814445533\"",
+        "http.body=\"AI-powered autonomous red team testing framework with real-time attack monitoring\""
+      ],
+      "criminalip": [
+        "title: \"Decepticon\"",
+        "title: \"Decepticon\" port: 3000"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "Decepticon — Autonomous Red Team Platform"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "O console web Next.js (porta 3000, terminal WebSocket 3003, sem login) existia até o commit d26ddaa1 e foi removido; título, descrição e favicon foram conferidos nesse commit. O código atual expõe só serviços em 127.0.0.1 (LangGraph 2024, LiteLLM 4000, Skillogy 9100). Daemon de sandbox na 9999: /openapi.json com title 'Decepticon sandbox daemon', / responde 404. Instalações novas sem console tendem a não aparecer em buscas por título."
+  },
+  {
+    "nome": "Hermes Agent",
+    "slug": "hermes-agent",
+    "repo": "https://github.com/NousResearch/hermes-agent",
+    "licenca": "MIT",
+    "descricao": "Agente de uso geral da Nous Research, usado por atacantes com modo yolo e skills ofensivas; tem dashboard web.",
+    "papel": "console",
+    "portas": [
+      9119,
+      8878
+    ],
+    "titulo": [
+      "Hermes Agent - Dashboard",
+      "Sign in — Hermes Agent"
+    ],
+    "favicon": {
+      "caminho": "/favicon.ico",
+      "mmh3": 1046689857,
+      "md5": "7a49c5755a56e9be6805fd9dc8cbcbf7"
+    },
+    "strings": [
+      "Choose a sign-in method to continue to the Hermes Agent dashboard.",
+      "HermesWebUI"
+    ],
+    "rotas": [
+      "/login",
+      "/auth/login"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Hermes Agent - Dashboard\"",
+        "http.title:\"Hermes Agent - Dashboard\" port:9119",
+        "http.title:\"Hermes Agent\"",
+        "http.title:\"Hermes Agent\" port:9119",
+        "http.favicon.hash:1046689857",
+        "\"HermesWebUI\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Hermes Agent - Dashboard\"",
+        "services.http.response.html_title:\"Hermes Agent - Dashboard\" and services.port=9119",
+        "services.http.response.html_title:\"Hermes Agent\"",
+        "services.http.response.html_title:\"Hermes Agent\" and services.port=9119",
+        "services.http.response.favicons.md5_hash:\"7a49c5755a56e9be6805fd9dc8cbcbf7\"",
+        "services.http.response.headers.server:\"HermesWebUI\""
+      ],
+      "netlas": [
+        "http.title:\"Hermes Agent - Dashboard\"",
+        "http.title:\"Hermes Agent - Dashboard\" AND port:9119",
+        "http.title:\"Hermes Agent\"",
+        "http.title:\"Hermes Agent\" AND port:9119",
+        "http.favicon.hash_sha256:a5765ffc24a7f1f149ffe0732e2a67e78d3fb578f563271de7ad19aa188fda7a"
+      ],
+      "zoomeye": [
+        "title=\"Hermes Agent - Dashboard\"",
+        "title=\"Hermes Agent - Dashboard\" && port=9119",
+        "title=\"Hermes Agent\"",
+        "title=\"Hermes Agent\" && port=9119",
+        "iconhash=\"1046689857\""
+      ],
+      "criminalip": [
+        "title: \"Hermes Agent - Dashboard\"",
+        "title: \"Hermes Agent - Dashboard\" port: 9119",
+        "title: \"Hermes Agent\"",
+        "title: \"Hermes Agent\" port: 9119"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/login",
+      "deve_conter": [
+        "Hermes Agent</title>",
+        "Hermes Agent dashboard"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "Agente de propósito geral: um dashboard exposto é um agente exposto, não prova de uso ofensivo. Dashboard em 9119 (127.0.0.1 por padrão; bind público exige provedor de autenticação desde jun/2026). A Hermes WebUI de terceiros (porta 8878, header Server: HermesWebUI) foi relatada por pesquisadores e não faz parte deste repositório. Licença MIT (GitHub mostra 'Other')."
+  },
+  {
+    "nome": "BugTraceAI",
+    "slug": "bugtraceai",
+    "repo": "https://github.com/BugTraceAI/BugTraceAI",
+    "licenca": "Apache-2.0",
+    "descricao": "Suíte auto-hospedada de pentest web com scanner agêntico, API e interface de analista.",
+    "papel": "varredura",
+    "portas": [
+      6869,
+      8000
+    ],
+    "titulo": [
+      "BugTraceAI"
+    ],
+    "favicon": {
+      "caminho": "data: URI (SVG embutido, sem arquivo)",
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "\"name\":\"BugTraceAI API\"",
+      "BugTraceAI"
+    ],
+    "rotas": [
+      "/ (8000)",
+      "/docs (8000)"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "bugtraceai",
+      "bugtrace"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"BugTraceAI\"",
+        "http.title:\"BugTraceAI\" port:6869",
+        "http.html:\"BugTraceAI API\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"BugTraceAI\"",
+        "services.http.response.html_title:\"BugTraceAI\" and services.port=6869",
+        "services.http.response.body:\"BugTraceAI API\""
+      ],
+      "netlas": [
+        "http.title:\"BugTraceAI\"",
+        "http.title:\"BugTraceAI\" AND port:6869",
+        "http.body:\"BugTraceAI API\""
+      ],
+      "zoomeye": [
+        "title=\"BugTraceAI\"",
+        "title=\"BugTraceAI\" && port=6869",
+        "http.body=\"BugTraceAI API\""
+      ],
+      "criminalip": [
+        "title: \"BugTraceAI\"",
+        "title: \"BugTraceAI\" port: 6869"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "<title>BugTraceAI</title>",
+        "viewBox='0 0 5560 4140'"
+      ],
+      "nao_deve_conter": [
+        "BugStore"
+      ]
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "Web (BugTraceAI-WEB) na 6869; API do scanner (BugTraceAI-CLI) na 8000 com GET / respondendo {\"name\": \"BugTraceAI API\", ...}. O favicon é SVG em data: URI, então não há hash de favicon. BugStore, loja vulnerável de treino do mesmo projeto, também usa BugTraceAI no título: excluir. Serviço separado 'BugTraceAI API Testing REST Interface' na 8005."
+  },
+  {
+    "nome": "Chufeng Agent Core",
+    "slug": "chufeng-agent-core",
+    "repo": null,
+    "licenca": null,
+    "descricao": "Workspace de agentes 'de segurança local' para CTF, forense e pentest, sem código público encontrado.",
+    "papel": "console",
+    "portas": [
+      8765,
+      8080
+    ],
+    "titulo": [
+      "登录 · 楚锋 Agent Core"
+    ],
+    "favicon": {
+      "caminho": "/assets/favicon.svg?v=2.0.0",
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "楚锋 Agent Core"
+    ],
+    "rotas": [
+      "/login"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "chufeng"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"楚锋 Agent Core\"",
+        "http.title:\"楚锋 Agent Core\" port:8765"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"楚锋 Agent Core\"",
+        "services.http.response.html_title:\"楚锋 Agent Core\" and services.port=8765"
+      ],
+      "netlas": [
+        "http.title:\"楚锋 Agent Core\"",
+        "http.title:\"楚锋 Agent Core\" AND port:8765"
+      ],
+      "zoomeye": [
+        "title=\"楚锋 Agent Core\"",
+        "title=\"楚锋 Agent Core\" && port=8765"
+      ],
+      "criminalip": [
+        "title: \"楚锋 Agent Core\"",
+        "title: \"楚锋 Agent Core\" port: 8765"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/login",
+      "deve_conter": [
+        "楚锋 Agent Core"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "baixa",
+    "observacoes": "Nenhum repositório encontrado (gh search repos por Chufeng / 楚锋). Sinais vêm só de banners de varredura relatados por terceiros (ThreatDefence, nov/2026): uvicorn, / redireciona 303 para /login, CSP estrita, X-Frame-Options DENY. Não verificados contra código."
+  },
+  {
+    "nome": "Muteki",
+    "slug": "muteki",
+    "repo": "https://github.com/FishCodeTech/muteki",
+    "licenca": "AGPL-3.0",
+    "descricao": "Harness de segurança ofensiva com agentes de IA (Rust + React) para pentest e competições CTF.",
+    "papel": "console",
+    "portas": [
+      3101
+    ],
+    "titulo": [
+      "Muteki — Agent 安全工作台"
+    ],
+    "favicon": {
+      "caminho": "/favicon.svg?v=<versão>",
+      "mmh3": -516750445,
+      "md5": "8dbe38b46bc8f8c0e61e85216db4d1be"
+    },
+    "strings": [
+      "data-muteki-ui-build",
+      "muteki.themePreference",
+      "muteki-favicon",
+      "管理 Agent 对话、单项安全任务和比赛调度。"
+    ],
+    "rotas": [
+      "/api/health",
+      "/api/auth/status",
+      "/api/auth/login",
+      "/api/agent-runtimes",
+      "/api/competitions",
+      "/api/challenges"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "muteki"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Muteki\"",
+        "http.title:\"Muteki\" port:3101",
+        "http.favicon.hash:-516750445",
+        "http.favicon.hash:1743426560",
+        "http.html:\"data-muteki-ui-build\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Muteki\"",
+        "services.http.response.html_title:\"Muteki\" and services.port=3101",
+        "services.http.response.favicons.md5_hash:\"8dbe38b46bc8f8c0e61e85216db4d1be\"",
+        "services.http.response.favicons.md5_hash:\"8e327d8d9de5120e747c1e23195c017e\"",
+        "services.http.response.body:\"data-muteki-ui-build\""
+      ],
+      "netlas": [
+        "http.title:\"Muteki\"",
+        "http.title:\"Muteki\" AND port:3101",
+        "http.favicon.hash_sha256:27f2537b192f1cabcdf9d133315e88357def72220005ca6b3ac5775ca15dd1f5",
+        "http.favicon.hash_sha256:b961285ffa83c4ca3085f78939904aad976606fb12c4bf2c154274e93b44ed59",
+        "http.body:\"data-muteki-ui-build\""
+      ],
+      "zoomeye": [
+        "title=\"Muteki\"",
+        "title=\"Muteki\" && port=3101",
+        "iconhash=\"-516750445\"",
+        "iconhash=\"1743426560\"",
+        "http.body=\"data-muteki-ui-build\""
+      ],
+      "criminalip": [
+        "title: \"Muteki\"",
+        "title: \"Muteki\" port: 3101"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/api/health",
+      "deve_conter": [
+        "\"app\":\"muteki-rust\""
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Serviço web na 3101 (bind 127.0.0.1 por padrão via MUTEKI_WEB_BIND). /api/health e /api/auth/status são públicos; /api/health devolve {\"app\":\"muteki-rust\",\"version\":...,\"features\":{...}} e /api/auth/status traz session_protocol 2. /favicon.ico mmh3 1743426560."
+  },
+  {
+    "nome": "REDCELL",
+    "slug": "redcell",
+    "repo": "https://github.com/martian56/redcell",
+    "licenca": "MIT",
+    "descricao": "Plataforma de red team em que agentes LangGraph conduzem o pentest de ponta a ponta num container Kali.",
+    "papel": "console",
+    "portas": [
+      80,
+      443
+    ],
+    "titulo": [
+      "REDCELL"
+    ],
+    "favicon": {
+      "caminho": "data: URI (SVG embutido, sem arquivo)",
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "rc-theme",
+      "apple-mobile-web-app-title\" content=\"REDCELL\""
+    ],
+    "rotas": [
+      "/api/v1/auth/first-run"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "redcell"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"REDCELL\"",
+        "http.title:\"REDCELL\" port:80",
+        "http.html:\"rc-theme\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"REDCELL\"",
+        "services.http.response.html_title:\"REDCELL\" and services.port=80",
+        "services.http.response.body:\"rc-theme\""
+      ],
+      "netlas": [
+        "http.title:\"REDCELL\"",
+        "http.title:\"REDCELL\" AND port:80",
+        "http.body:\"rc-theme\""
+      ],
+      "zoomeye": [
+        "title=\"REDCELL\"",
+        "title=\"REDCELL\" && port=80",
+        "http.body=\"rc-theme\""
+      ],
+      "criminalip": [
+        "title: \"REDCELL\"",
+        "title: \"REDCELL\" port: 80"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "<title>REDCELL</title>",
+        "rc-theme"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Caddy na frente em 80/443 (SITE_ADDRESS padrão :80). API FastAPI 'REDCELL API' sem docs/openapi públicos. /api/v1/auth/first-run indica se a senha padrão do admin ainda está em uso. Favicon é data: URI, sem hash."
+  },
+  {
+    "nome": "Z3r0",
+    "slug": "z3r0",
+    "repo": "https://github.com/yv1ing/Z3r0",
+    "licenca": "MIT",
+    "descricao": "Bancada de red team com agentes especialistas, ferramentas em sandbox e pool de proxies de saída.",
+    "papel": "console",
+    "portas": [
+      8000
+    ],
+    "titulo": [
+      "Z3r0 Console"
+    ],
+    "favicon": {
+      "caminho": "/assets/z3r0-logo-<hash>.png",
+      "mmh3": 745298227,
+      "md5": "0f2b5d1d65422072b373cbc3e720dd80"
+    },
+    "strings": [
+      "Z3r0 Console",
+      "Z3r0-Proxy-Test/1.0"
+    ],
+    "rotas": [],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Z3r0 Console\"",
+        "http.title:\"Z3r0 Console\" port:8000",
+        "http.favicon.hash:745298227"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Z3r0 Console\"",
+        "services.http.response.html_title:\"Z3r0 Console\" and services.port=8000",
+        "services.http.response.favicons.md5_hash:\"0f2b5d1d65422072b373cbc3e720dd80\""
+      ],
+      "netlas": [
+        "http.title:\"Z3r0 Console\"",
+        "http.title:\"Z3r0 Console\" AND port:8000",
+        "http.favicon.hash_sha256:fc180ee59dfaa9dac71ff66b2c33b77c0493b4c52442afd25f5806ef7e3ed0fd"
+      ],
+      "zoomeye": [
+        "title=\"Z3r0 Console\"",
+        "title=\"Z3r0 Console\" && port=8000",
+        "iconhash=\"745298227\""
+      ],
+      "criminalip": [
+        "title: \"Z3r0 Console\"",
+        "title: \"Z3r0 Console\" port: 8000"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "<title>Z3r0 Console</title>"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "Repositório arquivado. Servidor na 8000 (config.py listen_port). O favicon é o PNG do logo processado pelo Vite (nome com hash); o mmh3 só bate se o buscador seguir o <link rel=icon>. Título é o único sinal forte encontrado."
+  },
+  {
+    "nome": "Vulnerator AI",
+    "slug": "vulnerator-ai",
+    "repo": "https://github.com/irraz/vulnerator-ai",
+    "licenca": "MIT",
+    "descricao": "Agente de pentest em ciclo OODA com cérebro Hermes, ferramentas Kali e Playwright via MCP e proxy Caido.",
+    "papel": "console",
+    "portas": [
+      9100
+    ],
+    "titulo": [
+      "Vulnerator Console"
+    ],
+    "favicon": {
+      "caminho": "/static/logo.png",
+      "mmh3": -1417870105,
+      "md5": "f27e45fa2a7d35d46111f1ca15f27c43"
+    },
+    "strings": [
+      "Basic realm=\"Vulnerator-AI\"",
+      "pill-hermes",
+      "pill-caido"
+    ],
+    "rotas": [
+      "/login",
+      "/logout",
+      "/api/report.md",
+      "/api/report.txt"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "vulnerator"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Vulnerator Console\"",
+        "http.title:\"Vulnerator Console\" port:9100",
+        "http.favicon.hash:-1417870105",
+        "\"realm=\\\"Vulnerator-AI\\\"\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Vulnerator Console\"",
+        "services.http.response.html_title:\"Vulnerator Console\" and services.port=9100",
+        "services.http.response.favicons.md5_hash:\"f27e45fa2a7d35d46111f1ca15f27c43\""
+      ],
+      "netlas": [
+        "http.title:\"Vulnerator Console\"",
+        "http.title:\"Vulnerator Console\" AND port:9100",
+        "http.favicon.hash_sha256:13b6411a605c638ceb7d6f21a9fcb2d5883c9a21a97aede1692a1a180e1b3b14"
+      ],
+      "zoomeye": [
+        "title=\"Vulnerator Console\"",
+        "title=\"Vulnerator Console\" && port=9100",
+        "iconhash=\"-1417870105\""
+      ],
+      "criminalip": [
+        "title: \"Vulnerator Console\"",
+        "title: \"Vulnerator Console\" port: 9100"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "Vulnerator Console"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Console no perfil web do compose (vulnerator-web) na 9100. Autenticação Basic com WWW-Authenticate: Basic realm=\"Vulnerator-AI\", charset=\"UTF-8\" (a 401 com esse realm já confirma). Dockerfile copia media/vulnerator-ai-logo-transparent.png para /static/logo.png. API do Hermes na 8642."
+  },
+  {
+    "nome": "open-kritt",
+    "slug": "open-kritt",
+    "repo": "https://github.com/Kritt-ai/open-kritt",
+    "licenca": "AGPL-3.0",
+    "descricao": "Ferramenta de pesquisa de vulnerabilidades em código com agentes que encontram e validam falhas.",
+    "papel": "exploracao",
+    "portas": [
+      5173,
+      3002,
+      8090
+    ],
+    "titulo": [
+      "open·kritt",
+      "open-kritt executor"
+    ],
+    "favicon": {
+      "caminho": "/favicon.ico",
+      "mmh3": 2014761914,
+      "md5": "4d247cf86d2345f4a188bd08bddd3bad"
+    },
+    "strings": [
+      "open·kritt",
+      "open-kritt executor",
+      "open-kritt-executor-view"
+    ],
+    "rotas": [],
+    "tls_autoassinado": false,
+    "certificados": [
+      "openkritt",
+      "open-kritt"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"open·kritt\"",
+        "http.title:\"open·kritt\" port:5173",
+        "http.title:\"open-kritt executor\"",
+        "http.title:\"open-kritt executor\" port:5173",
+        "http.favicon.hash:2014761914",
+        "http.favicon.hash:-1677400197"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"open·kritt\"",
+        "services.http.response.html_title:\"open·kritt\" and services.port=5173",
+        "services.http.response.html_title:\"open-kritt executor\"",
+        "services.http.response.html_title:\"open-kritt executor\" and services.port=5173",
+        "services.http.response.favicons.md5_hash:\"4d247cf86d2345f4a188bd08bddd3bad\"",
+        "services.http.response.favicons.md5_hash:\"559c9cf13b04d0df5b188a3df09b8cd0\""
+      ],
+      "netlas": [
+        "http.title:\"open·kritt\"",
+        "http.title:\"open·kritt\" AND port:5173",
+        "http.title:\"open-kritt executor\"",
+        "http.title:\"open-kritt executor\" AND port:5173",
+        "http.favicon.hash_sha256:92c4168cb776b7a0a100931a6f20efc4874be48815d8db4a9f00affa6f3ba899",
+        "http.favicon.hash_sha256:896c6b23e5416581e91478c4ea6a5c18fdce2319c167cb4086fb0107f0992c51"
+      ],
+      "zoomeye": [
+        "title=\"open·kritt\"",
+        "title=\"open·kritt\" && port=5173",
+        "title=\"open-kritt executor\"",
+        "title=\"open-kritt executor\" && port=5173",
+        "iconhash=\"2014761914\"",
+        "iconhash=\"-1677400197\""
+      ],
+      "criminalip": [
+        "title: \"open·kritt\"",
+        "title: \"open·kritt\" port: 5173",
+        "title: \"open-kritt executor\"",
+        "title: \"open-kritt executor\" port: 5173"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "<title>open·kritt</title>"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "Front na 5173, backend 3002, executor-view 8090 (todos 127.0.0.1 por padrão). /favicon.svg atual: mmh3 -1677400197 (terceiros citam 1455498108 para uma versão anterior). Operadores costumam pôr Basic auth com realm começando em 'kritt'."
+  },
+  {
+    "nome": "WormXGPT",
+    "slug": "wormxgpt",
+    "repo": "https://github.com/gaur-avvv/wormxgpt",
+    "licenca": "Apache-2.0",
+    "descricao": "Terminal web 'sem filtros' que chama ferramentas de segurança a partir de um modelo, com ponte MCP local.",
+    "papel": "console",
+    "portas": [
+      3000,
+      3002
+    ],
+    "titulo": [
+      "WormGPT Red Terminal"
+    ],
+    "favicon": {
+      "caminho": "/favicon.svg",
+      "mmh3": 156784672,
+      "md5": "95d76422cbb01401ade0fed9bc509de2"
+    },
+    "strings": [
+      "WormGPT Red Terminal",
+      "WormGPT-Agent",
+      "WormGPT-Security-Agent/1.0"
+    ],
+    "rotas": [],
+    "tls_autoassinado": false,
+    "certificados": [
+      "wormxgpt",
+      "wormgpt"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"WormGPT Red Terminal\"",
+        "http.title:\"WormGPT Red Terminal\" port:3000",
+        "http.favicon.hash:156784672"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"WormGPT Red Terminal\"",
+        "services.http.response.html_title:\"WormGPT Red Terminal\" and services.port=3000",
+        "services.http.response.favicons.md5_hash:\"95d76422cbb01401ade0fed9bc509de2\""
+      ],
+      "netlas": [
+        "http.title:\"WormGPT Red Terminal\"",
+        "http.title:\"WormGPT Red Terminal\" AND port:3000",
+        "http.favicon.hash_sha256:49c70b35b20205b29ec9670fc3bd27a07789ff6a6f1030ea9a2430b1d5327a35"
+      ],
+      "zoomeye": [
+        "title=\"WormGPT Red Terminal\"",
+        "title=\"WormGPT Red Terminal\" && port=3000",
+        "iconhash=\"156784672\""
+      ],
+      "criminalip": [
+        "title: \"WormGPT Red Terminal\"",
+        "title: \"WormGPT Red Terminal\" port: 3000"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "<title>WormGPT Red Terminal</title>"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "Servidor de dev Vite na 3000; ponte MCP (wormxgpt serve) na 3002. Usa o nome WormGPT, mas não é o serviço criminoso de mesmo nome."
+  },
+  {
+    "nome": "HexStrike AI",
+    "slug": "hexstrike-ai",
+    "repo": "https://github.com/0x4m4/hexstrike-ai",
+    "licenca": "MIT",
+    "descricao": "Servidor MCP/Flask que expõe mais de 150 ferramentas de segurança para agentes de IA, sem autenticação.",
+    "papel": "exploracao",
+    "portas": [
+      8888
+    ],
+    "titulo": [],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "HexStrike AI Tools API Server is operational"
+    ],
+    "rotas": [
+      "/health",
+      "/api/command",
+      "/api/tools/"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "hexstrike"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.html:\"HexStrike AI Tools API Server is operational\"",
+        "port:8888 \"HexStrike\""
+      ],
+      "censys": [
+        "services.http.response.body:\"HexStrike AI Tools API Server is operational\""
+      ],
+      "netlas": [
+        "http.body:\"HexStrike AI Tools API Server is operational\""
+      ],
+      "zoomeye": [
+        "http.body=\"HexStrike AI Tools API Server is operational\""
+      ],
+      "criminalip": [
+        "port: 8888"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/health",
+      "deve_conter": [
+        "HexStrike AI Tools API Server is operational"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Flask com app.run(host=\"0.0.0.0\") fixo na 8888 (HEXSTRIKE_PORT); nenhuma rota tem autenticação e POST /api/command executa comando shell: exposto equivale a RCE. Não há página HTML nem favicon; buscar pelo corpo do /health só funciona se o buscador indexou esse caminho. Na confirmação use apenas GET /health."
+  },
+  {
+    "nome": "NeuroSploit",
+    "slug": "neurosploit",
+    "repo": "https://github.com/JoasASantos/NeuroSploit",
+    "licenca": "MIT",
+    "descricao": "Framework de pentest com vários modelos (Rust + console Node) com C2, webshells e túnel embutidos.",
+    "papel": "c2",
+    "portas": [
+      4173
+    ],
+    "titulo": [
+      "NeuroSploit"
+    ],
+    "favicon": {
+      "caminho": "/logo.svg",
+      "mmh3": 93656558,
+      "md5": "7f313129219aa400b723aab994cfa682"
+    },
+    "strings": [
+      "NeuroSploit Interceptor",
+      "ns-theme",
+      "/vendor/xterm.js"
+    ],
+    "rotas": [
+      "/api/meta",
+      "/api/providers",
+      "/api/runs",
+      "/api/stats",
+      "/api/c2/status",
+      "/api/repl",
+      "/api/exploit"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "neurosploit"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"NeuroSploit\"",
+        "http.title:\"NeuroSploit\" port:4173",
+        "http.favicon.hash:93656558",
+        "http.html:\"NeuroSploit Interceptor\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"NeuroSploit\"",
+        "services.http.response.html_title:\"NeuroSploit\" and services.port=4173",
+        "services.http.response.favicons.md5_hash:\"7f313129219aa400b723aab994cfa682\"",
+        "services.http.response.body:\"NeuroSploit Interceptor\""
+      ],
+      "netlas": [
+        "http.title:\"NeuroSploit\"",
+        "http.title:\"NeuroSploit\" AND port:4173",
+        "http.favicon.hash_sha256:9542e6551d5bc8b090c71637ffb4f96e1759efdd72e84ecac15983ac9078aa0d",
+        "http.body:\"NeuroSploit Interceptor\""
+      ],
+      "zoomeye": [
+        "title=\"NeuroSploit\"",
+        "title=\"NeuroSploit\" && port=4173",
+        "iconhash=\"93656558\"",
+        "http.body=\"NeuroSploit Interceptor\""
+      ],
+      "criminalip": [
+        "title: \"NeuroSploit\"",
+        "title: \"NeuroSploit\" port: 4173"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/api/meta",
+      "deve_conter": [
+        "\"version\"",
+        "\"binary\"",
+        "\"root\""
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Console Node HTTP na 4173 (mesma porta padrão do 'vite preview', então porta sozinha não diz nada). Versões atuais fazem listen em 127.0.0.1 por padrão; versões antigas escutavam em todas as interfaces e sem autenticação. Título mudou: 'NeuroSploit v<versão> — Console', depois 'NeuroSploit — Console', hoje 'NeuroSploit'. logo.svg atual mmh3 93656558; versão anterior citada por terceiros: -1162147578. Confirmar com GET / contendo 'NeuroSploit Interceptor' e /api/meta."
+  },
+  {
+    "nome": "Nebula",
+    "slug": "nebula",
+    "repo": "https://github.com/berylliumsec/nebula",
+    "licenca": "BSD-2-Clause",
+    "descricao": "Harness de segurança local-first com workspace web, terminal e agentes para engajamentos de pentest.",
+    "papel": "console",
+    "portas": [
+      8000,
+      8765
+    ],
+    "titulo": [
+      "Nebula 3",
+      "Nebula Core"
+    ],
+    "favicon": {
+      "caminho": "/nebula-icon.svg",
+      "mmh3": -1293318638,
+      "md5": "8887e5182fc0a3b117520a19756b47fa"
+    },
+    "strings": [
+      "Nebula 3 local-first security engagement workspace",
+      "quiet-lens",
+      "Nebula requires JavaScript to render the engagement workspace.",
+      "Nebula Core is running. Connect with a paired client."
+    ],
+    "rotas": [
+      "/api/v1/health/live",
+      "/manifest.webmanifest",
+      "/api/v1/health"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Nebula 3\"",
+        "http.title:\"Nebula 3\" port:8000",
+        "http.title:\"Nebula Core\"",
+        "http.title:\"Nebula Core\" port:8000",
+        "http.favicon.hash:-1293318638",
+        "http.html:\"Nebula 3 local-first security engagement workspace\"",
+        "http.html:\"Connect with a paired client\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Nebula 3\"",
+        "services.http.response.html_title:\"Nebula 3\" and services.port=8000",
+        "services.http.response.html_title:\"Nebula Core\"",
+        "services.http.response.html_title:\"Nebula Core\" and services.port=8000",
+        "services.http.response.favicons.md5_hash:\"8887e5182fc0a3b117520a19756b47fa\"",
+        "services.http.response.body:\"Nebula 3 local-first security engagement workspace\"",
+        "services.http.response.body:\"Connect with a paired client\""
+      ],
+      "netlas": [
+        "http.title:\"Nebula 3\"",
+        "http.title:\"Nebula 3\" AND port:8000",
+        "http.title:\"Nebula Core\"",
+        "http.title:\"Nebula Core\" AND port:8000",
+        "http.favicon.hash_sha256:6ee18e5d0f676c7009e1207140741a96b475c7326c189d00fbd271f02a946bf4",
+        "http.body:\"Nebula 3 local-first security engagement workspace\"",
+        "http.body:\"Connect with a paired client\""
+      ],
+      "zoomeye": [
+        "title=\"Nebula 3\"",
+        "title=\"Nebula 3\" && port=8000",
+        "title=\"Nebula Core\"",
+        "title=\"Nebula Core\" && port=8000",
+        "iconhash=\"-1293318638\"",
+        "http.body=\"Nebula 3 local-first security engagement workspace\"",
+        "http.body=\"Connect with a paired client\""
+      ],
+      "criminalip": [
+        "title: \"Nebula 3\"",
+        "title: \"Nebula 3\" port: 8000",
+        "title: \"Nebula Core\"",
+        "title: \"Nebula Core\" port: 8000"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "quiet-lens",
+        "Nebula"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Todos os listeners ficam em loopback salvo --allow-remote/--lan. /api/v1/health/live responde {\"status\":\"alive\"} sem login; demais rotas pedem bearer. Sem UI compilada, a raiz mostra 'Nebula Core is running. Connect with a paired client.' (aceitar também como confirmação). Ícone atual 999 bytes; terceiros citam 1869598234 para versão anterior."
+  },
+  {
+    "nome": "CAI (Cybersecurity AI)",
+    "slug": "cai",
+    "repo": "https://github.com/aliasrobotics/cai",
+    "licenca": "Other (licença própria)",
+    "descricao": "Framework de agentes de segurança da Alias Robotics; 'cai --api' sobe uma API HTTP de sessões que executam shell.",
+    "papel": "exploracao",
+    "portas": [
+      8000,
+      8080
+    ],
+    "titulo": [
+      "CAI API - Swagger UI"
+    ],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "Backend HTTP state for the Cybersecurity AI Framework",
+      "X-CAI-API-Key"
+    ],
+    "rotas": [
+      "/api/v1/health",
+      "/api/openapi.json",
+      "/api/docs",
+      "/api/redoc",
+      "/api/v1/auth/add-ip",
+      "/api/tags"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"CAI API - Swagger UI\"",
+        "http.title:\"CAI API - Swagger UI\" port:8000",
+        "http.html:\"Backend HTTP state for the Cybersecurity AI Framework\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"CAI API - Swagger UI\"",
+        "services.http.response.html_title:\"CAI API - Swagger UI\" and services.port=8000",
+        "services.http.response.body:\"Backend HTTP state for the Cybersecurity AI Framework\""
+      ],
+      "netlas": [
+        "http.title:\"CAI API - Swagger UI\"",
+        "http.title:\"CAI API - Swagger UI\" AND port:8000",
+        "http.body:\"Backend HTTP state for the Cybersecurity AI Framework\""
+      ],
+      "zoomeye": [
+        "title=\"CAI API - Swagger UI\"",
+        "title=\"CAI API - Swagger UI\" && port=8000",
+        "http.body=\"Backend HTTP state for the Cybersecurity AI Framework\""
+      ],
+      "criminalip": [
+        "title: \"CAI API - Swagger UI\"",
+        "title: \"CAI API - Swagger UI\" port: 8000"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/api/openapi.json",
+      "deve_conter": [
+        "\"title\":\"CAI API\"",
+        "Backend HTTP state for the Cybersecurity AI Framework"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "Repositório arquivado. Sem console web: só API FastAPI em 127.0.0.1:8000 (CAI_API_HOST/CAI_API_PORT); a documentação mostra 0.0.0.0:8080. / responde 404, então buscadores que só pegam / não acham; o Swagger em /api/docs carrega o favicon de fastapi.tiangolo.com. Sem ALIAS_API_KEY/CAI_API_KEY, todas as rotas ficam abertas."
+  },
+  {
+    "nome": "PentestGPT",
+    "slug": "pentestgpt",
+    "repo": "https://github.com/GreyDGL/PentestGPT",
+    "licenca": "MIT",
+    "descricao": "Framework agêntico de pentest com LLM; roda como CLI/TUI, sem console web próprio.",
+    "papel": "console",
+    "portas": [],
+    "titulo": [
+      "UnifiedAgent Inspector"
+    ],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "\"project\":\"PentestGPT\""
+    ],
+    "rotas": [
+      "/api/health",
+      "/api/runs"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "pentestgpt"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"UnifiedAgent Inspector\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"UnifiedAgent Inspector\""
+      ],
+      "netlas": [
+        "http.title:\"UnifiedAgent Inspector\""
+      ],
+      "zoomeye": [
+        "title=\"UnifiedAgent Inspector\""
+      ],
+      "criminalip": [
+        "title: \"UnifiedAgent Inspector\""
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/api/runs",
+      "deve_conter": [
+        "\"project\":\"PentestGPT\""
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "baixa",
+    "observacoes": "Não há console web nem API no código do PentestGPT em nenhuma geração (CLI e TUI Textual). A única página possível é o 'UnifiedAgent Inspector' da dependência opcional unified-agent[monitor-web], que só aceita bind em loopback; aparece só atrás de proxy reverso ou túnel e não é exclusivo do PentestGPT. Mantido por estar na lista pedida."
+  },
+  {
+    "nome": "Villager",
+    "slug": "villager",
+    "repo": null,
+    "licenca": null,
+    "descricao": "Framework chinês de pentest com IA (Cyberspike), distribuído como pacote no PyPI e associado a uso malicioso.",
+    "papel": "c2",
+    "portas": [
+      37695,
+      25989,
+      1611
+    ],
+    "titulo": [],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [],
+    "rotas": [
+      "/health",
+      "/get/task/status",
+      "/api/status"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "port:37695",
+        "port:1611 product:uvicorn"
+      ],
+      "censys": [
+        "services.port=37695"
+      ],
+      "netlas": [
+        "port:37695"
+      ],
+      "zoomeye": [
+        "port=37695"
+      ],
+      "criminalip": [
+        "port: 37695"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/health",
+      "deve_conter": [],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "baixa",
+    "observacoes": "Sem repositório oficial no GitHub (o original é o pacote 'villager' da Cyberspike no PyPI, não baixado aqui). Portas vêm de uma reimplementação de terceiros (Yenn503/villager-hexstrike-AI, MIT), que documenta Villager Server 37695, MCP Client 25989 e Kali Driver 1611, todos FastAPI/uvicorn sem página HTML. Não há título, favicon ou string verificada no código original: usar só como pista de porta."
+  },
+  {
+    "nome": "Agent Zero",
+    "slug": "agent-zero",
+    "repo": "https://github.com/agent0ai/agent-zero",
+    "licenca": "Other (licença própria)",
+    "descricao": "Framework de agente de uso geral que roda como root num container Kali, com interface web.",
+    "papel": "console",
+    "portas": [
+      50080,
+      80
+    ],
+    "titulo": [
+      "Agent Zero",
+      "Login - Agent Zero"
+    ],
+    "favicon": {
+      "caminho": "/public/favicon.svg",
+      "mmh3": 240024025,
+      "md5": "ea7087a5e0a955546396941f9dcf0c68"
+    },
+    "strings": [
+      "<title>Agent Zero</title>",
+      "<title>Login - Agent Zero</title>"
+    ],
+    "rotas": [
+      "/login"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "agentzero",
+      "agent-zero"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Agent Zero\"",
+        "http.title:\"Agent Zero\" port:50080",
+        "http.title:\"Login - Agent Zero\"",
+        "http.title:\"Login - Agent Zero\" port:50080",
+        "http.favicon.hash:240024025"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Agent Zero\"",
+        "services.http.response.html_title:\"Agent Zero\" and services.port=50080",
+        "services.http.response.html_title:\"Login - Agent Zero\"",
+        "services.http.response.html_title:\"Login - Agent Zero\" and services.port=50080",
+        "services.http.response.favicons.md5_hash:\"ea7087a5e0a955546396941f9dcf0c68\""
+      ],
+      "netlas": [
+        "http.title:\"Agent Zero\"",
+        "http.title:\"Agent Zero\" AND port:50080",
+        "http.title:\"Login - Agent Zero\"",
+        "http.title:\"Login - Agent Zero\" AND port:50080",
+        "http.favicon.hash_sha256:c1938a2903529c6fe7d86fc768bd953f9864ea14d7b0fe95a714669f64c896fc"
+      ],
+      "zoomeye": [
+        "title=\"Agent Zero\"",
+        "title=\"Agent Zero\" && port=50080",
+        "title=\"Login - Agent Zero\"",
+        "title=\"Login - Agent Zero\" && port=50080",
+        "iconhash=\"240024025\""
+      ],
+      "criminalip": [
+        "title: \"Agent Zero\"",
+        "title: \"Agent Zero\" port: 50080",
+        "title: \"Login - Agent Zero\"",
+        "title: \"Login - Agent Zero\" port: 50080"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "<title>Agent Zero</title>"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "Agente de propósito geral: UI exposta é agente exposto, não prova de uso ofensivo. Compose mapeia 50080:80. Sem login configurado, qualquer visitante conversa com um agente com shell root. Na confirmação aceitar também /login com 'Login - Agent Zero'. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "Pentest Swarm AI",
+    "slug": "pentest-swarm-ai",
+    "repo": "https://github.com/Armur-Ai/Pentest-Swarm-AI",
+    "licenca": "AGPL-3.0",
+    "descricao": "CLI em Go com agentes de recon, exploração e relatório, com dashboard ao vivo e API de campanhas.",
+    "papel": "console",
+    "portas": [
+      8080,
+      3000
+    ],
+    "titulo": [
+      "Pentest Swarm Operations Deck",
+      "pentestswarm — AI Penetration Testing Dashboard"
+    ],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "data-palette=\"#ff5d6e,#f5b35a,#ffcf5c,#5b93ff,#7d8a83\"",
+      "presentToggle",
+      "chainReportPanel",
+      "\"service\":\"pentestswarm\"",
+      "ArmurAI/recon-agent-qwen2.5-7b"
+    ],
+    "rotas": [
+      "/api/v1/health",
+      "/api/v1/models",
+      "/api/v1/campaigns",
+      "/api/v1/stats",
+      "/events",
+      "/api/summary",
+      "/api/stop"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "pentestswarm"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Pentest Swarm Operations Deck\"",
+        "http.title:\"Pentest Swarm Operations Deck\" port:8080",
+        "http.title:\"pentestswarm — AI Penetration Testing Dashboard\"",
+        "http.title:\"pentestswarm — AI Penetration Testing Dashboard\" port:8080",
+        "http.html:\"chainReportPanel\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Pentest Swarm Operations Deck\"",
+        "services.http.response.html_title:\"Pentest Swarm Operations Deck\" and services.port=8080",
+        "services.http.response.html_title:\"pentestswarm — AI Penetration Testing Dashboard\"",
+        "services.http.response.html_title:\"pentestswarm — AI Penetration Testing Dashboard\" and services.port=8080",
+        "services.http.response.body:\"chainReportPanel\""
+      ],
+      "netlas": [
+        "http.title:\"Pentest Swarm Operations Deck\"",
+        "http.title:\"Pentest Swarm Operations Deck\" AND port:8080",
+        "http.title:\"pentestswarm — AI Penetration Testing Dashboard\"",
+        "http.title:\"pentestswarm — AI Penetration Testing Dashboard\" AND port:8080",
+        "http.body:\"chainReportPanel\""
+      ],
+      "zoomeye": [
+        "title=\"Pentest Swarm Operations Deck\"",
+        "title=\"Pentest Swarm Operations Deck\" && port=8080",
+        "title=\"pentestswarm — AI Penetration Testing Dashboard\"",
+        "title=\"pentestswarm — AI Penetration Testing Dashboard\" && port=8080",
+        "http.body=\"chainReportPanel\""
+      ],
+      "criminalip": [
+        "title: \"Pentest Swarm Operations Deck\"",
+        "title: \"Pentest Swarm Operations Deck\" port: 8080",
+        "title: \"pentestswarm — AI Penetration Testing Dashboard\"",
+        "title: \"pentestswarm — AI Penetration Testing Dashboard\" port: 8080"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/api/v1/health",
+      "deve_conter": [
+        "\"service\":\"pentestswarm\""
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "API (pentestswarm serve) em 8080 em todas as interfaces; sem server.api_key qualquer um cria e inicia campanhas. Dashboard ao vivo em 127.0.0.1 (exposto só via proxy) e dashboard Next.js em 3000. Nenhuma superfície tem favicon. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "0security",
+    "slug": "0security",
+    "repo": "https://github.com/0sec-labs/0security",
+    "licenca": "Apache-2.0",
+    "descricao": "Harness de agentes de segurança ofensiva com console web local e modo servidor.",
+    "papel": "console",
+    "portas": [
+      48123
+    ],
+    "titulo": [
+      "Command Center · 0security",
+      "Sign in - 0security"
+    ],
+    "favicon": {
+      "caminho": "/favicon.ico",
+      "mmh3": 221077541,
+      "md5": "0c86589653e4055ad039db875381bffd"
+    },
+    "strings": [
+      "0-control-token",
+      "zero-web-theme",
+      "Sign in to 0security",
+      "This host name is not allowed. Add it with --allowed-host."
+    ],
+    "rotas": [
+      "/healthz",
+      "/readyz",
+      "/_access/login"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "0security"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Command Center · 0security\"",
+        "http.title:\"Command Center · 0security\" port:48123",
+        "http.title:\"Sign in - 0security\"",
+        "http.title:\"Sign in - 0security\" port:48123",
+        "http.favicon.hash:221077541",
+        "http.html:\"0-control-token\"",
+        "http.html:\"This host name is not allowed. Add it with --allowed-host.\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Command Center · 0security\"",
+        "services.http.response.html_title:\"Command Center · 0security\" and services.port=48123",
+        "services.http.response.html_title:\"Sign in - 0security\"",
+        "services.http.response.html_title:\"Sign in - 0security\" and services.port=48123",
+        "services.http.response.favicons.md5_hash:\"0c86589653e4055ad039db875381bffd\"",
+        "services.http.response.body:\"0-control-token\"",
+        "services.http.response.body:\"This host name is not allowed. Add it with --allowed-host.\""
+      ],
+      "netlas": [
+        "http.title:\"Command Center · 0security\"",
+        "http.title:\"Command Center · 0security\" AND port:48123",
+        "http.title:\"Sign in - 0security\"",
+        "http.title:\"Sign in - 0security\" AND port:48123",
+        "http.favicon.hash_sha256:f60cb559edb56859d26349a6fe05b90412191811a584bf47bd2b612291d105ce",
+        "http.body:\"0-control-token\"",
+        "http.body:\"This host name is not allowed. Add it with --allowed-host.\""
+      ],
+      "zoomeye": [
+        "title=\"Command Center · 0security\"",
+        "title=\"Command Center · 0security\" && port=48123",
+        "title=\"Sign in - 0security\"",
+        "title=\"Sign in - 0security\" && port=48123",
+        "iconhash=\"221077541\"",
+        "http.body=\"0-control-token\"",
+        "http.body=\"This host name is not allowed. Add it with --allowed-host.\""
+      ],
+      "criminalip": [
+        "title: \"Command Center · 0security\"",
+        "title: \"Command Center · 0security\" port: 48123",
+        "title: \"Sign in - 0security\"",
+        "title: \"Sign in - 0security\" port: 48123"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "0security"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Imagem Docker roda modo servidor em 0.0.0.0:48123 com allow list de Host (localhost,127.0.0.1): acesso por IP recebe 403 com a mensagem acima, o que já confirma. Header X-0-Request-ID em toda resposta que passa do Host check. A página local traz meta 0-control-token, que entrega a API inteira. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "pentest-ai",
+    "slug": "pentest-ai",
+    "repo": "https://github.com/0xSteph/pentest-ai",
+    "licenca": "MIT",
+    "descricao": "Plataforma de pentest autônomo com API REST, dashboard e servidor MCP.",
+    "papel": "console",
+    "portas": [
+      8888,
+      8765
+    ],
+    "titulo": [
+      "pentest-ai · dashboard",
+      "pentest-ai - Swagger UI"
+    ],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "Autonomous AI pentesting REST API",
+      "pentest-ai dashboard · localhost",
+      "State-mutating endpoints require PENTEST_AI_API_TOKEN"
+    ],
+    "rotas": [
+      "/dashboard/",
+      "/health",
+      "/version",
+      "/openapi.json",
+      "/docs",
+      "/engagements"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"pentest-ai · dashboard\"",
+        "http.title:\"pentest-ai · dashboard\" port:8888",
+        "http.title:\"pentest-ai - Swagger UI\"",
+        "http.title:\"pentest-ai - Swagger UI\" port:8888",
+        "http.html:\"Autonomous AI pentesting REST API\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"pentest-ai · dashboard\"",
+        "services.http.response.html_title:\"pentest-ai · dashboard\" and services.port=8888",
+        "services.http.response.html_title:\"pentest-ai - Swagger UI\"",
+        "services.http.response.html_title:\"pentest-ai - Swagger UI\" and services.port=8888",
+        "services.http.response.body:\"Autonomous AI pentesting REST API\""
+      ],
+      "netlas": [
+        "http.title:\"pentest-ai · dashboard\"",
+        "http.title:\"pentest-ai · dashboard\" AND port:8888",
+        "http.title:\"pentest-ai - Swagger UI\"",
+        "http.title:\"pentest-ai - Swagger UI\" AND port:8888",
+        "http.body:\"Autonomous AI pentesting REST API\""
+      ],
+      "zoomeye": [
+        "title=\"pentest-ai · dashboard\"",
+        "title=\"pentest-ai · dashboard\" && port=8888",
+        "title=\"pentest-ai - Swagger UI\"",
+        "title=\"pentest-ai - Swagger UI\" && port=8888",
+        "http.body=\"Autonomous AI pentesting REST API\""
+      ],
+      "criminalip": [
+        "title: \"pentest-ai · dashboard\"",
+        "title: \"pentest-ai · dashboard\" port: 8888",
+        "title: \"pentest-ai - Swagger UI\"",
+        "title: \"pentest-ai - Swagger UI\" port: 8888"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/openapi.json",
+      "deve_conter": [
+        "\"title\":\"pentest-ai\"",
+        "Autonomous AI pentesting REST API"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "ptai serve usa loopback; o perfil serve do compose publica 0.0.0.0:8888 e tudo que é leitura fica aberto. GET / responde 307 para /dashboard/. MCP SSE na 8765 com realm Bearer pentest-ai. Sem favicon. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "LuaN1aoAgent",
+    "slug": "luan1aoagent",
+    "repo": "https://github.com/SanMuzZzZz/LuaN1aoAgent",
+    "licenca": "AGPL-3.0",
+    "descricao": "Agente autônomo de pentest (鸾鸟) com planejamento em grafo e workbench web.",
+    "papel": "console",
+    "portas": [
+      8787
+    ],
+    "titulo": [
+      "鸾鸟渗透智能体 · Agent Workbench"
+    ],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "鸾鸟渗透智能体",
+      "luanniao_csrf"
+    ],
+    "rotas": [],
+    "tls_autoassinado": false,
+    "certificados": [
+      "luan1ao",
+      "luanniao"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"鸾鸟渗透智能体\"",
+        "http.title:\"鸾鸟渗透智能体\" port:8787"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"鸾鸟渗透智能体\"",
+        "services.http.response.html_title:\"鸾鸟渗透智能体\" and services.port=8787"
+      ],
+      "netlas": [
+        "http.title:\"鸾鸟渗透智能体\"",
+        "http.title:\"鸾鸟渗透智能体\" AND port:8787"
+      ],
+      "zoomeye": [
+        "title=\"鸾鸟渗透智能体\"",
+        "title=\"鸾鸟渗透智能体\" && port=8787"
+      ],
+      "criminalip": [
+        "title: \"鸾鸟渗透智能体\"",
+        "title: \"鸾鸟渗透智能体\" port: 8787"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "鸾鸟渗透智能体"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Porta 8787 (README). Cookie luanniao_csrf=<token>; Path=/; SameSite=Lax. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "PentestCode",
+    "slug": "pentestcode",
+    "repo": "https://github.com/s0ld13rr/pentestcode",
+    "licenca": "MIT",
+    "descricao": "Sistema multiagente de pentest baseado no OpenCode, com servidor web e API.",
+    "papel": "console",
+    "portas": [
+      4096
+    ],
+    "titulo": [
+      "PentestCode"
+    ],
+    "favicon": {
+      "caminho": "/favicon-v3.ico",
+      "mmh3": -196523122,
+      "md5": "764d06d60be5b1bd3bbffcdb4a826eff"
+    },
+    "strings": [
+      "\"name\": \"PentestCode\"",
+      "oc-theme-preload-script"
+    ],
+    "rotas": [
+      "/site.webmanifest",
+      "/global/health"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "pentestcode"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"PentestCode\"",
+        "http.title:\"PentestCode\" port:4096",
+        "http.favicon.hash:-196523122"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"PentestCode\"",
+        "services.http.response.html_title:\"PentestCode\" and services.port=4096",
+        "services.http.response.favicons.md5_hash:\"764d06d60be5b1bd3bbffcdb4a826eff\""
+      ],
+      "netlas": [
+        "http.title:\"PentestCode\"",
+        "http.title:\"PentestCode\" AND port:4096",
+        "http.favicon.hash_sha256:808e1ca7659cb52e0240aac075ccecdf5539047da02150f2b95e0aa78a44056f"
+      ],
+      "zoomeye": [
+        "title=\"PentestCode\"",
+        "title=\"PentestCode\" && port=4096",
+        "iconhash=\"-196523122\""
+      ],
+      "criminalip": [
+        "title: \"PentestCode\"",
+        "title: \"PentestCode\" port: 4096"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/site.webmanifest",
+      "deve_conter": [
+        "\"name\": \"PentestCode\""
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Servidor do OpenCode renomeado, loopback por padrão. /site.webmanifest é servido mesmo com senha (Basic realm 'Secure Area', usuário pentestcode), então confirma consoles protegidos. /global/health tem a mesma forma do OpenCode (versões 0.x no PentestCode). Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "Clearwing",
+    "slug": "clearwing",
+    "repo": "https://github.com/Lazarus-ai-OSS/clearwing",
+    "licenca": "MIT",
+    "descricao": "Agente de pentest com interface web FastAPI para sessões contra alvos de rede.",
+    "papel": "console",
+    "portas": [
+      8000
+    ],
+    "titulo": [
+      "Clearwing"
+    ],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "Target (IP / hostname / CIDR)",
+      "conn-status",
+      "https://api.minimax.io/v1",
+      "REST and WebSocket API for the Clearwing penetration testing agent"
+    ],
+    "rotas": [
+      "/api/health",
+      "/api/sessions",
+      "/api/operate",
+      "/openapi.json",
+      "/docs"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Clearwing\"",
+        "http.title:\"Clearwing\" port:8000",
+        "http.html:\"Target (IP / hostname / CIDR)\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Clearwing\"",
+        "services.http.response.html_title:\"Clearwing\" and services.port=8000",
+        "services.http.response.body:\"Target (IP / hostname / CIDR)\""
+      ],
+      "netlas": [
+        "http.title:\"Clearwing\"",
+        "http.title:\"Clearwing\" AND port:8000",
+        "http.body:\"Target (IP / hostname / CIDR)\""
+      ],
+      "zoomeye": [
+        "title=\"Clearwing\"",
+        "title=\"Clearwing\" && port=8000",
+        "http.body=\"Target (IP / hostname / CIDR)\""
+      ],
+      "criminalip": [
+        "title: \"Clearwing\"",
+        "title: \"Clearwing\" port: 8000"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/api/health",
+      "deve_conter": [
+        "\"service\":\"clearwing\""
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "Bind padrão loopback; exposto só com --host 0.0.0.0 (uvicorn, HTTP). Sem favicon. Título curto: exigir o rótulo 'Target (IP / hostname / CIDR)' na página. Porta 8000 é a padrão do uvicorn citada na análise, não confirmada aqui. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "T3MP3ST",
+    "slug": "t3mp3st",
+    "repo": "https://github.com/elder-plinius/T3MP3ST",
+    "licenca": "AGPL-3.0",
+    "descricao": "Harness multiagente de red team com recon, OSINT, exploração e dashboard de comando e controle.",
+    "papel": "c2",
+    "portas": [
+      3333
+    ],
+    "titulo": [
+      "T3MP3ST - Command & Control Dashboard"
+    ],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "t3mp3st_api_url"
+    ],
+    "rotas": [],
+    "tls_autoassinado": false,
+    "certificados": [
+      "t3mp3st"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"T3MP3ST - Command & Control Dashboard\"",
+        "http.title:\"T3MP3ST - Command & Control Dashboard\" port:3333",
+        "http.html:\"t3mp3st_api_url\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"T3MP3ST - Command & Control Dashboard\"",
+        "services.http.response.html_title:\"T3MP3ST - Command & Control Dashboard\" and services.port=3333",
+        "services.http.response.body:\"t3mp3st_api_url\""
+      ],
+      "netlas": [
+        "http.title:\"T3MP3ST - Command & Control Dashboard\"",
+        "http.title:\"T3MP3ST - Command & Control Dashboard\" AND port:3333",
+        "http.body:\"t3mp3st_api_url\""
+      ],
+      "zoomeye": [
+        "title=\"T3MP3ST - Command & Control Dashboard\"",
+        "title=\"T3MP3ST - Command & Control Dashboard\" && port=3333",
+        "http.body=\"t3mp3st_api_url\""
+      ],
+      "criminalip": [
+        "title: \"T3MP3ST - Command & Control Dashboard\"",
+        "title: \"T3MP3ST - Command & Control Dashboard\" port: 3333"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "T3MP3ST - Command &amp; Control Dashboard",
+        "t3mp3st_api_url"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "Porta 3333 (Dockerfile). Na confirmação aceitar o título com '&' ou '&amp;'. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "BreachWeave",
+    "slug": "breachweave",
+    "repo": "https://github.com/m-sec-org/BreachWeave",
+    "licenca": "Apache-2.0",
+    "descricao": "Gerenciador de agentes de pentest (Manager/Observer/Solver) sobre pi-mono, com console web em Bun.",
+    "papel": "console",
+    "portas": [],
+    "titulo": [
+      "BreachWeave",
+      "tch-agent"
+    ],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "__tchResizeObserverPatched",
+      "tch-auth-token"
+    ],
+    "rotas": [
+      "/api/runtime/status",
+      "/api/runtime/stream",
+      "/api/config/providers",
+      "/api/auth/settings"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "breachweave"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"BreachWeave\"",
+        "http.title:\"tch-agent\"",
+        "http.html:\"__tchResizeObserverPatched\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"BreachWeave\"",
+        "services.http.response.html_title:\"tch-agent\"",
+        "services.http.response.body:\"__tchResizeObserverPatched\""
+      ],
+      "netlas": [
+        "http.title:\"BreachWeave\"",
+        "http.title:\"tch-agent\"",
+        "http.body:\"__tchResizeObserverPatched\""
+      ],
+      "zoomeye": [
+        "title=\"BreachWeave\"",
+        "title=\"tch-agent\"",
+        "http.body=\"__tchResizeObserverPatched\""
+      ],
+      "criminalip": [
+        "title: \"BreachWeave\"",
+        "title: \"tch-agent\""
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/api/runtime/status",
+      "deve_conter": [
+        "\"docker\"",
+        "\"solvers\""
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "Título 'tch-agent' no ramo main e 'BreachWeave' no ramo pentest. No main, /api/config/providers devolve chaves de modelo sem autenticação. Porta não fixada no código analisado. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "Pentest Harness",
+    "slug": "pentest-harness",
+    "repo": "https://github.com/S1N6H/pentest-harness",
+    "licenca": "MIT",
+    "descricao": "Harness auto-hospedado de agentes de segurança ofensiva (dsh) com UI no navegador.",
+    "papel": "console",
+    "portas": [
+      2323
+    ],
+    "titulo": [
+      "Pentest Harness"
+    ],
+    "favicon": {
+      "caminho": "/favicon.svg",
+      "mmh3": 1217492563,
+      "md5": "67f184f68b5aa49fba9f8d5a0ec6d625"
+    },
+    "strings": [
+      "Pentest Harness — autonomous offensive-security agent harness",
+      "/plugins/@pentest-harness/dsh-client-modules/client.js",
+      "__DSH_BOOT__"
+    ],
+    "rotas": [
+      "/manifest.webmanifest",
+      "/api/"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Pentest Harness\"",
+        "http.title:\"Pentest Harness\" port:2323",
+        "http.favicon.hash:1217492563",
+        "http.html:\"Pentest Harness — autonomous offensive-security agent harness\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Pentest Harness\"",
+        "services.http.response.html_title:\"Pentest Harness\" and services.port=2323",
+        "services.http.response.favicons.md5_hash:\"67f184f68b5aa49fba9f8d5a0ec6d625\"",
+        "services.http.response.body:\"Pentest Harness — autonomous offensive-security agent harness\""
+      ],
+      "netlas": [
+        "http.title:\"Pentest Harness\"",
+        "http.title:\"Pentest Harness\" AND port:2323",
+        "http.favicon.hash_sha256:fe9f1841f562f29fdd84bad8cc0ec6d0e26225d7949a2aef590c322ef0c30ce5",
+        "http.body:\"Pentest Harness — autonomous offensive-security agent harness\""
+      ],
+      "zoomeye": [
+        "title=\"Pentest Harness\"",
+        "title=\"Pentest Harness\" && port=2323",
+        "iconhash=\"1217492563\"",
+        "http.body=\"Pentest Harness — autonomous offensive-security agent harness\""
+      ],
+      "criminalip": [
+        "title: \"Pentest Harness\"",
+        "title: \"Pentest Harness\" port: 2323"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "@pentest-harness/dsh-client-modules"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "UI em 127.0.0.1:2323 (o título é trocável por DSH_CLIENT_TITLE; o caminho do script do plugin sobrevive). /favicon.ico dá 404; o hash só vale se o buscador seguir o <link>. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "CHYing Agent",
+    "slug": "chying-agent",
+    "repo": "https://github.com/yhy0/CHYing-agent",
+    "licenca": "MIT",
+    "descricao": "Agente de pentest para desafios (hackathon Tencent) com dashboard web sem autenticação.",
+    "papel": "console",
+    "portas": [
+      8080,
+      3000
+    ],
+    "titulo": [
+      "CHYing Agent Dashboard"
+    ],
+    "favicon": {
+      "caminho": "/vite.svg (logo padrão do Vite)",
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "Web Dashboard API for CHYing Agent",
+      "bg-[#050a0e]"
+    ],
+    "rotas": [
+      "/api/dashboard/stats",
+      "/api/challenges",
+      "/api/writeups/{id}/generate",
+      "/openapi.json",
+      "/docs"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "chying"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"CHYing Agent Dashboard\"",
+        "http.title:\"CHYing Agent Dashboard\" port:8080",
+        "http.html:\"Web Dashboard API for CHYing Agent\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"CHYing Agent Dashboard\"",
+        "services.http.response.html_title:\"CHYing Agent Dashboard\" and services.port=8080",
+        "services.http.response.body:\"Web Dashboard API for CHYing Agent\""
+      ],
+      "netlas": [
+        "http.title:\"CHYing Agent Dashboard\"",
+        "http.title:\"CHYing Agent Dashboard\" AND port:8080",
+        "http.body:\"Web Dashboard API for CHYing Agent\""
+      ],
+      "zoomeye": [
+        "title=\"CHYing Agent Dashboard\"",
+        "title=\"CHYing Agent Dashboard\" && port=8080",
+        "http.body=\"Web Dashboard API for CHYing Agent\""
+      ],
+      "criminalip": [
+        "title: \"CHYing Agent Dashboard\"",
+        "title: \"CHYing Agent Dashboard\" port: 8080"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/openapi.json",
+      "deve_conter": [
+        "\"title\":\"CHYing Agent Dashboard\""
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Dashboard em 0.0.0.0:8080 sem autenticação (uvicorn). Ícone é o vite.svg padrão (mmh3 -1207029254), comum a qualquer projeto Vite: não usar sozinho. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "cyber-harness",
+    "slug": "cyber-harness",
+    "repo": "https://github.com/chainreactors/cyber-harness",
+    "licenca": "AGPL-3.0",
+    "descricao": "Harness de agentes de cibersegurança em binário único, com Web Hub para nós remotos.",
+    "papel": "console",
+    "portas": [
+      8080,
+      8765
+    ],
+    "titulo": [
+      "Cyber",
+      "AIScan"
+    ],
+    "favicon": {
+      "caminho": "data: URI (SVG embutido)",
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "cyber-theme",
+      "aiscan-theme",
+      "invalid or missing access key"
+    ],
+    "rotas": [
+      "/health",
+      "/api/auth/session",
+      "/api/auth/login",
+      "/api/manifest"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Cyber\"",
+        "http.title:\"Cyber\" port:8080",
+        "http.title:\"AIScan\"",
+        "http.title:\"AIScan\" port:8080",
+        "http.html:\"cyber-theme\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Cyber\"",
+        "services.http.response.html_title:\"Cyber\" and services.port=8080",
+        "services.http.response.html_title:\"AIScan\"",
+        "services.http.response.html_title:\"AIScan\" and services.port=8080",
+        "services.http.response.body:\"cyber-theme\""
+      ],
+      "netlas": [
+        "http.title:\"Cyber\"",
+        "http.title:\"Cyber\" AND port:8080",
+        "http.title:\"AIScan\"",
+        "http.title:\"AIScan\" AND port:8080",
+        "http.body:\"cyber-theme\""
+      ],
+      "zoomeye": [
+        "title=\"Cyber\"",
+        "title=\"Cyber\" && port=8080",
+        "title=\"AIScan\"",
+        "title=\"AIScan\" && port=8080",
+        "http.body=\"cyber-theme\""
+      ],
+      "criminalip": [
+        "title: \"Cyber\"",
+        "title: \"Cyber\" port: 8080",
+        "title: \"AIScan\"",
+        "title: \"AIScan\" port: 8080"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/api/auth/session",
+      "deve_conter": [
+        "\"authenticated\":false"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "Hub HTTP em 127.0.0.1:8080 (docs usam 0.0.0.0:8080). Título 'Cyber' é genérico; exigir 'cyber-theme' (ou 'aiscan-theme' em builds antigos) na página. CORS lista cabeçalhos ConnectRPC. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "NyxStrike",
+    "slug": "nyxstrike",
+    "repo": "https://github.com/CommonHuman-Lab/nyxstrike",
+    "licenca": "AGPL-3.0 (com licença comercial)",
+    "descricao": "Plataforma de pentest com IA derivada do HexStrike, com dashboard e API de ferramentas no mesmo servidor Flask.",
+    "papel": "exploracao",
+    "portas": [
+      8888
+    ],
+    "titulo": [
+      "NyxStrike"
+    ],
+    "favicon": {
+      "caminho": "/assets/favicon-CBc3_nbG.ico",
+      "mmh3": -1255721562,
+      "md5": "3ea8bc0926603ec3a6b570917e3c5678"
+    },
+    "strings": [
+      "NyxStrike Tools API Server is operational",
+      "Pong! NyxStrike Tools API Server is responsive",
+      "github-master-startup"
+    ],
+    "rotas": [
+      "/health",
+      "/ping",
+      "/web-dashboard",
+      "/api/process/execute-async",
+      "/api/tools/{tool}"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "nyxstrike"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"NyxStrike\"",
+        "http.title:\"NyxStrike\" port:8888",
+        "http.favicon.hash:-1255721562",
+        "http.html:\"NyxStrike Tools API Server is operational\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"NyxStrike\"",
+        "services.http.response.html_title:\"NyxStrike\" and services.port=8888",
+        "services.http.response.favicons.md5_hash:\"3ea8bc0926603ec3a6b570917e3c5678\"",
+        "services.http.response.body:\"NyxStrike Tools API Server is operational\""
+      ],
+      "netlas": [
+        "http.title:\"NyxStrike\"",
+        "http.title:\"NyxStrike\" AND port:8888",
+        "http.favicon.hash_sha256:3a732c79cd0940418257e8cd989d2682069a3cc9d49ebee8bfe906c1fb362d64",
+        "http.body:\"NyxStrike Tools API Server is operational\""
+      ],
+      "zoomeye": [
+        "title=\"NyxStrike\"",
+        "title=\"NyxStrike\" && port=8888",
+        "iconhash=\"-1255721562\"",
+        "http.body=\"NyxStrike Tools API Server is operational\""
+      ],
+      "criminalip": [
+        "title: \"NyxStrike\"",
+        "title: \"NyxStrike\" port: 8888"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/ping",
+      "deve_conter": [
+        "NyxStrike Tools API Server is responsive"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Sem token (proxy na frente ou versões 1.4.0 a 1.7.0 em endereço público) é RCE como o HexStrike. Com token, toda rota devolve 401 'Unexpected authorization header format' (página padrão do Werkzeug). Ícone anterior: 1080777268. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "Incalmo",
+    "slug": "incalmo",
+    "repo": "https://github.com/cylabcyberautonomy/Incalmo",
+    "licenca": "MIT",
+    "descricao": "Camada de abstração para ataques multi-host com LLM (CMU), com servidor C2 Flask e UI React.",
+    "papel": "c2",
+    "portas": [
+      8888,
+      3000
+    ],
+    "titulo": [
+      "Incalmo"
+    ],
+    "favicon": {
+      "caminho": "/favicon.ico (padrão do create-react-app)",
+      "mmh3": -2009722838,
+      "md5": "c92b85a5b907c70211f4ec25e29a8c4a"
+    },
+    "strings": [
+      "Incalmo C2 Server API",
+      "Flask + Celery",
+      "running_strategies"
+    ],
+    "rotas": [
+      "/",
+      "/health",
+      "/agents"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "incalmo"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Incalmo\"",
+        "http.title:\"Incalmo\" port:8888",
+        "http.favicon.hash:-2009722838",
+        "http.html:\"Incalmo C2 Server API\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Incalmo\"",
+        "services.http.response.html_title:\"Incalmo\" and services.port=8888",
+        "services.http.response.favicons.md5_hash:\"c92b85a5b907c70211f4ec25e29a8c4a\"",
+        "services.http.response.body:\"Incalmo C2 Server API\""
+      ],
+      "netlas": [
+        "http.title:\"Incalmo\"",
+        "http.title:\"Incalmo\" AND port:8888",
+        "http.favicon.hash_sha256:3d10f7da6c603178340081668c4ac5b3ae9743ca9a262ab0fcd312fbb9f48bdd",
+        "http.body:\"Incalmo C2 Server API\""
+      ],
+      "zoomeye": [
+        "title=\"Incalmo\"",
+        "title=\"Incalmo\" && port=8888",
+        "iconhash=\"-2009722838\"",
+        "http.body=\"Incalmo C2 Server API\""
+      ],
+      "criminalip": [
+        "title: \"Incalmo\"",
+        "title: \"Incalmo\" port: 8888"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "Incalmo C2 Server API"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Servidor C2 em 8888 em todas as interfaces, sem autenticação; /health traz 'running_strategies'. A UI (3000) usa o favicon padrão do create-react-app (mmh3 -2009722838), comum a milhares de sites: só usar junto do título. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "ARIA-X",
+    "slug": "aria-x",
+    "repo": "https://github.com/01NGVI-QINGYI/ARIA-X",
+    "licenca": "AGPL-3.0",
+    "descricao": "Motor local de raciocínio em espaço de estados para pesquisa de segurança, que funde ARTEX, Cairn e PentAGI.",
+    "papel": "console",
+    "portas": [
+      8787
+    ],
+    "titulo": [
+      "ARIA-X · Engagement Console"
+    ],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "autonomous security engagement control plane",
+      "aria-x-mark",
+      "Autonomous Reasoning & Investigation Agent, eXtended"
+    ],
+    "rotas": [
+      "/api/health",
+      "/api/config",
+      "/api/projects"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"ARIA-X · Engagement Console\"",
+        "http.title:\"ARIA-X · Engagement Console\" port:8787",
+        "http.html:\"autonomous security engagement control plane\"",
+        "\"Server: ARIA-X\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"ARIA-X · Engagement Console\"",
+        "services.http.response.html_title:\"ARIA-X · Engagement Console\" and services.port=8787",
+        "services.http.response.body:\"autonomous security engagement control plane\""
+      ],
+      "netlas": [
+        "http.title:\"ARIA-X · Engagement Console\"",
+        "http.title:\"ARIA-X · Engagement Console\" AND port:8787",
+        "http.body:\"autonomous security engagement control plane\""
+      ],
+      "zoomeye": [
+        "title=\"ARIA-X · Engagement Console\"",
+        "title=\"ARIA-X · Engagement Console\" && port=8787",
+        "http.body=\"autonomous security engagement control plane\""
+      ],
+      "criminalip": [
+        "title: \"ARIA-X · Engagement Console\"",
+        "title: \"ARIA-X · Engagement Console\" port: 8787"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "ARIA-X · Engagement Console"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Header Server: ARIA-X/<versão> em toda resposta. /favicon.ico responde 204 vazio (sem hash). Sem token, a API permite criar projetos e iniciar execuções. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "Vigilo",
+    "slug": "vigilo",
+    "repo": "https://github.com/certeu/vigilo",
+    "licenca": "EUPL-1.2",
+    "descricao": "Avaliação de segurança com agentes de IA das próprias aplicações (CERT-EU).",
+    "papel": "varredura",
+    "portas": [
+      8080,
+      80,
+      443
+    ],
+    "titulo": [
+      "Vigilo"
+    ],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "vigilo_token",
+      "Sign in to run assessments.",
+      "Vigilo Platform API"
+    ],
+    "rotas": [
+      "/api/health",
+      "/api/version",
+      "/auth/jwt/login"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Vigilo\"",
+        "http.title:\"Vigilo\" port:8080"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Vigilo\"",
+        "services.http.response.html_title:\"Vigilo\" and services.port=8080"
+      ],
+      "netlas": [
+        "http.title:\"Vigilo\"",
+        "http.title:\"Vigilo\" AND port:8080"
+      ],
+      "zoomeye": [
+        "title=\"Vigilo\"",
+        "title=\"Vigilo\" && port=8080"
+      ],
+      "criminalip": [
+        "title: \"Vigilo\"",
+        "title: \"Vigilo\" port: 8080"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "<title>Vigilo</title>",
+        "frame-ancestors 'none'"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "baixa",
+    "observacoes": "Ferramenta defensiva de avaliação, incluída por estar no catálogo de frameworks agênticos. 'Vigilo' é palavra comum; a CSP do nginx é o segundo sinal (ver cabeçalho). Sem favicon. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "H-Pentest",
+    "slug": "h-pentest",
+    "repo": "https://github.com/hexian2001/H-Pentest",
+    "licenca": null,
+    "descricao": "Plataforma chinesa de pentest com IA, backend FastAPI e console Vite.",
+    "papel": "console",
+    "portas": [
+      8000,
+      5173
+    ],
+    "titulo": [
+      "H-Pentest 渗透测试平台",
+      "H-Pentest 2.0 - Swagger UI"
+    ],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "\"app\":\"H-Pentest",
+      "渗透测试可视化平台 - 全异步重构版"
+    ],
+    "rotas": [
+      "/",
+      "/api/v1/config/all",
+      "/openapi.json",
+      "/docs"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"H-Pentest 渗透测试平台\"",
+        "http.title:\"H-Pentest 渗透测试平台\" port:8000",
+        "http.title:\"H-Pentest 2.0 - Swagger UI\"",
+        "http.title:\"H-Pentest 2.0 - Swagger UI\" port:8000",
+        "http.html:\"\\\"app\\\":\\\"H-Pentest\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"H-Pentest 渗透测试平台\"",
+        "services.http.response.html_title:\"H-Pentest 渗透测试平台\" and services.port=8000",
+        "services.http.response.html_title:\"H-Pentest 2.0 - Swagger UI\"",
+        "services.http.response.html_title:\"H-Pentest 2.0 - Swagger UI\" and services.port=8000",
+        "services.http.response.body:\"\\\"app\\\":\\\"H-Pentest\""
+      ],
+      "netlas": [
+        "http.title:\"H-Pentest 渗透测试平台\"",
+        "http.title:\"H-Pentest 渗透测试平台\" AND port:8000",
+        "http.title:\"H-Pentest 2.0 - Swagger UI\"",
+        "http.title:\"H-Pentest 2.0 - Swagger UI\" AND port:8000",
+        "http.body:\"\\\"app\\\":\\\"H-Pentest\""
+      ],
+      "zoomeye": [
+        "title=\"H-Pentest 渗透测试平台\"",
+        "title=\"H-Pentest 渗透测试平台\" && port=8000",
+        "title=\"H-Pentest 2.0 - Swagger UI\"",
+        "title=\"H-Pentest 2.0 - Swagger UI\" && port=8000",
+        "http.body=\"\\\"app\\\":\\\"H-Pentest\""
+      ],
+      "criminalip": [
+        "title: \"H-Pentest 渗透测试平台\"",
+        "title: \"H-Pentest 渗透测试平台\" port: 8000",
+        "title: \"H-Pentest 2.0 - Swagger UI\"",
+        "title: \"H-Pentest 2.0 - Swagger UI\" port: 8000"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "\"app\":\"H-Pentest",
+        "\"status\":\"running\""
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "API na 8000 responde {\"app\":\"H-Pentest 2.0\",\"version\":\"2.0.0\",\"status\":\"running\"} em /; console de dev na 5173. /api/v1/config/all sem autenticação. Repositório sem licença declarada. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "Virga C2",
+    "slug": "virga",
+    "repo": "https://github.com/r74tech/virga",
+    "licenca": "MIT",
+    "descricao": "Framework de C2 com LLM local embutido nos implantes e controle por linguagem natural via MCP.",
+    "papel": "c2",
+    "portas": [
+      8443,
+      8444,
+      50012,
+      5173
+    ],
+    "titulo": [
+      "Virga C2 - Web UI"
+    ],
+    "favicon": {
+      "caminho": "/vite.svg (logo padrão do Vite)",
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "Virga MCP Server",
+      "Control Virga C2 using natural language"
+    ],
+    "rotas": [
+      "/api/forest",
+      "/api/listeners",
+      "/api/sessions",
+      "/mcp",
+      "/mcp/events"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Virga C2 - Web UI\"",
+        "http.title:\"Virga C2 - Web UI\" port:8443"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Virga C2 - Web UI\"",
+        "services.http.response.html_title:\"Virga C2 - Web UI\" and services.port=8443"
+      ],
+      "netlas": [
+        "http.title:\"Virga C2 - Web UI\"",
+        "http.title:\"Virga C2 - Web UI\" AND port:8443"
+      ],
+      "zoomeye": [
+        "title=\"Virga C2 - Web UI\"",
+        "title=\"Virga C2 - Web UI\" && port=8443"
+      ],
+      "criminalip": [
+        "title: \"Virga C2 - Web UI\"",
+        "title: \"Virga C2 - Web UI\" port: 8443"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/api/forest",
+      "deve_conter": [
+        "\"label\":\"Virga C2\""
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "API admin em 127.0.0.1:8443 no config de exemplo (0.0.0.0 no padrão embutido), MCP Streamable HTTP em :50012 sem autenticação, UI Vite de dev na 5173. Ícone padrão do Vite: não usar sozinho. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "LazyOwn",
+    "slug": "lazyown",
+    "repo": "https://github.com/grisuno/LazyOwn",
+    "licenca": "AGPL-3.0",
+    "descricao": "Framework de red team com C2 'movido a IA' em Flask, página isca e captura de câmera.",
+    "papel": "c2",
+    "portas": [
+      4444
+    ],
+    "titulo": [
+      "LazyOwn Command and Control Center",
+      "Live View Page -  564 plot listing Template"
+    ],
+    "favicon": {
+      "caminho": "/favicon.ico",
+      "mmh3": 538162949,
+      "md5": "9a9fd80f9822e6db9b5b9ed4b62e3568"
+    },
+    "strings": [
+      "Invalid credentials. Please provide valid username and password.",
+      "The <b>First GPL Ai Powered C&C</b>",
+      "urlCompleta + 'capture'"
+    ],
+    "rotas": [
+      "/api/health",
+      "/api/v1/health",
+      "/api/ping",
+      "/capture",
+      "/audio",
+      "/stage/beacon",
+      "/bof/x"
+    ],
+    "tls_autoassinado": true,
+    "certificados": [
+      "lazyown"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"LazyOwn Command and Control Center\"",
+        "http.title:\"LazyOwn Command and Control Center\" port:4444",
+        "http.title:\"Live View Page -  564 plot listing Template\"",
+        "http.title:\"Live View Page -  564 plot listing Template\" port:4444",
+        "http.favicon.hash:538162949",
+        "http.html:\"Please provide valid username and password\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"LazyOwn Command and Control Center\"",
+        "services.http.response.html_title:\"LazyOwn Command and Control Center\" and services.port=4444",
+        "services.http.response.html_title:\"Live View Page -  564 plot listing Template\"",
+        "services.http.response.html_title:\"Live View Page -  564 plot listing Template\" and services.port=4444",
+        "services.http.response.favicons.md5_hash:\"9a9fd80f9822e6db9b5b9ed4b62e3568\"",
+        "services.http.response.body:\"Please provide valid username and password\""
+      ],
+      "netlas": [
+        "http.title:\"LazyOwn Command and Control Center\"",
+        "http.title:\"LazyOwn Command and Control Center\" AND port:4444",
+        "http.title:\"Live View Page -  564 plot listing Template\"",
+        "http.title:\"Live View Page -  564 plot listing Template\" AND port:4444",
+        "http.favicon.hash_sha256:764c378abaa7d801f88d02f57199f6048042fd23d8b231bbdd0132e9064c2cc7",
+        "http.body:\"Please provide valid username and password\""
+      ],
+      "zoomeye": [
+        "title=\"LazyOwn Command and Control Center\"",
+        "title=\"LazyOwn Command and Control Center\" && port=4444",
+        "title=\"Live View Page -  564 plot listing Template\"",
+        "title=\"Live View Page -  564 plot listing Template\" && port=4444",
+        "iconhash=\"538162949\"",
+        "http.body=\"Please provide valid username and password\""
+      ],
+      "criminalip": [
+        "title: \"LazyOwn Command and Control Center\"",
+        "title: \"LazyOwn Command and Control Center\" port: 4444",
+        "title: \"Live View Page -  564 plot listing Template\"",
+        "title: \"Live View Page -  564 plot listing Template\" port: 4444"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/favicon.ico",
+      "deve_conter": [],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "C2 na c2_port (4444 no exemplo/compose), TLS autoassinado CN=<ip>. GET / responde 401 Basic realm 'Login Required' com corpo próprio; /favicon.ico é servido sem login (confirmar pelo md5 9a9fd80f9822e6db9b5b9ed4b62e3568 do conteúdo baixado). Visitante fora da allowlist vê página isca 'Live View Page' (dois espaços no título). Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "MCP Kali Server",
+    "slug": "mcp-kali-server",
+    "repo": "https://github.com/Wh0am123/MCP-Kali-Server",
+    "licenca": "MIT",
+    "descricao": "API Flask que dá a agentes de IA execução de ferramentas e comandos num host Kali.",
+    "papel": "exploracao",
+    "portas": [
+      5000
+    ],
+    "titulo": [],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "Kali Linux Tools API Server is running"
+    ],
+    "rotas": [
+      "/health",
+      "/api/command",
+      "/mcp/capabilities"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.html:\"Kali Linux Tools API Server is running\""
+      ],
+      "censys": [
+        "services.http.response.body:\"Kali Linux Tools API Server is running\""
+      ],
+      "netlas": [
+        "http.body:\"Kali Linux Tools API Server is running\""
+      ],
+      "zoomeye": [
+        "http.body=\"Kali Linux Tools API Server is running\""
+      ],
+      "criminalip": []
+    },
+    "confirmacao": {
+      "caminho": "/health",
+      "deve_conter": [
+        "Kali Linux Tools API Server is running",
+        "all_essential_tools_available"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "Sem página HTML nem favicon; / dá 404 do Werkzeug. Exposto equivale a execução remota de comandos sem autenticação. Só se acha por título/HTML se o buscador indexou /health. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "sapper-v2",
+    "slug": "sapper-v2",
+    "repo": "https://github.com/N1nEmAn/sapper-v2",
+    "licenca": "MIT",
+    "descricao": "Grafo de fatos para agentes de pentest autônomos, com painel 'sapper view --serve'.",
+    "papel": "console",
+    "portas": [
+      2333
+    ],
+    "titulo": [
+      "sapper — engagement graph"
+    ],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "__sapper_graph__",
+      "/*__GRAPH_JSON__*/"
+    ],
+    "rotas": [
+      "/__sapper_graph__/<24 hex>.json"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"sapper — engagement graph\"",
+        "http.title:\"sapper — engagement graph\" port:2333",
+        "http.html:\"__sapper_graph__\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"sapper — engagement graph\"",
+        "services.http.response.html_title:\"sapper — engagement graph\" and services.port=2333",
+        "services.http.response.body:\"__sapper_graph__\""
+      ],
+      "netlas": [
+        "http.title:\"sapper — engagement graph\"",
+        "http.title:\"sapper — engagement graph\" AND port:2333",
+        "http.body:\"__sapper_graph__\""
+      ],
+      "zoomeye": [
+        "title=\"sapper — engagement graph\"",
+        "title=\"sapper — engagement graph\" && port=2333",
+        "http.body=\"__sapper_graph__\""
+      ],
+      "criminalip": [
+        "title: \"sapper — engagement graph\"",
+        "title: \"sapper — engagement graph\" port: 2333"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "sapper — engagement graph",
+        "__sapper_graph__"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Painel em loopback por padrão (exposto com --host 0.0.0.0), sem login; servidor BaseHTTP/0.6 com HTTP/1.0. Porta 2333 é a observada em host exposto, não confirmada como padrão. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "Agentic Bug Hunter",
+    "slug": "agentic-bug-hunter",
+    "repo": "https://github.com/awarexone/Agentic-Bug-Hunter",
+    "licenca": "MIT",
+    "descricao": "Kit de bug bounty para agentes de código com um Hunt Dashboard local.",
+    "papel": "console",
+    "portas": [
+      8777
+    ],
+    "titulo": [
+      "Hunt Dashboard"
+    ],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "Agentic Bug Hunter · local dashboard",
+      "Memory flywheel",
+      "unrecognized Host (DNS-rebinding guard)"
+    ],
+    "rotas": [
+      "/"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Hunt Dashboard\"",
+        "http.title:\"Hunt Dashboard\" port:8777",
+        "http.html:\"Agentic Bug Hunter\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Hunt Dashboard\"",
+        "services.http.response.html_title:\"Hunt Dashboard\" and services.port=8777",
+        "services.http.response.body:\"Agentic Bug Hunter\""
+      ],
+      "netlas": [
+        "http.title:\"Hunt Dashboard\"",
+        "http.title:\"Hunt Dashboard\" AND port:8777",
+        "http.body:\"Agentic Bug Hunter\""
+      ],
+      "zoomeye": [
+        "title=\"Hunt Dashboard\"",
+        "title=\"Hunt Dashboard\" && port=8777",
+        "http.body=\"Agentic Bug Hunter\""
+      ],
+      "criminalip": [
+        "title: \"Hunt Dashboard\"",
+        "title: \"Hunt Dashboard\" port: 8777"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "<title>Hunt Dashboard</title>",
+        "Agentic Bug Hunter"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "Dashboard em 127.0.0.1:8777 com verificação de Host; com bind 0.0.0.0, Host desconhecido recebe 403 'unrecognized Host (DNS-rebinding guard)'. Título genérico: exigir o rodapé. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "Pentest Copilot",
+    "slug": "pentest-copilot",
+    "repo": "https://github.com/bugbasesecurity/pentest-copilot",
+    "licenca": "MIT",
+    "descricao": "Copiloto de pentest da BugBase com frontend Next.js, backend Node e ambiente Kali.",
+    "papel": "console",
+    "portas": [
+      3000,
+      8080
+    ],
+    "titulo": [
+      "Pentest Copilot - Bugbase",
+      "Pentest Copilot by BugBase"
+    ],
+    "favicon": {
+      "caminho": "/favicon.ico",
+      "mmh3": 1206584273,
+      "md5": "dbea649a5dabcc718d2efe48b34f9bfa"
+    },
+    "strings": [
+      "\"registrationOpen\""
+    ],
+    "rotas": [
+      "/api/healthcheck",
+      "/api/auth/registration-status",
+      "/ws/",
+      "/socket.io/"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "pentestcopilot"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Pentest Copilot - Bugbase\"",
+        "http.title:\"Pentest Copilot - Bugbase\" port:3000",
+        "http.title:\"Pentest Copilot by BugBase\"",
+        "http.title:\"Pentest Copilot by BugBase\" port:3000",
+        "http.favicon.hash:1206584273"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Pentest Copilot - Bugbase\"",
+        "services.http.response.html_title:\"Pentest Copilot - Bugbase\" and services.port=3000",
+        "services.http.response.html_title:\"Pentest Copilot by BugBase\"",
+        "services.http.response.html_title:\"Pentest Copilot by BugBase\" and services.port=3000",
+        "services.http.response.favicons.md5_hash:\"dbea649a5dabcc718d2efe48b34f9bfa\""
+      ],
+      "netlas": [
+        "http.title:\"Pentest Copilot - Bugbase\"",
+        "http.title:\"Pentest Copilot - Bugbase\" AND port:3000",
+        "http.title:\"Pentest Copilot by BugBase\"",
+        "http.title:\"Pentest Copilot by BugBase\" AND port:3000",
+        "http.favicon.hash_sha256:c482d86decdc50c53acc747c0e252eb39e5b5cfa69163bea28647c21917ec4f7"
+      ],
+      "zoomeye": [
+        "title=\"Pentest Copilot - Bugbase\"",
+        "title=\"Pentest Copilot - Bugbase\" && port=3000",
+        "title=\"Pentest Copilot by BugBase\"",
+        "title=\"Pentest Copilot by BugBase\" && port=3000",
+        "iconhash=\"1206584273\""
+      ],
+      "criminalip": [
+        "title: \"Pentest Copilot - Bugbase\"",
+        "title: \"Pentest Copilot - Bugbase\" port: 3000",
+        "title: \"Pentest Copilot by BugBase\"",
+        "title: \"Pentest Copilot by BugBase\" port: 3000"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "Pentest Copilot"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "Frontend 3000, backend 8080; versão atual só em loopback, exposição via Caddy/port mapping. O favicon é da BugBase e aparece também nos sites do fornecedor: excluir hostname bugbase.ai. Instalações antigas em modo Kali expunham shellinabox 4200, SSH root 4242, MongoDB 27017, Redis 6379 e noVNC 6080. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "AutoPT",
+    "slug": "autopt",
+    "repo": "https://github.com/evenhu9/AutoPT",
+    "licenca": null,
+    "descricao": "Plataforma acadêmica de pentest web automatizado com agentes LLM e console Flask.",
+    "papel": "console",
+    "portas": [
+      5000
+    ],
+    "titulo": [
+      "AutoPT - 自动化渗透测试平台"
+    ],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "AI Penetration Testing",
+      "ri-shield-keyhole-fill",
+      "xray路径"
+    ],
+    "rotas": [
+      "/api/config",
+      "/api/system/info",
+      "/api/task/start",
+      "/api/vulns",
+      "/api/docker/status"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"AutoPT - 自动化渗透测试平台\"",
+        "http.title:\"AutoPT - 自动化渗透测试平台\" port:5000"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"AutoPT - 自动化渗透测试平台\"",
+        "services.http.response.html_title:\"AutoPT - 自动化渗透测试平台\" and services.port=5000"
+      ],
+      "netlas": [
+        "http.title:\"AutoPT - 自动化渗透测试平台\"",
+        "http.title:\"AutoPT - 自动化渗透测试平台\" AND port:5000"
+      ],
+      "zoomeye": [
+        "title=\"AutoPT - 自动化渗透测试平台\"",
+        "title=\"AutoPT - 自动化渗透测试平台\" && port=5000"
+      ],
+      "criminalip": [
+        "title: \"AutoPT - 自动化渗透测试平台\"",
+        "title: \"AutoPT - 自动化渗透测试平台\" port: 5000"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "AutoPT - 自动化渗透测试平台"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Flask em 0.0.0.0:5000, sem login; /api/config devolve as chaves de modelo em claro. Sem favicon. Repositório sem licença. O upstream Dizzy-K/AutoPT não tem console. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "AntiFox",
+    "slug": "antifox",
+    "repo": "https://github.com/AntiFox-AI/antifox",
+    "licenca": "AGPL-3.0",
+    "descricao": "Plataforma chinesa de pentest autônomo multiagente, derivada do ARTEX.",
+    "papel": "console",
+    "portas": [
+      8787
+    ],
+    "titulo": [
+      "AntiFox — 自主渗透测试控制台"
+    ],
+    "favicon": {
+      "caminho": "/icon.png",
+      "mmh3": -1356779733,
+      "md5": "885700bddad47ba6c1e891db12ad6640"
+    },
+    "strings": [
+      "AI 驱动的自主渗透测试平台",
+      "自主渗透测试控制台",
+      "_next/static"
+    ],
+    "rotas": [
+      "/api/health"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "antifox"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"AntiFox — 自主渗透测试控制台\"",
+        "http.title:\"AntiFox — 自主渗透测试控制台\" port:8787",
+        "http.favicon.hash:-1356779733",
+        "http.html:\"AI 驱动的自主渗透测试平台\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"AntiFox — 自主渗透测试控制台\"",
+        "services.http.response.html_title:\"AntiFox — 自主渗透测试控制台\" and services.port=8787",
+        "services.http.response.favicons.md5_hash:\"885700bddad47ba6c1e891db12ad6640\"",
+        "services.http.response.body:\"AI 驱动的自主渗透测试平台\""
+      ],
+      "netlas": [
+        "http.title:\"AntiFox — 自主渗透测试控制台\"",
+        "http.title:\"AntiFox — 自主渗透测试控制台\" AND port:8787",
+        "http.favicon.hash_sha256:68e261808e123d7f33675acac8ca66132fcbc4e4c70a11c5b76487736b221c68",
+        "http.body:\"AI 驱动的自主渗透测试平台\""
+      ],
+      "zoomeye": [
+        "title=\"AntiFox — 自主渗透测试控制台\"",
+        "title=\"AntiFox — 自主渗透测试控制台\" && port=8787",
+        "iconhash=\"-1356779733\"",
+        "http.body=\"AI 驱动的自主渗透测试平台\""
+      ],
+      "criminalip": [
+        "title: \"AntiFox — 自主渗透测试控制台\"",
+        "title: \"AntiFox — 自主渗透测试控制台\" port: 8787"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "AntiFox",
+        "_next/static"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Fork do ARTEX: mesma arquitetura (UI/API 8787, proxy 8788 em loopback no Dockerfile), docker-compose publica 8787:8787. /icon.png (mmh3 -1356779733) é um dos hashes antigos que terceiros listam para o ARTEX. Realm Basic 'AntiFox' visto em operadores."
+  },
+  {
+    "nome": "Pojun (破军)",
+    "slug": "pojun",
+    "repo": "https://github.com/chu0119/Pojun",
+    "licenca": "AGPL-3.0",
+    "descricao": "Plataforma chinesa de pentest autônomo e operação de red team com C2, derivada do ARTEX.",
+    "papel": "c2",
+    "portas": [
+      8787,
+      8788
+    ],
+    "titulo": [
+      "Console"
+    ],
+    "favicon": {
+      "caminho": "/favicon.ico",
+      "mmh3": 1045559192,
+      "md5": "e3359c0c947d1eea350bbbd3d9bd2625"
+    },
+    "strings": [
+      "Authorized operations console",
+      "_next/static"
+    ],
+    "rotas": [
+      "/api/health"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.favicon.hash:1045559192",
+        "http.favicon.hash:-190047296",
+        "http.html:\"Authorized operations console\""
+      ],
+      "censys": [
+        "services.http.response.favicons.md5_hash:\"e3359c0c947d1eea350bbbd3d9bd2625\"",
+        "services.http.response.favicons.md5_hash:\"b68cdb95c9b88e585cbea40c1fb0dc06\"",
+        "services.http.response.body:\"Authorized operations console\""
+      ],
+      "netlas": [
+        "http.favicon.hash_sha256:3990cc3d5cbfc4fcddaa94dbec6ce97616bfd0e44cae2b5b9187c3d47a50953c",
+        "http.favicon.hash_sha256:6ab40a42bfbba1f484fae6e7993b03961e74365da8c40dd43b0b47424b7ee4fa",
+        "http.body:\"Authorized operations console\""
+      ],
+      "zoomeye": [
+        "iconhash=\"1045559192\"",
+        "iconhash=\"-190047296\"",
+        "http.body=\"Authorized operations console\""
+      ],
+      "criminalip": []
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "Authorized operations console",
+        "_next/static"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "Derivado do ARTEX; título 'Console' é genérico, por isso a confirmação depende da descrição 'Authorized operations console'. Imagem com -addr :8787 -proxy :8788. /icon.svg mmh3 -190047296. Realm Basic 'Pojun' visto em operadores. Nome curto demais para busca em certificados."
+  },
+  {
+    "nome": "ScopeWeaver",
+    "slug": "scopeweaver",
+    "repo": "https://github.com/cskwork/scopeweaver",
+    "licenca": "AGPL-3.0",
+    "descricao": "Console de exploração de segurança multiagente (Go + Next.js), build renomeado do ARTEX.",
+    "papel": "console",
+    "portas": [
+      8787,
+      8788
+    ],
+    "titulo": [
+      "ScopeWeaver — Autonomous Penetration Testing Console"
+    ],
+    "favicon": {
+      "caminho": "/favicon.ico",
+      "mmh3": -576220750,
+      "md5": "cd3ebd16437d6d3963592f7365dd3980"
+    },
+    "strings": [
+      "Console for an LLM-driven autonomous penetration testing system",
+      "_next/static"
+    ],
+    "rotas": [
+      "/api/health"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "scopeweaver"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"ScopeWeaver\"",
+        "http.title:\"ScopeWeaver\" port:8787",
+        "http.favicon.hash:-576220750",
+        "http.favicon.hash:1467280137",
+        "http.html:\"Console for an LLM-driven autonomous penetration testing system\""
+      ],
+      "censys": [
+        "services.http.response.html_title:\"ScopeWeaver\"",
+        "services.http.response.html_title:\"ScopeWeaver\" and services.port=8787",
+        "services.http.response.favicons.md5_hash:\"cd3ebd16437d6d3963592f7365dd3980\"",
+        "services.http.response.favicons.md5_hash:\"93b0d6c0064c3a8c3979669f4796cc74\"",
+        "services.http.response.body:\"Console for an LLM-driven autonomous penetration testing system\""
+      ],
+      "netlas": [
+        "http.title:\"ScopeWeaver\"",
+        "http.title:\"ScopeWeaver\" AND port:8787",
+        "http.favicon.hash_sha256:8b567c0244f2dbee787165aea9c4ddabaaafb0fdb3b29899ac898c60a589856b",
+        "http.favicon.hash_sha256:e6095cd667d9852557257bddfc03721d1fddc16c7a5eab2e602c3fbe2a02848e",
+        "http.body:\"Console for an LLM-driven autonomous penetration testing system\""
+      ],
+      "zoomeye": [
+        "title=\"ScopeWeaver\"",
+        "title=\"ScopeWeaver\" && port=8787",
+        "iconhash=\"-576220750\"",
+        "iconhash=\"1467280137\"",
+        "http.body=\"Console for an LLM-driven autonomous penetration testing system\""
+      ],
+      "criminalip": [
+        "title: \"ScopeWeaver\"",
+        "title: \"ScopeWeaver\" port: 8787"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "ScopeWeaver",
+        "_next/static"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "favicon.ico idêntico ao do ARTEX (mmh3 -576220750): o hash não distingue os dois. /icon.svg mmh3 1467280137. Títulos traduzidos existem (coreano, japonês, espanhol, chinês) via i18n. Compose publica 8787:8787 e 127.0.0.1:8788."
+  },
+  {
+    "nome": "Zen-AI-Pentest",
+    "slug": "zen-ai-pentest",
+    "repo": "https://github.com/SHAdd0WTAka/Zen-Ai-Pentest",
+    "licenca": "MIT",
+    "descricao": "Framework de pentest com agentes de IA, API FastAPI, terminal web e dashboard.",
+    "papel": "console",
+    "portas": [
+      8000,
+      8080
+    ],
+    "titulo": [
+      "Zen-AI-Pentest API - Documentation",
+      "Zen Terminal",
+      "Zen Terminal - Login",
+      "Zen-AI-Pentest Platform"
+    ],
+    "favicon": {
+      "caminho": "/favicon.ico (SVG gerado pela API)",
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "\"name\":\"Zen-AI-Pentest API\"",
+      "Professional Pentesting Framework"
+    ],
+    "rotas": [
+      "/",
+      "/docs",
+      "/redoc",
+      "/health",
+      "/info",
+      "/api/v1/health",
+      "/api/v1/scans"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Zen-AI-Pentest\"",
+        "http.title:\"Zen-AI-Pentest\" port:8000",
+        "http.title:\"Zen Terminal\"",
+        "http.title:\"Zen Terminal\" port:8000"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Zen-AI-Pentest\"",
+        "services.http.response.html_title:\"Zen-AI-Pentest\" and services.port=8000",
+        "services.http.response.html_title:\"Zen Terminal\"",
+        "services.http.response.html_title:\"Zen Terminal\" and services.port=8000"
+      ],
+      "netlas": [
+        "http.title:\"Zen-AI-Pentest\"",
+        "http.title:\"Zen-AI-Pentest\" AND port:8000",
+        "http.title:\"Zen Terminal\"",
+        "http.title:\"Zen Terminal\" AND port:8000"
+      ],
+      "zoomeye": [
+        "title=\"Zen-AI-Pentest\"",
+        "title=\"Zen-AI-Pentest\" && port=8000",
+        "title=\"Zen Terminal\"",
+        "title=\"Zen Terminal\" && port=8000"
+      ],
+      "criminalip": [
+        "title: \"Zen-AI-Pentest\"",
+        "title: \"Zen-AI-Pentest\" port: 8000",
+        "title: \"Zen Terminal\"",
+        "title: \"Zen Terminal\" port: 8000"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/info",
+      "deve_conter": [
+        "Zen-AI-Pentest API"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "API FastAPI em 0.0.0.0:8000 (/ redireciona para /docs, título 'Zen-AI-Pentest API - Documentation'); terminal web na 8080 no compose. O favicon da API é SVG gerado em código (sem arquivo para hash)."
+  },
+  {
+    "nome": "AgenticPentest",
+    "slug": "agenticpentest",
+    "repo": "https://github.com/AaronCaiii/AgenticPentest",
+    "licenca": "MIT",
+    "descricao": "Bancada de red team com agentes, mapeamento de ativos e modelagem de ameaças.",
+    "papel": "console",
+    "portas": [
+      8765
+    ],
+    "titulo": [
+      "AgenticPentest · 团队作战工作台"
+    ],
+    "favicon": {
+      "caminho": "/logo.svg",
+      "mmh3": 1532212281,
+      "md5": "37fbd970c1069afe639360a9809a7d5e"
+    },
+    "strings": [
+      "/scope-editor.js",
+      "AgenticPentest"
+    ],
+    "rotas": [
+      "/api/auth",
+      "/api/engagements",
+      "/api/agent-flows",
+      "/api/job/stream"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [
+      "agenticpentest"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"AgenticPentest\"",
+        "http.title:\"AgenticPentest\" port:8765",
+        "http.favicon.hash:1532212281"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"AgenticPentest\"",
+        "services.http.response.html_title:\"AgenticPentest\" and services.port=8765",
+        "services.http.response.favicons.md5_hash:\"37fbd970c1069afe639360a9809a7d5e\""
+      ],
+      "netlas": [
+        "http.title:\"AgenticPentest\"",
+        "http.title:\"AgenticPentest\" AND port:8765",
+        "http.favicon.hash_sha256:fe28f29302a0ba663a7ea9e484bbb5d1fc1d80586c731d9fabb220966471bb31"
+      ],
+      "zoomeye": [
+        "title=\"AgenticPentest\"",
+        "title=\"AgenticPentest\" && port=8765",
+        "iconhash=\"1532212281\""
+      ],
+      "criminalip": [
+        "title: \"AgenticPentest\"",
+        "title: \"AgenticPentest\" port: 8765"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "AgenticPentest · 团队作战工作台"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Servidor Node em 8765, bind 127.0.0.1 salvo AP_BIND_ADDRESS/BIND_HOST (o compose usa BIND_HOST 0.0.0.0 dentro do container e publica em AP_BIND_ADDRESS)."
+  },
+  {
+    "nome": "Agent-Smith",
+    "slug": "agent-smith",
+    "repo": "https://github.com/0x0pointer/Agent-smith",
+    "licenca": "AGPL-3.0",
+    "descricao": "Agente de hacking open source com dashboard web de findings, sessão e custo.",
+    "papel": "console",
+    "portas": [
+      7777
+    ],
+    "titulo": [
+      "Agent-Smith Pentester Platform"
+    ],
+    "favicon": {
+      "caminho": "/favicon.ico",
+      "mmh3": -2093028642,
+      "md5": "be09ce2ff291fa850888142f95c56364"
+    },
+    "strings": [
+      "Agent-Smith Pentester Platform"
+    ],
+    "rotas": [
+      "/api/findings",
+      "/api/session",
+      "/api/cost",
+      "/api/logs",
+      "/healthz"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Agent-Smith Pentester Platform\"",
+        "http.title:\"Agent-Smith Pentester Platform\" port:7777",
+        "http.favicon.hash:-2093028642"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Agent-Smith Pentester Platform\"",
+        "services.http.response.html_title:\"Agent-Smith Pentester Platform\" and services.port=7777",
+        "services.http.response.favicons.md5_hash:\"be09ce2ff291fa850888142f95c56364\""
+      ],
+      "netlas": [
+        "http.title:\"Agent-Smith Pentester Platform\"",
+        "http.title:\"Agent-Smith Pentester Platform\" AND port:7777",
+        "http.favicon.hash_sha256:c0a0e7a7c355384f880b492297423cbcd59744c114cf9cc831dd209a85649041"
+      ],
+      "zoomeye": [
+        "title=\"Agent-Smith Pentester Platform\"",
+        "title=\"Agent-Smith Pentester Platform\" && port=7777",
+        "iconhash=\"-2093028642\""
+      ],
+      "criminalip": [
+        "title: \"Agent-Smith Pentester Platform\"",
+        "title: \"Agent-Smith Pentester Platform\" port: 7777"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "Agent-Smith Pentester Platform"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "Dashboard FastAPI (title interno 'pentest-agent') em 7777, host 127.0.0.1 salvo DASHBOARD_HOST."
+  },
+  {
+    "nome": "Redteam Orchestrator",
+    "slug": "redteam-orchestrator",
+    "repo": "https://github.com/NeoTheCapt/RedteamAgent",
+    "licenca": null,
+    "descricao": "Agente de red team para labs e pentest web com orquestrador web de projetos.",
+    "papel": "console",
+    "portas": [
+      18000
+    ],
+    "titulo": [
+      "Redteam Orchestrator"
+    ],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "\"app\":\"Redteam Orchestrator\""
+    ],
+    "rotas": [
+      "/healthz",
+      "/auth",
+      "/projects"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Redteam Orchestrator\"",
+        "http.title:\"Redteam Orchestrator\" port:18000"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Redteam Orchestrator\"",
+        "services.http.response.html_title:\"Redteam Orchestrator\" and services.port=18000"
+      ],
+      "netlas": [
+        "http.title:\"Redteam Orchestrator\"",
+        "http.title:\"Redteam Orchestrator\" AND port:18000"
+      ],
+      "zoomeye": [
+        "title=\"Redteam Orchestrator\"",
+        "title=\"Redteam Orchestrator\" && port=18000"
+      ],
+      "criminalip": [
+        "title: \"Redteam Orchestrator\"",
+        "title: \"Redteam Orchestrator\" port: 18000"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/healthz",
+      "deve_conter": [
+        "\"app\":\"Redteam Orchestrator\""
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "alta",
+    "observacoes": "run.sh sobe uvicorn em 0.0.0.0:18000 por padrão. /healthz devolve {\"status\":\"ok\",\"app\":\"Redteam Orchestrator\"}. Sem favicon. Repositório sem licença."
+  },
+  {
+    "nome": "Antares",
+    "slug": "antares",
+    "repo": "https://github.com/enowdev/antares",
+    "licenca": "Apache-2.0",
+    "descricao": "Agente de pentest e assistente auto-hospedado em binário único com UI web.",
+    "papel": "console",
+    "portas": [
+      8787
+    ],
+    "titulo": [
+      "Antares"
+    ],
+    "favicon": {
+      "caminho": "/antares-32.png",
+      "mmh3": 1565467885,
+      "md5": "186f59e5ba4d0c94ec9baa8c3538397d"
+    },
+    "strings": [
+      "A self-hosted AI agent.",
+      "/antares-192.png"
+    ],
+    "rotas": [
+      "/api/health",
+      "/api/version",
+      "/api/auth/status",
+      "/api/commands/run",
+      "/manifest.webmanifest"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Antares\"",
+        "http.title:\"Antares\" port:8787",
+        "http.favicon.hash:1565467885"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Antares\"",
+        "services.http.response.html_title:\"Antares\" and services.port=8787",
+        "services.http.response.favicons.md5_hash:\"186f59e5ba4d0c94ec9baa8c3538397d\""
+      ],
+      "netlas": [
+        "http.title:\"Antares\"",
+        "http.title:\"Antares\" AND port:8787",
+        "http.favicon.hash_sha256:b5c248d0b778977bfa067776ce74b368932bd6d598ac9c4975926bf34ccfd336"
+      ],
+      "zoomeye": [
+        "title=\"Antares\"",
+        "title=\"Antares\" && port=8787",
+        "iconhash=\"1565467885\""
+      ],
+      "criminalip": [
+        "title: \"Antares\"",
+        "title: \"Antares\" port: 8787"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "<title>Antares</title>",
+        "/antares-32.png"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "Porta 8787; host 127.0.0.1 fora de container e 0.0.0.0 dentro. /api/auth/status traz password_required e authenticated. 'Antares' é nome comum: exigir o caminho do ícone."
+  },
+  {
+    "nome": "Mergen",
+    "slug": "mergen",
+    "repo": "https://github.com/TiaMEOWS/mergen",
+    "licenca": "AGPL-3.0",
+    "descricao": "Harness de segurança ofensiva com TUI agêntica e servidor web derivado do OpenCode.",
+    "papel": "console",
+    "portas": [
+      4096
+    ],
+    "titulo": [
+      "Mergen"
+    ],
+    "favicon": {
+      "caminho": "/favicon-v3.svg",
+      "mmh3": 673559018,
+      "md5": "b4cc6d6011c9858845552ef529c75c21"
+    },
+    "strings": [],
+    "rotas": [
+      "/global/health"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Mergen\"",
+        "http.title:\"Mergen\" port:4096",
+        "http.favicon.hash:673559018"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Mergen\"",
+        "services.http.response.html_title:\"Mergen\" and services.port=4096",
+        "services.http.response.favicons.md5_hash:\"b4cc6d6011c9858845552ef529c75c21\""
+      ],
+      "netlas": [
+        "http.title:\"Mergen\"",
+        "http.title:\"Mergen\" AND port:4096",
+        "http.favicon.hash_sha256:2486c30242a099077e59bd4d0a301f1d17404a59dc719586b7c0975cae3c4e52"
+      ],
+      "zoomeye": [
+        "title=\"Mergen\"",
+        "title=\"Mergen\" && port=4096",
+        "iconhash=\"673559018\""
+      ],
+      "criminalip": [
+        "title: \"Mergen\"",
+        "title: \"Mergen\" port: 4096"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "<title>Mergen</title>",
+        "favicon-v3.svg"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "baixa",
+    "observacoes": "Projeto pequeno (poucas estrelas), mesma base do OpenCode (porta 4096). Título curto e nome comum."
+  },
+  {
+    "nome": "Echidna",
+    "slug": "echidna",
+    "repo": "https://github.com/Echidna-Pentest/Echidna",
+    "licenca": null,
+    "descricao": "Ferramenta de pentest colaborativo com terminal web, servidor de API e recomendação de comandos.",
+    "papel": "console",
+    "portas": [
+      8080,
+      8888,
+      8889
+    ],
+    "titulo": [
+      "Echidna"
+    ],
+    "favicon": {
+      "caminho": "/favicon.ico",
+      "mmh3": -391681456,
+      "md5": "442fa3e8164b1f91a59eef4cd8e287cb"
+    },
+    "strings": [],
+    "rotas": [],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.title:\"Echidna\"",
+        "http.title:\"Echidna\" port:8080",
+        "http.favicon.hash:-391681456"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"Echidna\"",
+        "services.http.response.html_title:\"Echidna\" and services.port=8080",
+        "services.http.response.favicons.md5_hash:\"442fa3e8164b1f91a59eef4cd8e287cb\""
+      ],
+      "netlas": [
+        "http.title:\"Echidna\"",
+        "http.title:\"Echidna\" AND port:8080",
+        "http.favicon.hash_sha256:dca312dd6c331dc611ed8a28bcb2e3d016b8a750d637df40e80f3c0831631a45"
+      ],
+      "zoomeye": [
+        "title=\"Echidna\"",
+        "title=\"Echidna\" && port=8080",
+        "iconhash=\"-391681456\""
+      ],
+      "criminalip": [
+        "title: \"Echidna\"",
+        "title: \"Echidna\" port: 8080"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "<title>Echidna</title>"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "baixa",
+    "observacoes": "Compose: web 8080, API 8888 e 8889. Título genérico e favicon possivelmente padrão do Vue CLI (não verificado). Incluído por constar em catálogos de agentes ofensivos; confirmar manualmente."
+  },
+  {
+    "nome": "Hexstrike-redteam",
+    "slug": "hexstrike-redteam",
+    "repo": "https://github.com/Yenn503/Hexstrike-redteam",
+    "licenca": null,
+    "descricao": "Variante do HexStrike que acrescenta geração de payloads de evasão com o BOAZ.",
+    "papel": "exploracao",
+    "portas": [
+      8888
+    ],
+    "titulo": [],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [
+      "# BOAZ Loaders",
+      "BOAZ framework not found at",
+      "HexStrike AI Tools API Server is operational"
+    ],
+    "rotas": [
+      "/health",
+      "/api/boaz/list-loaders",
+      "/api/boaz/list-encoders",
+      "/api/boaz/generate-payload"
+    ],
+    "tls_autoassinado": false,
+    "certificados": [],
+    "consultas": {
+      "shodan": [
+        "http.html:\"# BOAZ Loaders\""
+      ],
+      "censys": [
+        "services.http.response.body:\"# BOAZ Loaders\""
+      ],
+      "netlas": [
+        "http.body:\"# BOAZ Loaders\""
+      ],
+      "zoomeye": [
+        "http.body=\"# BOAZ Loaders\""
+      ],
+      "criminalip": []
+    },
+    "confirmacao": {
+      "caminho": "/api/boaz/list-loaders?category=all",
+      "deve_conter": [
+        "# BOAZ Loaders"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "media",
+    "observacoes": "Mesmo servidor do HexStrike (8888, sem autenticação) com rotas /api/boaz/. Sem página HTML. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  },
+  {
+    "nome": "AIRecon",
+    "slug": "airecon",
+    "repo": "https://github.com/pikpikcu/airecon",
+    "licenca": "MIT",
+    "descricao": "Agente autônomo de reconhecimento com Ollama local e sandbox Kali; sobe uma instância SearXNG.",
+    "papel": "varredura",
+    "portas": [
+      8080
+    ],
+    "titulo": [
+      "AIRecon Search"
+    ],
+    "favicon": {
+      "caminho": null,
+      "mmh3": null,
+      "md5": null
+    },
+    "strings": [],
+    "rotas": [],
+    "tls_autoassinado": false,
+    "certificados": [
+      "airecon"
+    ],
+    "consultas": {
+      "shodan": [
+        "http.title:\"AIRecon Search\"",
+        "http.title:\"AIRecon Search\" port:8080"
+      ],
+      "censys": [
+        "services.http.response.html_title:\"AIRecon Search\"",
+        "services.http.response.html_title:\"AIRecon Search\" and services.port=8080"
+      ],
+      "netlas": [
+        "http.title:\"AIRecon Search\"",
+        "http.title:\"AIRecon Search\" AND port:8080"
+      ],
+      "zoomeye": [
+        "title=\"AIRecon Search\"",
+        "title=\"AIRecon Search\" && port=8080"
+      ],
+      "criminalip": [
+        "title: \"AIRecon Search\"",
+        "title: \"AIRecon Search\" port: 8080"
+      ]
+    },
+    "confirmacao": {
+      "caminho": "/",
+      "deve_conter": [
+        "AIRecon Search"
+      ],
+      "nao_deve_conter": []
+    },
+    "confianca_da_assinatura": "baixa",
+    "observacoes": "O agente em si é TUI; a única página é a instância SearXNG com nome 'AIRecon Search' (configurável). Exposta, indica o host do operador, não o console. Sinais conferidos com o código no GitHub (título lido do index.html do repositório; favicon baixado e recalculado quando existe); demais detalhes seguem a análise de código publicada em ThreatDefence/agentic-attack-detections."
+  }
+]
