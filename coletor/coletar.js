@@ -19,6 +19,7 @@ const ARQ_AGENTES = caminho.join(RAIZ, 'dados', 'agentes.json');
 const ARQ_RELATOS = caminho.join(__dirname, 'relatos.txt');
 const CAMPOS = ['ip', 'dominio', 'agentes', 'conf', 'score', 'portas', 'pais', 'cidade', 'lat', 'lon', 'asn', 'provedor', 'primeiro', 'ultimo', 'fontes', 'sinais', 'tags', 'abuso', 'dias'];
 const DIAS_PARA_SAIR = 30;
+const MIN_SINAIS_PROVAVEL = 2;
 const NUNCA_LISTAR = new Set(fs.readFileSync(caminho.join(__dirname, 'nunca-listar.txt'), 'utf8').split(/\r?\n/).map(l => l.split('#')[0].trim()).filter(Boolean));
 // texto de fora (provedor, domínio, abuso) sai sem caracteres que possam virar marcação
 const limpar = (v, max = 300) => String(v ?? '').replace(/[<>"`\u0000-\u001f\u007f]/g, '').slice(0, max);
@@ -142,7 +143,9 @@ async function principal() {
     const r = await conferir({ ip: g.ip, porta: [...g.portas][0] || 0 }, assinatura);
     conferidos++;
     const atual = base.get(g.ip);
-    if (!r.ok && !g.fontes.size) return; // já estava na base e não respondeu: só envelhece
+    // sem conferência positiva, só entra (ou se atualiza) com pelo menos 2 sinais da assinatura;
+    // endereço solto em issue ou título genérico sozinho não basta
+    if (!r.ok && (r.sinais || []).length < MIN_SINAIS_PROVAVEL) return;
     const h = atual || { ip: g.ip, dominio: '', agentes: [], portas: [], sinais: [], tags: [], primeiro: hoje, vistoPor: new Set(), fontes: 0 };
     if (!h.agentes.includes(g.agente)) h.agentes.push(g.agente);
     for (const p of g.portas) if (!h.portas.includes(p)) h.portas.push(p);
@@ -172,6 +175,7 @@ async function principal() {
     const dias = (Date.parse(hoje) - Date.parse(h.ultimo)) / DIA;
     if (dias > DIAS_PARA_SAIR || NUNCA_LISTAR.has(h.ip)) continue;
     if (h.confirmado === undefined) h.confirmado = h.conf === 'c';
+    if (!h.confirmado && (h.sinais || []).length < MIN_SINAIS_PROVAVEL) continue;
     Object.assign(h, Object.fromEntries(Object.entries(geo(h.ip)).filter(([, v]) => v !== '' && v != null && v !== 0)));
     const confianca = (porNome.get(h.agentes[0]) || {}).confianca_da_assinatura;
     h.score = calcularScore(h, confianca);
