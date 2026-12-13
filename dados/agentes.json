@@ -1,1 +1,686 @@
-[]
+[
+ {
+  "nome": "ARTEX",
+  "slug": "artex",
+  "papel": "console",
+  "descricao": "Sistema autônomo de pentest com agentes LLM, console Next.js servido por binário Go.",
+  "repo": "https://github.com/BaaRai/ARTEX",
+  "portas": [
+   8787,
+   8788
+  ]
+ },
+ {
+  "nome": "CyberStrikeAI",
+  "slug": "cyberstrikeai",
+  "papel": "c2",
+  "descricao": "Console Go de pentest com agentes de IA, que também gera implantes, sobe listeners de C2 e gerencia webshells.",
+  "repo": "https://github.com/Sycun/CyberStrikeAI",
+  "portas": [
+   8080
+  ]
+ },
+ {
+  "nome": "PentAGI",
+  "slug": "pentagi",
+  "papel": "console",
+  "descricao": "Sistema de agentes autônomos (Go + React) que executam pentest em containers Kali por engajamento.",
+  "repo": "https://github.com/vxcontrol/pentagi",
+  "portas": [
+   8443,
+   8080
+  ]
+ },
+ {
+  "nome": "DeepAudit",
+  "slug": "deepaudit",
+  "papel": "exploracao",
+  "descricao": "Plataforma de auditoria de código com equipe de agentes de IA e verificação de PoC em sandbox.",
+  "repo": "https://github.com/lintsinghua/DeepAudit",
+  "portas": [
+   3000,
+   8000
+  ]
+ },
+ {
+  "nome": "Cairn",
+  "slug": "cairn",
+  "papel": "console",
+  "descricao": "Motor Python que coordena agentes de código de terceiros num grafo de fatos para explorar alvos.",
+  "repo": "https://github.com/oritera/Cairn",
+  "portas": [
+   8000
+  ]
+ },
+ {
+  "nome": "RedAmon",
+  "slug": "redamon",
+  "papel": "console",
+  "descricao": "Framework de red team com IA que mapeia a superfície de ataque num grafo e executa exploração com agentes.",
+  "repo": "https://github.com/samugit83/redamon",
+  "portas": [
+   3000,
+   8090
+  ]
+ },
+ {
+  "nome": "Viper",
+  "slug": "viper",
+  "papel": "c2",
+  "descricao": "Plataforma gráfica de simulação de adversário e red team (C2 sobre Metasploit) com agente LLM embutido.",
+  "repo": "https://github.com/FunnyWolf/Viper",
+  "portas": [
+   60000
+  ]
+ },
+ {
+  "nome": "StrikeAgent AtkBrain-Flash",
+  "slug": "strikeagent-atkbrain-flash",
+  "papel": "console",
+  "descricao": "Plataforma chinesa de pentest com agentes de IA (Pi + DeepSeek), focada em CTF e ambientes controlados.",
+  "repo": "https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash",
+  "portas": [
+   2334,
+   2333
+  ]
+ },
+ {
+  "nome": "Strix",
+  "slug": "strix",
+  "papel": "console",
+  "descricao": "Ferramenta de pentest com agentes de IA; o comando 'strix view' serve um visualizador web dos resultados.",
+  "repo": "https://github.com/usestrix/strix",
+  "portas": [
+   8080
+  ]
+ },
+ {
+  "nome": "AutoCVE",
+  "slug": "autocve",
+  "papel": "exploracao",
+  "descricao": "Plataforma de descoberta de CVEs com agentes que auditam código-fonte e verificam as falhas (derivada do DeepAudit).",
+  "repo": "https://github.com/larlarua/AutoCVE",
+  "portas": [
+   3000,
+   8000
+  ]
+ },
+ {
+  "nome": "Xalgorix",
+  "slug": "xalgorix",
+  "papel": "console",
+  "descricao": "Agente de pentest em Go que verifica cada achado com exploração, com dashboard web.",
+  "repo": "https://github.com/xalgorix/xalgorix",
+  "portas": [
+   9137
+  ]
+ },
+ {
+  "nome": "CyberStrike",
+  "slug": "cyberstrike",
+  "papel": "console",
+  "descricao": "Harness de segurança ofensiva em TypeScript com agentes de IA e servidor web (cyberstrike serve/web).",
+  "repo": "https://github.com/CyberStrikeus/CyberStrike",
+  "portas": [
+   4096
+  ]
+ },
+ {
+  "nome": "AIDA",
+  "slug": "aida",
+  "papel": "console",
+  "descricao": "Plataforma que transforma qualquer LLM num pentester autônomo, com escopo definido pelo operador e ferramentas em container.",
+  "repo": "https://github.com/Vasco0x4/AIDA",
+  "portas": [
+   31337,
+   8000
+  ]
+ },
+ {
+  "nome": "Decepticon",
+  "slug": "decepticon",
+  "papel": "console",
+  "descricao": "Agente autônomo de hacking para red team baseado em LangGraph, com sandbox de execução.",
+  "repo": "https://github.com/BitterSecurity/Decepticon",
+  "portas": [
+   3000,
+   9999,
+   2024
+  ]
+ },
+ {
+  "nome": "Hermes Agent",
+  "slug": "hermes-agent",
+  "papel": "console",
+  "descricao": "Agente de uso geral da Nous Research, usado por atacantes com modo yolo e skills ofensivas; tem dashboard web.",
+  "repo": "https://github.com/NousResearch/hermes-agent",
+  "portas": [
+   9119,
+   8878
+  ]
+ },
+ {
+  "nome": "BugTraceAI",
+  "slug": "bugtraceai",
+  "papel": "varredura",
+  "descricao": "Suíte auto-hospedada de pentest web com scanner agêntico, API e interface de analista.",
+  "repo": "https://github.com/BugTraceAI/BugTraceAI",
+  "portas": [
+   6869,
+   8000
+  ]
+ },
+ {
+  "nome": "Chufeng Agent Core",
+  "slug": "chufeng-agent-core",
+  "papel": "console",
+  "descricao": "Workspace de agentes 'de segurança local' para CTF, forense e pentest, sem código público encontrado.",
+  "repo": null,
+  "portas": [
+   8765,
+   8080
+  ]
+ },
+ {
+  "nome": "Muteki",
+  "slug": "muteki",
+  "papel": "console",
+  "descricao": "Harness de segurança ofensiva com agentes de IA (Rust + React) para pentest e competições CTF.",
+  "repo": "https://github.com/FishCodeTech/muteki",
+  "portas": [
+   3101
+  ]
+ },
+ {
+  "nome": "REDCELL",
+  "slug": "redcell",
+  "papel": "console",
+  "descricao": "Plataforma de red team em que agentes LangGraph conduzem o pentest de ponta a ponta num container Kali.",
+  "repo": "https://github.com/martian56/redcell",
+  "portas": [
+   80,
+   443
+  ]
+ },
+ {
+  "nome": "Z3r0",
+  "slug": "z3r0",
+  "papel": "console",
+  "descricao": "Bancada de red team com agentes especialistas, ferramentas em sandbox e pool de proxies de saída.",
+  "repo": "https://github.com/yv1ing/Z3r0",
+  "portas": [
+   8000
+  ]
+ },
+ {
+  "nome": "Vulnerator AI",
+  "slug": "vulnerator-ai",
+  "papel": "console",
+  "descricao": "Agente de pentest em ciclo OODA com cérebro Hermes, ferramentas Kali e Playwright via MCP e proxy Caido.",
+  "repo": "https://github.com/irraz/vulnerator-ai",
+  "portas": [
+   9100
+  ]
+ },
+ {
+  "nome": "open-kritt",
+  "slug": "open-kritt",
+  "papel": "exploracao",
+  "descricao": "Ferramenta de pesquisa de vulnerabilidades em código com agentes que encontram e validam falhas.",
+  "repo": "https://github.com/Kritt-ai/open-kritt",
+  "portas": [
+   5173,
+   3002,
+   8090
+  ]
+ },
+ {
+  "nome": "WormXGPT",
+  "slug": "wormxgpt",
+  "papel": "console",
+  "descricao": "Terminal web 'sem filtros' que chama ferramentas de segurança a partir de um modelo, com ponte MCP local.",
+  "repo": "https://github.com/gaur-avvv/wormxgpt",
+  "portas": [
+   3000,
+   3002
+  ]
+ },
+ {
+  "nome": "HexStrike AI",
+  "slug": "hexstrike-ai",
+  "papel": "exploracao",
+  "descricao": "Servidor MCP/Flask que expõe mais de 150 ferramentas de segurança para agentes de IA, sem autenticação.",
+  "repo": "https://github.com/0x4m4/hexstrike-ai",
+  "portas": [
+   8888
+  ]
+ },
+ {
+  "nome": "NeuroSploit",
+  "slug": "neurosploit",
+  "papel": "c2",
+  "descricao": "Framework de pentest com vários modelos (Rust + console Node) com C2, webshells e túnel embutidos.",
+  "repo": "https://github.com/JoasASantos/NeuroSploit",
+  "portas": [
+   4173
+  ]
+ },
+ {
+  "nome": "Nebula",
+  "slug": "nebula",
+  "papel": "console",
+  "descricao": "Harness de segurança local-first com workspace web, terminal e agentes para engajamentos de pentest.",
+  "repo": "https://github.com/berylliumsec/nebula",
+  "portas": [
+   8000,
+   8765
+  ]
+ },
+ {
+  "nome": "CAI (Cybersecurity AI)",
+  "slug": "cai",
+  "papel": "exploracao",
+  "descricao": "Framework de agentes de segurança da Alias Robotics; 'cai --api' sobe uma API HTTP de sessões que executam shell.",
+  "repo": "https://github.com/aliasrobotics/cai",
+  "portas": [
+   8000,
+   8080
+  ]
+ },
+ {
+  "nome": "PentestGPT",
+  "slug": "pentestgpt",
+  "papel": "console",
+  "descricao": "Framework agêntico de pentest com LLM; roda como CLI/TUI, sem console web próprio.",
+  "repo": "https://github.com/GreyDGL/PentestGPT",
+  "portas": []
+ },
+ {
+  "nome": "Villager",
+  "slug": "villager",
+  "papel": "c2",
+  "descricao": "Framework chinês de pentest com IA (Cyberspike), distribuído como pacote no PyPI e associado a uso malicioso.",
+  "repo": null,
+  "portas": [
+   37695,
+   25989,
+   1611
+  ]
+ },
+ {
+  "nome": "Agent Zero",
+  "slug": "agent-zero",
+  "papel": "console",
+  "descricao": "Framework de agente de uso geral que roda como root num container Kali, com interface web.",
+  "repo": "https://github.com/agent0ai/agent-zero",
+  "portas": [
+   50080,
+   80
+  ]
+ },
+ {
+  "nome": "Pentest Swarm AI",
+  "slug": "pentest-swarm-ai",
+  "papel": "console",
+  "descricao": "CLI em Go com agentes de recon, exploração e relatório, com dashboard ao vivo e API de campanhas.",
+  "repo": "https://github.com/Armur-Ai/Pentest-Swarm-AI",
+  "portas": [
+   8080,
+   3000
+  ]
+ },
+ {
+  "nome": "0security",
+  "slug": "0security",
+  "papel": "console",
+  "descricao": "Harness de agentes de segurança ofensiva com console web local e modo servidor.",
+  "repo": "https://github.com/0sec-labs/0security",
+  "portas": [
+   48123
+  ]
+ },
+ {
+  "nome": "pentest-ai",
+  "slug": "pentest-ai",
+  "papel": "console",
+  "descricao": "Plataforma de pentest autônomo com API REST, dashboard e servidor MCP.",
+  "repo": "https://github.com/0xSteph/pentest-ai",
+  "portas": [
+   8888,
+   8765
+  ]
+ },
+ {
+  "nome": "LuaN1aoAgent",
+  "slug": "luan1aoagent",
+  "papel": "console",
+  "descricao": "Agente autônomo de pentest (鸾鸟) com planejamento em grafo e workbench web.",
+  "repo": "https://github.com/SanMuzZzZz/LuaN1aoAgent",
+  "portas": [
+   8787
+  ]
+ },
+ {
+  "nome": "PentestCode",
+  "slug": "pentestcode",
+  "papel": "console",
+  "descricao": "Sistema multiagente de pentest baseado no OpenCode, com servidor web e API.",
+  "repo": "https://github.com/s0ld13rr/pentestcode",
+  "portas": [
+   4096
+  ]
+ },
+ {
+  "nome": "Clearwing",
+  "slug": "clearwing",
+  "papel": "console",
+  "descricao": "Agente de pentest com interface web FastAPI para sessões contra alvos de rede.",
+  "repo": "https://github.com/Lazarus-ai-OSS/clearwing",
+  "portas": [
+   8000
+  ]
+ },
+ {
+  "nome": "T3MP3ST",
+  "slug": "t3mp3st",
+  "papel": "c2",
+  "descricao": "Harness multiagente de red team com recon, OSINT, exploração e dashboard de comando e controle.",
+  "repo": "https://github.com/elder-plinius/T3MP3ST",
+  "portas": [
+   3333
+  ]
+ },
+ {
+  "nome": "BreachWeave",
+  "slug": "breachweave",
+  "papel": "console",
+  "descricao": "Gerenciador de agentes de pentest (Manager/Observer/Solver) sobre pi-mono, com console web em Bun.",
+  "repo": "https://github.com/m-sec-org/BreachWeave",
+  "portas": []
+ },
+ {
+  "nome": "Pentest Harness",
+  "slug": "pentest-harness",
+  "papel": "console",
+  "descricao": "Harness auto-hospedado de agentes de segurança ofensiva (dsh) com UI no navegador.",
+  "repo": "https://github.com/S1N6H/pentest-harness",
+  "portas": [
+   2323
+  ]
+ },
+ {
+  "nome": "CHYing Agent",
+  "slug": "chying-agent",
+  "papel": "console",
+  "descricao": "Agente de pentest para desafios (hackathon Tencent) com dashboard web sem autenticação.",
+  "repo": "https://github.com/yhy0/CHYing-agent",
+  "portas": [
+   8080,
+   3000
+  ]
+ },
+ {
+  "nome": "cyber-harness",
+  "slug": "cyber-harness",
+  "papel": "console",
+  "descricao": "Harness de agentes de cibersegurança em binário único, com Web Hub para nós remotos.",
+  "repo": "https://github.com/chainreactors/cyber-harness",
+  "portas": [
+   8080,
+   8765
+  ]
+ },
+ {
+  "nome": "NyxStrike",
+  "slug": "nyxstrike",
+  "papel": "exploracao",
+  "descricao": "Plataforma de pentest com IA derivada do HexStrike, com dashboard e API de ferramentas no mesmo servidor Flask.",
+  "repo": "https://github.com/CommonHuman-Lab/nyxstrike",
+  "portas": [
+   8888
+  ]
+ },
+ {
+  "nome": "Incalmo",
+  "slug": "incalmo",
+  "papel": "c2",
+  "descricao": "Camada de abstração para ataques multi-host com LLM (CMU), com servidor C2 Flask e UI React.",
+  "repo": "https://github.com/cylabcyberautonomy/Incalmo",
+  "portas": [
+   8888,
+   3000
+  ]
+ },
+ {
+  "nome": "ARIA-X",
+  "slug": "aria-x",
+  "papel": "console",
+  "descricao": "Motor local de raciocínio em espaço de estados para pesquisa de segurança, que funde ARTEX, Cairn e PentAGI.",
+  "repo": "https://github.com/01NGVI-QINGYI/ARIA-X",
+  "portas": [
+   8787
+  ]
+ },
+ {
+  "nome": "Vigilo",
+  "slug": "vigilo",
+  "papel": "varredura",
+  "descricao": "Avaliação de segurança com agentes de IA das próprias aplicações (CERT-EU).",
+  "repo": "https://github.com/certeu/vigilo",
+  "portas": [
+   8080,
+   80,
+   443
+  ]
+ },
+ {
+  "nome": "H-Pentest",
+  "slug": "h-pentest",
+  "papel": "console",
+  "descricao": "Plataforma chinesa de pentest com IA, backend FastAPI e console Vite.",
+  "repo": "https://github.com/hexian2001/H-Pentest",
+  "portas": [
+   8000,
+   5173
+  ]
+ },
+ {
+  "nome": "Virga C2",
+  "slug": "virga",
+  "papel": "c2",
+  "descricao": "Framework de C2 com LLM local embutido nos implantes e controle por linguagem natural via MCP.",
+  "repo": "https://github.com/r74tech/virga",
+  "portas": [
+   8443,
+   8444,
+   50012,
+   5173
+  ]
+ },
+ {
+  "nome": "LazyOwn",
+  "slug": "lazyown",
+  "papel": "c2",
+  "descricao": "Framework de red team com C2 'movido a IA' em Flask, página isca e captura de câmera.",
+  "repo": "https://github.com/grisuno/LazyOwn",
+  "portas": [
+   4444
+  ]
+ },
+ {
+  "nome": "MCP Kali Server",
+  "slug": "mcp-kali-server",
+  "papel": "exploracao",
+  "descricao": "API Flask que dá a agentes de IA execução de ferramentas e comandos num host Kali.",
+  "repo": "https://github.com/Wh0am123/MCP-Kali-Server",
+  "portas": [
+   5000
+  ]
+ },
+ {
+  "nome": "sapper-v2",
+  "slug": "sapper-v2",
+  "papel": "console",
+  "descricao": "Grafo de fatos para agentes de pentest autônomos, com painel 'sapper view --serve'.",
+  "repo": "https://github.com/N1nEmAn/sapper-v2",
+  "portas": [
+   2333
+  ]
+ },
+ {
+  "nome": "Agentic Bug Hunter",
+  "slug": "agentic-bug-hunter",
+  "papel": "console",
+  "descricao": "Kit de bug bounty para agentes de código com um Hunt Dashboard local.",
+  "repo": "https://github.com/awarexone/Agentic-Bug-Hunter",
+  "portas": [
+   8777
+  ]
+ },
+ {
+  "nome": "Pentest Copilot",
+  "slug": "pentest-copilot",
+  "papel": "console",
+  "descricao": "Copiloto de pentest da BugBase com frontend Next.js, backend Node e ambiente Kali.",
+  "repo": "https://github.com/bugbasesecurity/pentest-copilot",
+  "portas": [
+   3000,
+   8080
+  ]
+ },
+ {
+  "nome": "AutoPT",
+  "slug": "autopt",
+  "papel": "console",
+  "descricao": "Plataforma acadêmica de pentest web automatizado com agentes LLM e console Flask.",
+  "repo": "https://github.com/evenhu9/AutoPT",
+  "portas": [
+   5000
+  ]
+ },
+ {
+  "nome": "AntiFox",
+  "slug": "antifox",
+  "papel": "console",
+  "descricao": "Plataforma chinesa de pentest autônomo multiagente, derivada do ARTEX.",
+  "repo": "https://github.com/AntiFox-AI/antifox",
+  "portas": [
+   8787
+  ]
+ },
+ {
+  "nome": "Pojun (破军)",
+  "slug": "pojun",
+  "papel": "c2",
+  "descricao": "Plataforma chinesa de pentest autônomo e operação de red team com C2, derivada do ARTEX.",
+  "repo": "https://github.com/chu0119/Pojun",
+  "portas": [
+   8787,
+   8788
+  ]
+ },
+ {
+  "nome": "ScopeWeaver",
+  "slug": "scopeweaver",
+  "papel": "console",
+  "descricao": "Console de exploração de segurança multiagente (Go + Next.js), build renomeado do ARTEX.",
+  "repo": "https://github.com/cskwork/scopeweaver",
+  "portas": [
+   8787,
+   8788
+  ]
+ },
+ {
+  "nome": "Zen-AI-Pentest",
+  "slug": "zen-ai-pentest",
+  "papel": "console",
+  "descricao": "Framework de pentest com agentes de IA, API FastAPI, terminal web e dashboard.",
+  "repo": "https://github.com/SHAdd0WTAka/Zen-Ai-Pentest",
+  "portas": [
+   8000,
+   8080
+  ]
+ },
+ {
+  "nome": "AgenticPentest",
+  "slug": "agenticpentest",
+  "papel": "console",
+  "descricao": "Bancada de red team com agentes, mapeamento de ativos e modelagem de ameaças.",
+  "repo": "https://github.com/AaronCaiii/AgenticPentest",
+  "portas": [
+   8765
+  ]
+ },
+ {
+  "nome": "Agent-Smith",
+  "slug": "agent-smith",
+  "papel": "console",
+  "descricao": "Agente de hacking open source com dashboard web de findings, sessão e custo.",
+  "repo": "https://github.com/0x0pointer/Agent-smith",
+  "portas": [
+   7777
+  ]
+ },
+ {
+  "nome": "Redteam Orchestrator",
+  "slug": "redteam-orchestrator",
+  "papel": "console",
+  "descricao": "Agente de red team para labs e pentest web com orquestrador web de projetos.",
+  "repo": "https://github.com/NeoTheCapt/RedteamAgent",
+  "portas": [
+   18000
+  ]
+ },
+ {
+  "nome": "Antares",
+  "slug": "antares",
+  "papel": "console",
+  "descricao": "Agente de pentest e assistente auto-hospedado em binário único com UI web.",
+  "repo": "https://github.com/enowdev/antares",
+  "portas": [
+   8787
+  ]
+ },
+ {
+  "nome": "Mergen",
+  "slug": "mergen",
+  "papel": "console",
+  "descricao": "Harness de segurança ofensiva com TUI agêntica e servidor web derivado do OpenCode.",
+  "repo": "https://github.com/TiaMEOWS/mergen",
+  "portas": [
+   4096
+  ]
+ },
+ {
+  "nome": "Echidna",
+  "slug": "echidna",
+  "papel": "console",
+  "descricao": "Ferramenta de pentest colaborativo com terminal web, servidor de API e recomendação de comandos.",
+  "repo": "https://github.com/Echidna-Pentest/Echidna",
+  "portas": [
+   8080,
+   8888,
+   8889
+  ]
+ },
+ {
+  "nome": "Hexstrike-redteam",
+  "slug": "hexstrike-redteam",
+  "papel": "exploracao",
+  "descricao": "Variante do HexStrike que acrescenta geração de payloads de evasão com o BOAZ.",
+  "repo": "https://github.com/Yenn503/Hexstrike-redteam",
+  "portas": [
+   8888
+  ]
+ },
+ {
+  "nome": "AIRecon",
+  "slug": "airecon",
+  "papel": "varredura",
+  "descricao": "Agente autônomo de reconhecimento com Ollama local e sandbox Kali; sobe uma instância SearXNG.",
+  "repo": "https://github.com/pikpikcu/airecon",
+  "portas": [
+   8080
+  ]
+ }
+]
