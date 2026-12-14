@@ -447,6 +447,14 @@ function montarAlertas(bruto) {
     estado.alertas.porIp.set(r[i.ip], { ip: r[i.ip], alertas, pais: r[i.pais] || '', cidade: r[i.cidade] || '', asn: r[i.asn] || 0, provedor: r[i.provedor] || '', naBase: r[i.na_base] === 1 });
   }
 }
+// IPs de alerta no formato de host, para os formatos de exportação (marcados com o alerta, sem score)
+function ipsDeAlerta() {
+  return [...estado.alertas.porIp.values()].map(x => {
+    const a = x.alertas[0];
+    return { ip: x.ip, dominio: '', agentes: a.agentes || [], conf: 'a', score: 0, portas: [], pais: x.pais, cidade: x.cidade, asn: x.asn, provedor: x.provedor,
+      primeiro: a.data, ultimo: a.data, alerta: x.alertas.map(y => `${y.orgao} ${y.id}`).join(', '), alertaUrl: a.url, orgao: a.orgao, expira: a.expira };
+  });
+}
 function vistaAlertas() {
   const { lista, porIp } = estado.alertas;
   $('#al-cartoes').innerHTML = lista.length ? lista.map(a => `<article class="painel">
@@ -467,16 +475,23 @@ function vistaAlertas() {
 /* ---------- exportar ---------- */
 const uuid = s => { let a = 0x811c9dc5, b = 0x1505; for (const c of s) { a = Math.imul(a ^ c.charCodeAt(0), 16777619) >>> 0; b = Math.imul(b ^ c.charCodeAt(0), 33) >>> 0; } const x = (a.toString(16).padStart(8, '0') + b.toString(16).padStart(8, '0')).repeat(2); return `${x.slice(0, 8)}-${x.slice(8, 12)}-4${x.slice(13, 16)}-8${x.slice(17, 20)}-${x.slice(20, 32)}`; };
 const csvCampo = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+const rotulo = h => h.alerta ? 'alerta oficial' : h.conf === 'c' ? 'confirmado' : 'provavel';
 const FORMATOS = {
   txt: { nome: 'TXT', destino: 'Listas de bloqueio de firewall, proxy e EDR que aceitam um IP por linha.', gerar: l => l.map(h => h.ip).join('\n') },
-  csv: { nome: 'CSV', destino: 'Planilhas, SIEM com tabela de consulta (lookup) e bancos.', gerar: l => ['ip,dominio,agente,confianca,score,portas,pais,cidade,asn,provedor,primeiro,ultimo']
-    .concat(l.map(h => [h.ip, h.dominio, h.agentes.join('|'), h.conf === 'c' ? 'confirmado' : 'provavel', h.score, h.portas.join('|'), h.pais, h.cidade, h.asn, h.provedor, h.primeiro, h.ultimo].map(csvCampo).join(','))).join('\n') },
-  json: { nome: 'JSON', destino: 'Automação, SOAR e scripts próprios.', gerar: l => JSON.stringify({ gerado: estado.meta.gerado, total: l.length, hosts: l.map(h => ({ ip: h.ip, dominio: h.dominio || null, agentes: h.agentes, confianca: h.conf === 'c' ? 'confirmado' : 'provavel', score: h.score, portas: h.portas, pais: h.pais, cidade: h.cidade || null, asn: h.asn, provedor: h.provedor, primeiro: h.primeiro, ultimo: h.ultimo })) }, null, 2) },
-  cdb: { nome: 'Lista CDB', destino: 'Listas CDB do Wazuh e do Panthera Roar, para regra que alerta quando o IP aparece.', gerar: l => l.map(h => `${h.ip}:${h.agentes.join('|').replace(/:/g, ' ')}`).join('\n') },
+  csv: { nome: 'CSV', destino: 'Planilhas, SIEM com tabela de consulta (lookup) e bancos.', gerar: l => ['ip,dominio,agente,confianca,score,portas,pais,cidade,asn,provedor,primeiro,ultimo,alerta']
+    .concat(l.map(h => [h.ip, h.dominio, h.agentes.join('|'), rotulo(h), h.score, h.portas.join('|'), h.pais, h.cidade, h.asn, h.provedor, h.primeiro, h.ultimo, h.alerta || ''].map(csvCampo).join(','))).join('\n') },
+  json: { nome: 'JSON', destino: 'Automação, SOAR e scripts próprios.', gerar: l => JSON.stringify({ gerado: estado.meta.gerado, total: l.length, hosts: l.map(h => ({ ip: h.ip, dominio: h.dominio || null, agentes: h.agentes, confianca: rotulo(h), alerta: h.alerta || null, alerta_url: h.alertaUrl || null, score: h.score, portas: h.portas, pais: h.pais, cidade: h.cidade || null, asn: h.asn, provedor: h.provedor, primeiro: h.primeiro, ultimo: h.ultimo })) }, null, 2) },
+  cdb: { nome: 'Lista CDB', destino: 'Listas CDB do Wazuh e do Panthera Roar, para regra que alerta quando o IP aparece.', gerar: l => l.map(h => `${h.ip}:${(h.alerta ? 'alerta oficial ' + h.alerta : h.agentes.join('|')).replace(/:/g, ' ')}`).join('\n') },
   nft: { nome: 'nftables', destino: 'Firewall Linux: bloqueia entrada e saída para os hosts.', gerar: l => `table inet panthera_ia {\n  set agentes_ia {\n    type ipv4_addr\n    flags interval\n    elements = {\n${l.filter(h => /^\d+\.\d+\.\d+\.\d+$/.test(h.ip)).map(h => '      ' + h.ip).join(',\n')}\n    }\n  }\n  chain entrada {\n    type filter hook input priority -10; policy accept;\n    ip saddr @agentes_ia drop\n  }\n  chain saida {\n    type filter hook output priority -10; policy accept;\n    ip daddr @agentes_ia drop\n  }\n}` },
   suricata: { nome: 'Suricata', destino: 'IDS: alerta em qualquer conexão da rede com os hosts.', gerar: l => {
-    const ips = l.filter(h => /^\d+\.\d+\.\d+\.\d+$/.test(h.ip)).map(h => h.ip);
+    const v4 = h => /^\d+\.\d+\.\d+\.\d+$/.test(h.ip);
+    const ips = l.filter(h => v4(h) && !h.alerta).map(h => h.ip);
+    const deAlerta = l.filter(h => v4(h) && h.alerta).map(h => h.ip);
     const r = [];
+    for (let k = 0; k < deAlerta.length; k += 200) {
+      const b = deAlerta.slice(k, k + 200).join(','), sid = 9200000 + k / 200;
+      r.push(`alert ip [${b}] any -> $HOME_NET any (msg:"Panthera IA - origem de ataque citada em alerta oficial"; classtype:attempted-recon; sid:${sid}; rev:1;)`);
+    }
     for (let k = 0; k < ips.length; k += 200) {
       const b = ips.slice(k, k + 200).join(','), sid = 9100000 + k / 200;
       r.push(`alert ip $HOME_NET any -> [${b}] any (msg:"Panthera IA - conexao com host de agente de IA ofensivo"; classtype:trojan-activity; sid:${sid}; rev:1;)`);
@@ -499,9 +514,11 @@ const FORMATOS = {
     const agora = new Date(estado.ref).toISOString();
     return JSON.stringify({ type: 'bundle', id: 'bundle--' + uuid('panthera-ia' + agora), objects: l.map(h => ({
       type: 'indicator', spec_version: '2.1', id: 'indicator--' + uuid(h.ip), created: agora, modified: agora,
-      name: `Host de agente de IA ofensivo: ${h.agentes.join(', ')}`, indicator_types: ['malicious-activity'],
-      pattern: `[ipv4-addr:value = '${h.ip}']`, pattern_type: 'stix', valid_from: (h.primeiro || agora.slice(0, 10)) + 'T00:00:00Z',
-      confidence: h.score, labels: h.agentes.map(a => a.toLowerCase()) })) }, null, 2); } },
+      name: h.alerta ? `Origem de ataque citada em alerta oficial: ${h.alerta}` : `Host de agente de IA ofensivo: ${h.agentes.join(', ')}`, indicator_types: ['malicious-activity'],
+      pattern: `[${h.ip.includes(':') ? 'ipv6-addr' : 'ipv4-addr'}:value = '${h.ip}']`, pattern_type: 'stix', valid_from: (h.primeiro || agora.slice(0, 10)) + 'T00:00:00Z',
+      ...(h.alerta
+        ? { valid_until: h.expira + 'T00:00:00Z', labels: ['alerta-oficial', h.orgao.toLowerCase(), ...h.agentes.map(a => a.toLowerCase())], external_references: h.alertaUrl ? [{ source_name: h.alerta, url: h.alertaUrl }] : [] }
+        : { confidence: h.score, labels: h.agentes.map(a => a.toLowerCase()) }) })) }, null, 2); } },
 };
 const FEEDS_URL = [
   ['ips-ativos.txt', 'IPs confirmados e ativos'], ['ips-confirmados.txt', 'Todos os confirmados'], ['ips-todos.txt', 'Toda a base'],
@@ -511,7 +528,9 @@ const FEEDS_URL = [
 function vistaExportar() {
   $('#formatos').innerHTML = Object.entries(FORMATOS).map(([k, f]) => `<button type="button" role="tab" data-formato="${k}" aria-selected="${k === estado.formato}">${esc(f.nome)}</button>`).join('');
   const l = estado.hosts.filter(h => (!$('#x-confirmados').checked || h.conf === 'c') && (!$('#x-ativos').checked || h.ativo));
-  $('#x-contagem').textContent = `${num(l.length)} hosts neste recorte.`;
+  const extras = $('#x-alertas').checked ? ipsDeAlerta().filter(x => !estado.porIp.has(x.ip)) : [];
+  l.push(...extras);
+  $('#x-contagem').textContent = `${num(l.length - extras.length)} hosts neste recorte${extras.length ? `, mais ${num(extras.length)} IPs de alertas oficiais` : ''}.`;
   $('#x-saida').textContent = FORMATOS[estado.formato].gerar(l);
   $('#destinos').innerHTML = Object.values(FORMATOS).map(f => `<dt>${esc(f.nome)}</dt><dd>${esc(f.destino)}</dd>`).join('');
   const base = new URL('dados/feeds/', location.href).href;
@@ -534,6 +553,7 @@ const AJUDA = [
     ['O que é a Caçada?', 'Você cola logs de firewall, proxy, DNS ou web e a Panthera IA mostra quais endereços estão na base, com as linhas onde aparecem. Tudo roda no seu navegador; o texto não é enviado para lugar nenhum.'],
     ['Como levo a lista para o meu ambiente?', 'Em Exportar: TXT, CSV, JSON, lista CDB do Wazuh e do Panthera Roar, nftables, Suricata, Sigma e STIX 2.1.'],
     ['Dá para o firewall puxar a lista sozinho?', 'Dá. Em Exportar, Assinar por URL, cada feed tem um endereço fixo que se atualiza a cada coleta. Funciona como lista dinâmica em firewalls, no SIEM e em plataformas de inteligência.'],
+    ['O que são os alertas oficiais?', 'São IPs de origem de ataque citados por órgãos de governo, como o FBI, em alertas sobre agentes de IA ofensivos. Em geral são aparelhos invadidos usados como ponte, não os painéis que a Panthera IA confere, por isso ficam numa lista à parte, com o número do alerta e o link para o original. Cada alerta sai sozinho da lista depois de 90 dias, porque esses endereços costumam voltar a ter dono legítimo. Para levá-los junto no Exportar, marque Incluir alertas oficiais: eles saem marcados como alerta oficial, separados dos hosts confirmados.'],
     ['Como aviso o provedor que hospeda o host?', 'Abra o indicador e use Avisar o provedor. A Panthera IA mostra o contato de abuso do dono do bloco de IP e um texto pronto, com as evidências, para você copiar e mandar.'],
     ['Posso mandar um host para alguém?', 'Pode. Na ficha do indicador, Copiar link gera um endereço que abre direto nele.'],
     ['Estar na base quer dizer que o dono do IP é criminoso?', 'Não. Quer dizer que o endereço rodou um agente ofensivo quando foi conferido. Servidores são alugados, invadidos e devolvidos. Trate como sinal.'],
@@ -621,6 +641,7 @@ $('#filtros').addEventListener('input', () => { estado.pagina = 1; vistaIndicado
 $('#filtros').addEventListener('reset', () => setTimeout(() => { estado.pagina = 1; if (location.hash === '#indicadores') vistaIndicadores(); }));
 $('#x-confirmados').addEventListener('change', vistaExportar);
 $('#x-ativos').addEventListener('change', vistaExportar);
+$('#x-alertas').addEventListener('change', vistaExportar);
 $('#c-cacar').addEventListener('click', cacar);
 $('#c-exemplo').addEventListener('click', exemploCacada);
 $('#c-limpar').addEventListener('click', () => { $('#c-texto').value = ''; $('#c-arquivo-nome').textContent = ''; });
