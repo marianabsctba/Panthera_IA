@@ -102,7 +102,7 @@ function panorama() {
   const paises = new Set(hs.map(h => h.pais).filter(Boolean)).size;
   const kpis = [
     { n: ativos.length, t: 'Hosts ativos', d: `de ${num(hs.length)} na base, vistos em 7 dias`, s: vistos14, ir: 'ativo' },
-    { n: novos.length, t: 'Hosts novos', d: estado.meta.mudancas ? `+${num(estado.meta.mudancas.novos)} desde a coleta anterior, ${num(estado.meta.mudancas.sairam)} saíram` : 'apareceram nos últimos 7 dias', s: serie14, ir: 'novo' },
+    { n: novos.length, t: 'Hosts novos', d: estado.meta.mudancas ? `nos últimos 7 dias; +${num(estado.meta.mudancas.novos)} na última coleta, ${num(estado.meta.mudancas.sairam)} saíram` : 'apareceram nos últimos 7 dias', s: serie14, ir: 'novo' },
     { n: estado.agentes.length, t: 'Agentes', d: 'famílias com host na base', s: null },
     { n: paises, t: 'Países', d: 'com pelo menos um host', s: null },
   ];
@@ -292,7 +292,7 @@ function abrirHost(ip) {
       <dt>Provedor</dt><dd>${esc(h.provedor || 'desconhecido')}${h.asn ? ` · AS${esc(h.asn)}` : ''}</dd>
       <dt>Primeira vez</dt><dd>${dataCurta(h.primeiro)}</dd>
       <dt>Última vez</dt><dd>${dataCurta(h.ultimo)} (${quando(h.ultimo)})</dd>
-      <dt>Visto por</dt><dd>${num(h.fontes)} ${h.fontes === 1 ? 'fonte' : 'fontes'} independentes, em ${num(h.dias)} ${h.dias === 1 ? 'dia' : 'dias'} de coleta</dd>
+      <dt>Visto por</dt><dd>${num(h.fontes)} ${h.fontes === 1 ? 'fonte independente' : 'fontes independentes'}, em ${num(h.dias)} ${h.dias === 1 ? 'dia' : 'dias'} de coleta</dd>
       ${h.abuso ? `<dt>Abuso do provedor</dt><dd class="mono">${esc(h.abuso)}</dd>` : ''}
     </dl>
     ${h.sinais.length ? `<h3>Sinais que bateram na conferência</h3><ul class="sinais">${h.sinais.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
