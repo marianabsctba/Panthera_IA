@@ -87,4 +87,6 @@ jobs:
           git add dados/hosts.json dados/agentes.json dados/alertas.json dados/feeds
           git diff --cached --quiet && { echo "sem mudanças"; exit 0; }
           git commit -m "chore(dados): atualiza a base de hosts"
+          # se a main andou durante a coleta, grava em cima da versão nova; conflito em dados/ trava a publicação
+          git pull --rebase origin main
           git push
