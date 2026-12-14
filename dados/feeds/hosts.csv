@@ -2,7 +2,6 @@ ip,dominio,agente,confianca,score,portas,pais,cidade,asn,provedor,primeiro,ultim
 146.56.172.0,,AntiFox,confirmado,85,443,KR,Yangcheondong,31898,Oracle Corporation,2026-12-13,2026-12-14
 185.177.72.42,,AntiFox,confirmado,85,8787,FR,Vélizy-Villacoublay,211590,Bucklog SARL,2026-12-13,2026-12-14
 154.198.52.10,,AntiFox,confirmado,85,443,US,Los Angeles,138995,Antbox Networks Limited,2026-12-13,2026-12-14
-154.198.52.12,,AntiFox,confirmado,85,443,US,Los Angeles,138995,Antbox Networks Limited,2026-12-13,2026-12-14
 198.251.88.203,,AntiFox,confirmado,85,8787,LU,Bissen,53667,FranTech Solutions,2026-12-13,2026-12-14
 185.177.72.40,,AntiFox,confirmado,85,8787,FR,Vélizy-Villacoublay,211590,Bucklog SARL,2026-12-13,2026-12-14
 85.203.4.156,,AntiFox,confirmado,85,8787,TH,Nong Khae,142299,"CLOUDFOREST CO.,LTD",2026-12-13,2026-12-14
@@ -53,14 +52,15 @@ ip,dominio,agente,confianca,score,portas,pais,cidade,asn,provedor,primeiro,ultim
 39.109.108.167,,ARTEX,confirmado,69,443,HK,Wan Chai,42960,VH-GLOBAL,2026-12-13,2026-12-14
 31.58.216.211,,ARTEX,confirmado,69,443,NL,Amsterdam,200912,Joel Krause,2026-12-13,2026-12-14
 144.76.236.118,hermes.sama-odo.com,Hermes Agent,confirmado,69,443,DE,Falkenstein,24940,Hetzner Online GmbH,2026-12-13,2026-12-14
-179.236.88.73,hermes-agent-cotp.srv2207905.hstgr.cloud,Hermes Agent,confirmado,69,443|9119,US,Boston,47583,Hostinger International Limited,2026-12-13,2026-12-14
 49.128.181.220,hermes.sehatbersamagroup.com,Hermes Agent,confirmado,69,443|9119,ID,Yogyakarta,55666,PT Media Sarana Data,2026-12-14,2026-12-14
 104.233.217.155,,DeepAudit,confirmado,68,3000,US,San Jose,54600,PEG TECH INC,2026-12-14,2026-12-14
 45.115.217.5,okimono-staging.ktm.yetiappcloud.com,Xalgorix,confirmado,68,11015,NP,Kathmandu (Thapathali),18222,Data Hub Pvt. Ltd.,2026-12-14,2026-12-14
 51.170.57.72,hermes.raincity.es,Hermes Agent,confirmado,65,443|9119,ES,Madrid,31898,Oracle Corporation,2026-12-14,2026-12-14
 129.221.228.41,hermes.wh1skey.space,Hermes Agent,confirmado,65,443,SG,Singapore (Loyang),31898,Oracle Corporation,2026-12-14,2026-12-14
+154.198.52.12,,AntiFox,confirmado,60,443,US,Los Angeles,138995,Antbox Networks Limited,2026-12-13,2026-12-14
 177.11.64.173,hermes.wacaller.net,Hermes Agent,confirmado,58,443,BR,Natal,262872,DIGICONTROL SERVIÇOS DE PROVEDORES LTDA,2026-12-13,2026-12-14
 157.245.21.25,status.openmediabanners.shop,Antares,confirmado,58,443,DE,Frankfurt am Main,14061,"DigitalOcean, LLC",2026-12-13,2026-12-14
+179.236.88.73,hermes-agent-cotp.srv2207905.hstgr.cloud,Hermes Agent,confirmado,51,443|9119,US,Boston,47583,Hostinger International Limited,2026-12-13,2026-12-14
 69.164.202.225,app.noi2.org,ARTEX,provavel,25,80,US,Richardson,63949,"Akamai Technologies, Inc.",2026-12-13,2026-12-14
 210.87.97.13,artex.ary.my.id,ARTEX,confirmado,59,443|8787,ID,Medan,149393,PT Solusi Data Cepat,2026-12-13,2026-12-13
 65.49.236.227,,CyberStrikeAI,confirmado,59,8080,JP,Shibuya City,21887,Fiber Logic Inc.,2026-12-13,2026-12-13
