@@ -17,7 +17,7 @@ const ARQ_ASSINATURAS = caminho.join(__dirname, 'assinaturas.json');
 const ARQ_HOSTS = caminho.join(RAIZ, 'dados', 'hosts.json');
 const ARQ_AGENTES = caminho.join(RAIZ, 'dados', 'agentes.json');
 const ARQ_RELATOS = caminho.join(__dirname, 'relatos.txt');
-const CAMPOS = ['ip', 'dominio', 'agentes', 'conf', 'score', 'portas', 'pais', 'cidade', 'lat', 'lon', 'asn', 'provedor', 'primeiro', 'ultimo', 'fontes', 'sinais', 'tags', 'abuso', 'dias'];
+const CAMPOS = ['ip', 'dominio', 'agentes', 'conf', 'score', 'portas', 'pais', 'cidade', 'lat', 'lon', 'asn', 'provedor', 'primeiro', 'ultimo', 'fontes', 'sinais', 'tags', 'abuso', 'dias', 'abertas', 'nomes'];
 const DIAS_PARA_SAIR = 30;
 const MIN_SINAIS_PROVAVEL = 2;
 const NUNCA_LISTAR = new Set(fs.readFileSync(caminho.join(__dirname, 'nunca-listar.txt'), 'utf8').split(/\r?\n/).map(l => l.split('#')[0].trim()).filter(Boolean));
@@ -49,6 +49,8 @@ function carregarBase() {
     h.sinais = h.sinais ? h.sinais.split('|') : [];
     h.tags = h.tags ? h.tags.split('|') : [];
     h.portas = h.portas ? String(h.portas).split(' ').map(Number) : [];
+    h.abertas = h.abertas ? String(h.abertas).split(' ').map(Number) : [];
+    h.nomes = h.nomes ? h.nomes.split('|') : [];
     h.vistoPor = new Set();
     h.dias = Number(h.dias) || 1;
     base.set(h.ip, h);
@@ -92,6 +94,22 @@ async function buscarAbuso(hosts) {
       } catch { /* registro lento ou fora do ar: tenta de novo, depois só na próxima coleta */ }
     }
   });
+}
+
+// Portas abertas e nomes de host pela InternetDB (resumo público do Shodan, sem chave e sem conta, uso não comercial).
+// Os dados têm até uma semana: enriquecem a ficha, não confirmam nada. Um pedido por vez, com pausa, para não pesar.
+async function buscarInternetDb(hosts) {
+  for (const h of hosts) {
+    try {
+      const r = await fetch('https://internetdb.shodan.io/' + encodeURIComponent(h.ip), { signal: AbortSignal.timeout(15000) });
+      if (r.ok) {
+        const d = await r.json();
+        h.abertas = (d.ports || []).filter(p => Number.isInteger(p) && p > 0 && p < 65536).slice(0, 50);
+        h.nomes = (d.hostnames || []).filter(n => typeof n === 'string' && /^[a-z0-9.-]{1,200}$/i.test(n)).slice(0, 10);
+      } else if (r.status === 404) { h.abertas = []; h.nomes = []; }
+    } catch { /* fora do ar: fica o que já tinha */ }
+    await new Promise(ok => setTimeout(ok, 1200));
+  }
 }
 
 async function emLotes(itens, n, tarefa) {
@@ -169,6 +187,9 @@ async function principal() {
   // 3. contato de abuso do provedor (RDAP), só para quem ainda não tem
   await buscarAbuso([...base.values()].filter(h => !h.abuso && h.ultimo === hoje).slice(0, 300));
 
+  // 3b. portas abertas e nomes de host (InternetDB)
+  await buscarInternetDb([...base.values()].filter(h => h.ultimo === hoje).slice(0, 300));
+
   // 4. localização, score e limpeza
   const anteriores = new Set(carregarBase().keys());
   const saida = [];
@@ -186,7 +207,7 @@ async function principal() {
     final.push(h);
     saida.push(CAMPOS.map(c => {
       const v = h[c];
-      if (c === 'portas') return (v || []).filter(p => Number.isInteger(p) && p > 0 && p < 65536).sort((a, b) => a - b).join(' ');
+      if (c === 'portas' || c === 'abertas') return (v || []).filter(p => Number.isInteger(p) && p > 0 && p < 65536).sort((a, b) => a - b).join(' ');
       if (Array.isArray(v)) return limpar(v.map(x => limpar(x, 200)).join('|'), c === 'sinais' ? 2000 : 300);
       if (['dominio', 'cidade', 'provedor', 'abuso'].includes(c)) return limpar(v);
       return v ?? (c === 'lat' || c === 'lon' ? null : '');

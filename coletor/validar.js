@@ -12,7 +12,7 @@ const { enderecoPublico } = require('./conferir');
 const RAIZ = caminho.join(__dirname, '..');
 const ARQ_HOSTS = caminho.join(RAIZ, 'dados', 'hosts.json');
 const PASTA_FEEDS = caminho.join(RAIZ, 'dados', 'feeds');
-const CAMPOS = ['ip', 'dominio', 'agentes', 'conf', 'score', 'portas', 'pais', 'cidade', 'lat', 'lon', 'asn', 'provedor', 'primeiro', 'ultimo', 'fontes', 'sinais', 'tags', 'abuso', 'dias'];
+const CAMPOS = ['ip', 'dominio', 'agentes', 'conf', 'score', 'portas', 'pais', 'cidade', 'lat', 'lon', 'asn', 'provedor', 'primeiro', 'ultimo', 'fontes', 'sinais', 'tags', 'abuso', 'dias', 'abertas', 'nomes'];
 const LIMITE_BYTES = 25 * 1024 * 1024;
 const QUEDA_MAXIMA = 0.5;   // perder mais da metade da base de uma vez
 const SALTO_MAXIMO = 10;    // crescer mais de 10 vezes de uma vez
@@ -56,9 +56,10 @@ function validarBase() {
     if (!Number.isInteger(h.score) || h.score < 0 || h.score > 100) falha(`${onde}: score fora de 0 a 100`);
     if (h.conf === 'c' && h.score < 50) falha(`${onde}: confirmado com score abaixo de 50`);
     if (!data(h.primeiro) || !data(h.ultimo) || h.ultimo > amanha || h.primeiro > h.ultimo) falha(`${onde}: datas inválidas`);
-    for (const c of ['dominio', 'agentes', 'cidade', 'provedor', 'sinais', 'tags', 'abuso']) if (!texto(h[c] ?? '', c === 'sinais' ? 2000 : 300)) falha(`${onde}: campo ${c} com caractere ou tamanho proibido`);
+    for (const c of ['dominio', 'agentes', 'cidade', 'provedor', 'sinais', 'tags', 'abuso', 'nomes']) if (!texto(h[c] ?? '', c === 'sinais' ? 2000 : 300)) falha(`${onde}: campo ${c} com caractere ou tamanho proibido`);
     if (!h.agentes) falha(`${onde}: sem agente`);
     if (h.portas !== '' && !/^\d{1,5}( \d{1,5})*$/.test(String(h.portas))) falha(`${onde}: portas inválidas`);
+    if (h.abertas != null && h.abertas !== '' && !/^\d{1,5}( \d{1,5})*$/.test(String(h.abertas))) falha(`${onde}: portas abertas inválidas`);
     if (h.pais && !/^[A-Z]{2}$/.test(h.pais)) falha(`${onde}: país inválido`);
     if (h.lat != null && (typeof h.lat !== 'number' || Math.abs(h.lat) > 90)) falha(`${onde}: latitude inválida`);
     if (h.lon != null && (typeof h.lon !== 'number' || Math.abs(h.lon) > 180)) falha(`${onde}: longitude inválida`);

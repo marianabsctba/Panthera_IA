@@ -42,11 +42,13 @@ function montar(bruto, fichas) {
       pais: r[i.pais] || '', cidade: r[i.cidade] || '', lat: r[i.lat], lon: r[i.lon], asn: r[i.asn] || 0, provedor: r[i.provedor] || '',
       primeiro: r[i.primeiro] || '', ultimo: r[i.ultimo] || '', fontes: r[i.fontes] || 0, sinais: lista(r[i.sinais]), tags: lista(r[i.tags]),
       abuso: i.abuso != null ? r[i.abuso] || '' : '', dias: i.dias != null ? r[i.dias] || 1 : 1,
+      abertas: i.abertas != null && r[i.abertas] ? String(r[i.abertas]).split(' ').map(Number).filter(Boolean) : [],
+      nomes: i.nomes != null ? lista(r[i.nomes]) : [],
     };
     h.agente = h.agentes[0] || 'Desconhecido';
     h.ativo = !!h.ultimo && diasEntre(estado.hoje, h.ultimo) < 7;
     h.novo = !!h.primeiro && diasEntre(estado.hoje, h.primeiro) < 7;
-    h.texto = [h.ip, h.dominio, h.agentes.join(' '), h.provedor, h.cidade, pais(h.pais), h.pais, 'as' + h.asn, h.tags.join(' ')].join(' ').toLowerCase();
+    h.texto = [h.ip, h.dominio, h.agentes.join(' '), h.provedor, h.cidade, pais(h.pais), h.pais, 'as' + h.asn, h.tags.join(' '), h.nomes.join(' ')].join(' ').toLowerCase();
     return h;
   });
   for (const h of estado.hosts) { estado.porIp.set(h.ip, h); if (h.dominio) estado.porDominio.set(h.dominio.toLowerCase(), h); }
@@ -288,6 +290,8 @@ function abrirHost(ip) {
       ${h.dominio ? `<dt>Domínio</dt><dd>${esc(h.dominio)}</dd>` : ''}
       <dt>Agente</dt><dd>${esc(h.agentes.join(', '))}</dd>
       <dt>Portas</dt><dd class="mono">${esc(h.portas.join(', ') || 'não registradas')}</dd>
+      ${h.abertas.length ? `<dt>Outras portas abertas</dt><dd class="mono">${esc(h.abertas.filter(p => !h.portas.includes(p)).join(', ') || 'nenhuma além das do painel')}</dd>` : ''}
+      ${h.nomes.length ? `<dt>Nomes de host</dt><dd class="mono">${h.nomes.map(esc).join('<br>')}</dd>` : ''}
       <dt>Local</dt><dd>${local(h)}</dd>
       <dt>Provedor</dt><dd>${esc(h.provedor || 'desconhecido')}${h.asn ? ` · AS${esc(h.asn)}` : ''}</dd>
       <dt>Primeira vez</dt><dd>${dataCurta(h.primeiro)}</dd>
