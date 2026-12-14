@@ -12,7 +12,7 @@ const { enderecoPublico } = require('./conferir');
 const RAIZ = caminho.join(__dirname, '..');
 const ARQ_HOSTS = caminho.join(RAIZ, 'dados', 'hosts.json');
 const PASTA_FEEDS = caminho.join(RAIZ, 'dados', 'feeds');
-const CAMPOS = ['ip', 'dominio', 'agentes', 'conf', 'score', 'portas', 'pais', 'cidade', 'lat', 'lon', 'asn', 'provedor', 'primeiro', 'ultimo', 'fontes', 'sinais', 'tags', 'abuso', 'dias', 'abertas', 'nomes'];
+const CAMPOS = ['ip', 'dominio', 'agentes', 'conf', 'score', 'portas', 'pais', 'cidade', 'lat', 'lon', 'asn', 'provedor', 'primeiro', 'ultimo', 'fontes', 'sinais', 'tags', 'abuso', 'dias', 'abertas', 'nomes', 'atacou'];
 const LIMITE_BYTES = 25 * 1024 * 1024;
 const QUEDA_MAXIMA = 0.5;   // perder mais da metade da base de uma vez
 const SALTO_MAXIMO = 10;    // crescer mais de 10 vezes de uma vez
@@ -61,6 +61,7 @@ function validarBase() {
     if (h.portas !== '' && !/^\d{1,5}( \d{1,5})*$/.test(String(h.portas))) falha(`${onde}: portas inválidas`);
     if (h.abertas != null && h.abertas !== '' && !/^\d{1,5}( \d{1,5})*$/.test(String(h.abertas))) falha(`${onde}: portas abertas inválidas`);
     if (h.pais && !/^[A-Z]{2}$/.test(h.pais)) falha(`${onde}: país inválido`);
+    if (h.atacou && (!data(h.atacou) || h.atacou > amanha)) falha(`${onde}: data de ataque inválida`);
     if (h.lat != null && (typeof h.lat !== 'number' || Math.abs(h.lat) > 90)) falha(`${onde}: latitude inválida`);
     if (h.lon != null && (typeof h.lon !== 'number' || Math.abs(h.lon) > 180)) falha(`${onde}: longitude inválida`);
   });
@@ -93,10 +94,11 @@ function validarAlertas() {
     if (a.url && !/^https:\/\/[^\s"<>]+$/.test(a.url)) falha(`alerta ${a.id}: endereço inválido`);
     ids.add(a.id);
   }
-  if (JSON.stringify(al.campos) !== JSON.stringify(['ip', 'alertas', 'pais', 'cidade', 'asn', 'provedor', 'na_base'])) falha('alertas.json: campos fora do formato esperado');
+  if (JSON.stringify(al.campos) !== JSON.stringify(['ip', 'alertas', 'pais', 'cidade', 'asn', 'provedor', 'na_base', 'atacou'])) falha('alertas.json: campos fora do formato esperado');
   const vistos = new Set();
   for (const r of al.ips || []) {
-    const [ip, deQuais, pais, cidade, , provedor] = r;
+    const [ip, deQuais, pais, cidade, , provedor, , atacou] = r;
+    if (atacou && !data(atacou)) falha(`alertas: ${ip} com data de ataque inválida`);
     if (!net.isIP(ip) || !enderecoPublico(ip)) falha(`alertas: ${String(ip).slice(0, 45)} inválido ou não público`);
     if (proibidos.has(ip)) falha(`alertas: ${ip} está em nunca-listar.txt`);
     if (vistos.has(ip)) falha(`alertas: ${ip} repetido`);

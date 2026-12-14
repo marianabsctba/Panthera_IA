@@ -44,6 +44,7 @@ function montar(bruto, fichas) {
       abuso: i.abuso != null ? r[i.abuso] || '' : '', dias: i.dias != null ? r[i.dias] || 1 : 1,
       abertas: i.abertas != null && r[i.abertas] ? String(r[i.abertas]).split(' ').map(Number).filter(Boolean) : [],
       nomes: i.nomes != null ? lista(r[i.nomes]) : [],
+      atacou: i.atacou != null ? r[i.atacou] || '' : '',
     };
     h.agente = h.agentes[0] || 'Desconhecido';
     h.ativo = !!h.ultimo && diasEntre(estado.hoje, h.ultimo) < 7;
@@ -298,6 +299,7 @@ function abrirHost(ip) {
       <dt>Última vez</dt><dd>${dataCurta(h.ultimo)} (${quando(h.ultimo)})</dd>
       <dt>Visto por</dt><dd>${num(h.fontes)} ${h.fontes === 1 ? 'fonte independente' : 'fontes independentes'}, em ${num(h.dias)} ${h.dias === 1 ? 'dia' : 'dias'} de coleta</dd>
       ${h.abuso ? `<dt>Abuso do provedor</dt><dd class="mono">${esc(h.abuso)}</dd>` : ''}
+      ${h.atacou ? `<dt>Visto atacando</dt><dd>${dataCurta(h.atacou)}, num sensor da Panthera IA (conexão completa, não forjável)</dd>` : ''}
     </dl>
     ${h.sinais.length ? `<h3>Sinais que bateram na conferência</h3><ul class="sinais">${h.sinais.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
     ${h.tags.length ? `<h3>Etiquetas</h3><div class="etiquetas">${h.tags.map(t => `<span class="etiqueta">${esc(t)}</span>`).join('')}</div>` : ''}
@@ -444,7 +446,7 @@ function montarAlertas(bruto) {
   estado.alertas.lista = bruto.alertas || [];
   for (const r of bruto.ips) {
     const alertas = String(r[i.alertas] || '').split('|').map(id => porId.get(id)).filter(Boolean);
-    estado.alertas.porIp.set(r[i.ip], { ip: r[i.ip], alertas, pais: r[i.pais] || '', cidade: r[i.cidade] || '', asn: r[i.asn] || 0, provedor: r[i.provedor] || '', naBase: r[i.na_base] === 1 });
+    estado.alertas.porIp.set(r[i.ip], { ip: r[i.ip], alertas, pais: r[i.pais] || '', cidade: r[i.cidade] || '', asn: r[i.asn] || 0, provedor: r[i.provedor] || '', naBase: r[i.na_base] === 1, atacou: i.atacou != null ? r[i.atacou] || '' : '' });
   }
 }
 // IPs de alerta no formato de host, para os formatos de exportação (marcados com o alerta, sem score)
@@ -469,7 +471,8 @@ function vistaAlertas() {
       <td>${x.alertas.map(a => `<span class="etiqueta">${esc(a.orgao)}</span>`).join(' ')}</td>
       <td>${local(x)}</td>
       <td>${esc(x.provedor || 'desconhecido')}${x.asn ? ` · AS${esc(x.asn)}` : ''}</td>
-      <td>${x.naBase ? '<span class="selo ativo">Também na base</span>' : '<span class="fraco">não</span>'}</td></tr>`).join('');
+      <td>${x.naBase ? '<span class="selo ativo">Também na base</span>' : '<span class="fraco">não</span>'}</td>
+      <td>${x.atacou ? `<span class="selo c">${dataCurta(x.atacou)}</span>` : '<span class="fraco">não</span>'}</td></tr>`).join('');
 }
 
 /* ---------- exportar ---------- */
@@ -553,6 +556,7 @@ const AJUDA = [
     ['O que é a Caçada?', 'Você cola logs de firewall, proxy, DNS ou web e a Panthera IA mostra quais endereços estão na base, com as linhas onde aparecem. Tudo roda no seu navegador; o texto não é enviado para lugar nenhum.'],
     ['Como levo a lista para o meu ambiente?', 'Em Exportar: TXT, CSV, JSON, lista CDB do Wazuh e do Panthera Roar, nftables, Suricata, Sigma e STIX 2.1.'],
     ['Dá para o firewall puxar a lista sozinho?', 'Dá. Em Exportar, Assinar por URL, cada feed tem um endereço fixo que se atualiza a cada coleta. Funciona como lista dinâmica em firewalls, no SIEM e em plataformas de inteligência.'],
+    ['O que quer dizer visto atacando?', 'A Panthera IA mantém um sensor próprio, uma armadilha que finge ser um servidor com acesso remoto aberto. Quando um IP da base ou de um alerta oficial entra nela, ele ganha a marca visto atacando, com a data. Só conta conexão completa, que não dá para forjar com o endereço de outra pessoa. A marca dura 30 dias depois do último ataque. Ela não aparece em todo mundo, porque o sensor só vê quem bate nele: quando aparece, é prova de ataque, não só de ferramenta instalada.'],
     ['O que são os alertas oficiais?', 'São IPs de origem de ataque citados por órgãos de governo, como o FBI, em alertas sobre agentes de IA ofensivos. Em geral são aparelhos invadidos usados como ponte, não os painéis que a Panthera IA confere, por isso ficam numa lista à parte, com o número do alerta e o link para o original. Cada alerta sai sozinho da lista depois de 90 dias, porque esses endereços costumam voltar a ter dono legítimo. Para levá-los junto no Exportar, marque Incluir alertas oficiais: eles saem marcados como alerta oficial, separados dos hosts confirmados.'],
     ['Como aviso o provedor que hospeda o host?', 'Abra o indicador e use Avisar o provedor. A Panthera IA mostra o contato de abuso do dono do bloco de IP e um texto pronto, com as evidências, para você copiar e mandar.'],
     ['Posso mandar um host para alguém?', 'Pode. Na ficha do indicador, Copiar link gera um endereço que abre direto nele.'],

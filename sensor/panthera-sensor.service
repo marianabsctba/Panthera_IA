@@ -1,0 +1,33 @@
+# Sensor "visto atacando" da Panthera IA: lê o log do Cowrie e grava só o que bateu com as listas públicas.
+# Instalação: copiar sensor.py para /opt/panthera-sensor/ e estes dois arquivos para /etc/systemd/system/.
+# Crie o usuário: useradd -r -s /usr/sbin/nologin -M panthera-sensor
+# Ajuste --logs para a pasta do Cowrie e SupplementaryGroups para o grupo que pode ler essa pasta.
+[Unit]
+Description=Panthera IA: sensor visto atacando
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=panthera-sensor
+Group=panthera-sensor
+SupplementaryGroups=systemd-journal
+StateDirectory=panthera-sensor
+StateDirectoryMode=0755
+ExecStart=/usr/bin/python3 /opt/panthera-sensor/sensor.py --logs /var/log/cowrie --saida /var/lib/panthera-sensor/vistos.json
+# só lê o log e a internet; não escreve em nada além da própria pasta
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+TimeoutStartSec=10min

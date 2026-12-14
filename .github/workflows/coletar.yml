@@ -42,6 +42,9 @@ jobs:
       - name: coleta
         env:
           GITHUB_TOKEN: ${{ github.token }} # só leitura; usado para buscar nas issues públicas
+          # sensor "visto atacando": endereço e senha só nos segredos, nunca no código nem no log
+          SENSOR_URL: ${{ secrets.SENSOR_URL }}
+          SENSOR_TOKEN: ${{ secrets.SENSOR_TOKEN }}
           # opcionais: só valem se um dia alguém cadastrar as chaves
           SHODAN_CHAVE: ${{ secrets.SHODAN_CHAVE }}
           CENSYS_CHAVE: ${{ secrets.CENSYS_CHAVE }}

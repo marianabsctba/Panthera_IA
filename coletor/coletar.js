@@ -19,8 +19,10 @@ const ARQ_AGENTES = caminho.join(RAIZ, 'dados', 'agentes.json');
 const ARQ_RELATOS = caminho.join(__dirname, 'relatos.txt');
 const ARQ_ALERTAS = caminho.join(__dirname, 'alertas.json');
 const ARQ_ALERTAS_SAIDA = caminho.join(RAIZ, 'dados', 'alertas.json');
-const CAMPOS = ['ip', 'dominio', 'agentes', 'conf', 'score', 'portas', 'pais', 'cidade', 'lat', 'lon', 'asn', 'provedor', 'primeiro', 'ultimo', 'fontes', 'sinais', 'tags', 'abuso', 'dias', 'abertas', 'nomes'];
+const CAMPOS = ['ip', 'dominio', 'agentes', 'conf', 'score', 'portas', 'pais', 'cidade', 'lat', 'lon', 'asn', 'provedor', 'primeiro', 'ultimo', 'fontes', 'sinais', 'tags', 'abuso', 'dias', 'abertas', 'nomes', 'atacou'];
 const DIAS_PARA_SAIR = 30;
+const ETIQUETA_ATAQUE = 'visto atacando';
+const JANELA_ATAQUE = 30; // dias que a marca "visto atacando" dura depois do último ataque
 const MIN_SINAIS_PROVAVEL = 2;
 const NUNCA_LISTAR = new Set(fs.readFileSync(caminho.join(__dirname, 'nunca-listar.txt'), 'utf8').split(/\r?\n/).map(l => l.split('#')[0].trim()).filter(Boolean));
 // texto de fora (provedor, domínio, abuso) sai sem caracteres que possam virar marcação
@@ -111,6 +113,36 @@ async function buscarInternetDb(hosts) {
       } else if (r.status === 404) { h.abertas = []; h.nomes = []; }
     } catch { /* fora do ar: fica o que já tinha */ }
     await new Promise(ok => setTimeout(ok, 1200));
+  }
+}
+
+// Sensor "visto atacando": arquivo pequeno do honeypot próprio, buscado com senha. Endereço e senha
+// ficam só nos segredos do repositório e nunca vão para o log. Só aceita IP que já vigiamos.
+// Devolve Map ip -> data do último ataque (AAAA-MM-DD), ou null se o sensor não respondeu direito.
+async function lerSensor(vigiados) {
+  const url = (process.env.SENSOR_URL || '').trim();
+  const senha = (process.env.SENSOR_TOKEN || '').trim();
+  if (!/^https:\/\//.test(url) || !senha) { console.log('sensor: não configurado'); return null; }
+  try {
+    const r = await fetch(url, { signal: AbortSignal.timeout(20000), headers: { Authorization: 'Bearer ' + senha, 'User-Agent': 'panthera-ia-coletor' }, redirect: 'error' });
+    if (!r.ok) { console.log(`sensor: respondeu ${r.status}`); return null; }
+    const texto = await r.text();
+    if (texto.length > 2_000_000) { console.log('sensor: resposta grande demais'); return null; }
+    const d = JSON.parse(texto);
+    if (d.versao !== 1 || !Array.isArray(d.vistos)) { console.log('sensor: formato inesperado'); return null; }
+    const mapa = new Map();
+    let fora = 0;
+    for (const v of d.vistos) {
+      const ip = String(v.ip || '');
+      const dia = String(v.ultimo || '').slice(0, 10);
+      if (!vigiados.has(ip) || !enderecoPublico(ip) || !/^\d{4}-\d{2}-\d{2}$/.test(dia)) { fora++; continue; }
+      mapa.set(ip, dia);
+    }
+    console.log(`sensor: ${mapa.size} vistos atacando${fora ? `, ${fora} ignorados` : ''}`);
+    return mapa;
+  } catch (erro) {
+    console.log('sensor: sem resposta (' + String(erro.name || 'erro') + ')');
+    return null;
   }
 }
 
@@ -214,6 +246,17 @@ async function principal() {
   // 3c. alertas oficiais em vigor (lista à parte, não entram como host confirmado)
   const alertas = lerAlertas(hoje);
 
+  // 3d. sensor "visto atacando" (honeypot próprio). Se não responder, vale o que já estava gravado.
+  const vigiados = new Set([...base.keys(), ...alertas.porIp.keys()]);
+  const sensor = await lerSensor(vigiados);
+  const atacouAntes = new Map();
+  for (const h of base.values()) if (h.atacou) atacouAntes.set(h.ip, h.atacou);
+  for (const r of (lerJson(ARQ_ALERTAS_SAIDA, {}).ips || [])) if (r[7]) atacouAntes.set(r[0], r[7]);
+  const atacou = ip => {
+    const d = sensor ? (sensor.get(ip) || '') : (atacouAntes.get(ip) || '');
+    return d && (Date.parse(hoje) - Date.parse(d)) / DIA <= JANELA_ATAQUE ? d : '';
+  };
+
   // 4. localização, score e limpeza
   const anteriores = new Set(carregarBase().keys());
   const saida = [];
@@ -231,6 +274,9 @@ async function principal() {
     // etiqueta do órgão quando o IP também está num alerta oficial em vigor (e só enquanto estiver)
     h.tags = (h.tags || []).filter(t => !alertas.orgaos.has(t));
     for (const o of alertas.porIp.get(h.ip) || []) if (!h.tags.includes(o.orgao)) h.tags.push(o.orgao);
+    h.atacou = atacou(h.ip);
+    h.tags = h.tags.filter(t => t !== ETIQUETA_ATAQUE);
+    if (h.atacou) h.tags.push(ETIQUETA_ATAQUE);
     final.push(h);
     saida.push(CAMPOS.map(c => {
       const v = h[c];
@@ -253,12 +299,12 @@ async function principal() {
   const ipsAlerta = [...alertas.porIp.keys()].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   const linhasAlerta = ipsAlerta.map(ip => {
     const g = geo(ip);
-    return [ip, alertas.porIp.get(ip).map(a => a.id).join('|'), g.pais || '', limpar(g.cidade || ''), g.asn || 0, limpar(g.provedor || ''), naBase.has(ip) ? 1 : 0];
+    return [ip, alertas.porIp.get(ip).map(a => a.id).join('|'), g.pais || '', limpar(g.cidade || ''), g.asn || 0, limpar(g.provedor || ''), naBase.has(ip) ? 1 : 0, atacou(ip)];
   });
   fs.writeFileSync(ARQ_ALERTAS_SAIDA, JSON.stringify({
     meta: { gerado, total: linhasAlerta.length, versao: 1 },
     alertas: alertas.lista.map(a => ({ id: a.id, orgao: a.orgao, titulo: a.titulo, data: a.data, url: a.url, agentes: a.agentes, papel: a.papel, expira: a.expira, total: a.ips.length })),
-    campos: ['ip', 'alertas', 'pais', 'cidade', 'asn', 'provedor', 'na_base'],
+    campos: ['ip', 'alertas', 'pais', 'cidade', 'asn', 'provedor', 'na_base', 'atacou'],
     ips: linhasAlerta,
   }));
   fs.writeFileSync(caminho.join(RAIZ, 'dados', 'feeds', 'ips-alertas-oficiais.txt'), ipsAlerta.join('\n') + (ipsAlerta.length ? '\n' : ''));
