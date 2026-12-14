@@ -79,6 +79,36 @@ function validarFeeds(base) {
   JSON.parse(fs.readFileSync(caminho.join(PASTA_FEEDS, 'stix.json'), 'utf8'));
 }
 
+// Alertas oficiais: lista à parte. Só IP público, fora do nunca-listar, ligado a um alerta declarado e no prazo.
+function validarAlertas() {
+  const arquivo = caminho.join(RAIZ, 'dados', 'alertas.json');
+  if (!fs.existsSync(arquivo)) return;
+  const al = JSON.parse(fs.readFileSync(arquivo, 'utf8'));
+  const proibidos = nuncaListar();
+  const hoje = new Date(Date.now() - 3 * 3600000).toISOString().slice(0, 10);
+  const ids = new Set();
+  for (const a of al.alertas || []) {
+    if (!texto(a.id, 40) || !texto(a.orgao, 20) || !texto(a.titulo, 200) || !data(a.data) || !data(a.expira)) falha(`alerta ${String(a.id).slice(0, 40)}: campos inválidos`);
+    if (a.expira < hoje) falha(`alerta ${a.id}: fora do prazo e ainda listado`);
+    if (a.url && !/^https:\/\/[^\s"<>]+$/.test(a.url)) falha(`alerta ${a.id}: endereço inválido`);
+    ids.add(a.id);
+  }
+  if (JSON.stringify(al.campos) !== JSON.stringify(['ip', 'alertas', 'pais', 'cidade', 'asn', 'provedor', 'na_base'])) falha('alertas.json: campos fora do formato esperado');
+  const vistos = new Set();
+  for (const r of al.ips || []) {
+    const [ip, deQuais, pais, cidade, , provedor] = r;
+    if (!net.isIP(ip) || !enderecoPublico(ip)) falha(`alertas: ${String(ip).slice(0, 45)} inválido ou não público`);
+    if (proibidos.has(ip)) falha(`alertas: ${ip} está em nunca-listar.txt`);
+    if (vistos.has(ip)) falha(`alertas: ${ip} repetido`);
+    vistos.add(ip);
+    if (!String(deQuais).split('|').every(id => ids.has(id))) falha(`alertas: ${ip} ligado a alerta que não existe`);
+    if (pais && !/^[A-Z]{2}$/.test(pais)) falha(`alertas: ${ip} com país inválido`);
+    if (!texto(cidade || '', 300) || !texto(provedor || '', 300)) falha(`alertas: ${ip} com texto proibido`);
+  }
+  const feed = caminho.join(PASTA_FEEDS, 'ips-alertas-oficiais.txt');
+  if (fs.existsSync(feed)) for (const linha of fs.readFileSync(feed, 'utf8').split('\n').filter(Boolean)) if (!vistos.has(linha)) falha(`feed de alertas: ${linha.slice(0, 45)} fora da lista`);
+}
+
 function compararComAnterior(base) {
   if (!arqAnterior || !fs.existsSync(arqAnterior)) return;
   const anterior = JSON.parse(fs.readFileSync(arqAnterior, 'utf8'));
@@ -91,6 +121,7 @@ function compararComAnterior(base) {
 try {
   const base = validarBase();
   validarFeeds(base);
+  validarAlertas();
   if (!forcar) compararComAnterior(base);
 } catch (erro) {
   falha(`arquivo ilegível: ${erro.message}`);

@@ -26,7 +26,7 @@ const bandeira = cc => cc && cc.length === 2 ? String.fromCodePoint(...[...cc.to
 const dataCurta = iso => { if (!iso) return ''; const [a, m, d] = iso.slice(0, 10).split('-'); return `${d}/${m}/${a}`; };
 const PAPEIS = { console: 'Console de ataque', c2: 'Comando e controle', varredura: 'Varredura', exploracao: 'Exploração' };
 
-const estado = { hoje: '', hosts: [], porIp: new Map(), porDominio: new Map(), agentes: [], fichas: new Map(), ref: Date.now(), meta: null, pagina: 1, formato: 'txt' };
+const estado = { hoje: '', hosts: [], porIp: new Map(), porDominio: new Map(), agentes: [], fichas: new Map(), ref: Date.now(), meta: null, pagina: 1, formato: 'txt', alertas: { lista: [], porIp: new Map() } };
 
 /* ---------- dados ---------- */
 function montar(bruto, fichas) {
@@ -408,16 +408,19 @@ function cacar() {
       achados.set(h.ip, g);
     }
   });
+  const emAlerta = [...vistos.keys()].filter(c => estado.alertas.porIp.has(c));
   const lista = [...achados.values()].sort((a, b) => (b.h.conf === 'c') - (a.h.conf === 'c') || b.n - a.n);
   const destacar = (t, alvo) => esc(t).split(esc(alvo)).join(`<mark>${esc(alvo)}</mark>`);
   $('#c-resultado').innerHTML = `<div class="placar">
       <div><strong>${num(linhas.length)}</strong><span>linhas lidas</span></div>
       <div><strong>${num(vistos.size)}</strong><span>endereços públicos</span></div>
-      <div class="${lista.length ? 'quente' : ''}"><strong>${num(lista.length)}</strong><span>na base da Panthera IA</span></div></div>
+      <div class="${lista.length ? 'quente' : ''}"><strong>${num(lista.length)}</strong><span>na base da Panthera IA</span></div>
+      <div class="${emAlerta.length ? 'quente' : ''}"><strong>${num(emAlerta.length)}</strong><span>em alertas oficiais</span></div></div>
     ${lista.length ? lista.map(g => `<div class="achado ${g.h.conf === 'c' ? 'c' : 'p'}" data-ip="${esc(g.h.ip)}" tabindex="0">
       <header><span><span class="ip">${esc(g.alvo)}</span> <span class="fraco">${esc(g.h.agentes.join(', '))} · ${local(g.h)}</span></span><span>${selo(g.h)} <span class="fraco">${num(g.n)} ${g.n === 1 ? 'linha' : 'linhas'}</span></span></header>
       <pre>${g.linhas.map(l => `${l.n}: ${destacar(l.t, g.alvo)}`).join('\n')}</pre></div>`).join('')
-    : `<p class="limpo">Nenhum endereço do texto está na base. ${vistos.size ? 'Bom sinal.' : 'Não achei IPs nem domínios públicos no texto.'}</p>`}`;
+    : `<p class="limpo">Nenhum endereço do texto está na base. ${vistos.size ? 'Bom sinal.' : 'Não achei IPs nem domínios públicos no texto.'}</p>`}
+    ${emAlerta.length ? `<h3 class="mt20">Citados em alertas oficiais</h3><ul class="sinais">${emAlerta.map(ip => `<li><span class="ip">${esc(ip)}</span> ${estado.alertas.porIp.get(ip).alertas.map(a => `<span class="etiqueta">${esc(a.orgao)} ${esc(a.id)}</span>`).join(' ')}</li>`).join('')}</ul>` : ''}`;
 }
 function exemploCacada() {
   const conf = estado.hosts.filter(h => h.conf === 'c').slice(0, 2);
@@ -431,6 +434,34 @@ function exemploCacada() {
     `2026-12-13T09:15:11Z ACCEPT TCP 10.0.4.33:50110 -> ${ip[0]}:80`,
   ].join('\n');
   cacar();
+}
+
+/* ---------- alertas oficiais ---------- */
+function montarAlertas(bruto) {
+  if (!bruto || !Array.isArray(bruto.ips)) return;
+  const i = Object.fromEntries((bruto.campos || []).map((n, k) => [n, k]));
+  const porId = new Map((bruto.alertas || []).map(a => [a.id, a]));
+  estado.alertas.lista = bruto.alertas || [];
+  for (const r of bruto.ips) {
+    const alertas = String(r[i.alertas] || '').split('|').map(id => porId.get(id)).filter(Boolean);
+    estado.alertas.porIp.set(r[i.ip], { ip: r[i.ip], alertas, pais: r[i.pais] || '', cidade: r[i.cidade] || '', asn: r[i.asn] || 0, provedor: r[i.provedor] || '', naBase: r[i.na_base] === 1 });
+  }
+}
+function vistaAlertas() {
+  const { lista, porIp } = estado.alertas;
+  $('#al-cartoes').innerHTML = lista.length ? lista.map(a => `<article class="painel">
+      <p><span class="selo c">${esc(a.orgao)}</span> <span class="fraco mono">${esc(a.id)}</span></p>
+      <h3 class="mt12">${esc(a.titulo)}</h3>
+      <p class="fraco mt12">Publicado em ${dataCurta(a.data)} · sai da lista em ${dataCurta(a.expira)} · ${num(a.total)} IPs · ${esc(a.papel)}${a.agentes && a.agentes.length ? ' · ' + esc(a.agentes.join(', ')) : ''}</p>
+      ${a.url ? `<p class="mt12"><a class="etiqueta" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">Ler o alerta original</a></p>` : ''}
+    </article>`).join('') : '<p class="limpo">Nenhum alerta oficial em vigor agora.</p>';
+  const linhas = [...porIp.values()];
+  $('#tabela-alertas tbody').innerHTML = linhas.map(x => `<tr${x.naBase ? ` data-ip="${esc(x.ip)}" tabindex="0"` : ''}>
+      <td><span class="ip">${esc(x.ip)}</span></td>
+      <td>${x.alertas.map(a => `<span class="etiqueta">${esc(a.orgao)}</span>`).join(' ')}</td>
+      <td>${local(x)}</td>
+      <td>${esc(x.provedor || 'desconhecido')}${x.asn ? ` · AS${esc(x.asn)}` : ''}</td>
+      <td>${x.naBase ? '<span class="selo ativo">Também na base</span>' : '<span class="fraco">não</span>'}</td></tr>`).join('');
 }
 
 /* ---------- exportar ---------- */
@@ -475,6 +506,7 @@ const FORMATOS = {
 const FEEDS_URL = [
   ['ips-ativos.txt', 'IPs confirmados e ativos'], ['ips-confirmados.txt', 'Todos os confirmados'], ['ips-todos.txt', 'Toda a base'],
   ['hosts.csv', 'CSV completo'], ['wazuh.cdb', 'Lista CDB'], ['suricata.rules', 'Regras Suricata'], ['stix.json', 'Pacote STIX 2.1'],
+  ['ips-alertas-oficiais.txt', 'IPs citados em alertas oficiais (lista à parte)'],
 ];
 function vistaExportar() {
   $('#formatos').innerHTML = Object.entries(FORMATOS).map(([k, f]) => `<button type="button" role="tab" data-formato="${k}" aria-selected="${k === estado.formato}">${esc(f.nome)}</button>`).join('');
@@ -532,7 +564,7 @@ function enviarRelato(e) {
 }
 
 /* ---------- navegação ---------- */
-const VISTAS = { panorama: 'Panorama', cacada: 'Caçada', indicadores: 'Indicadores', agentes: 'Agentes', exportar: 'Exportar', relatar: 'Relatar host', ajuda: 'Ajuda' };
+const VISTAS = { panorama: 'Panorama', cacada: 'Caçada', indicadores: 'Indicadores', alertas: 'Alertas oficiais', agentes: 'Agentes', exportar: 'Exportar', relatar: 'Relatar host', ajuda: 'Ajuda' };
 function rotear() {
   const hash = location.hash.slice(1);
   const pedido = hash.startsWith('ip-') ? ipDaChave(hash.slice(3)) : '';
@@ -544,6 +576,7 @@ function rotear() {
   if (estado.meta) {
     if (v === 'indicadores') vistaIndicadores();
     if (v === 'agentes') vistaAgentes();
+    if (v === 'alertas') vistaAlertas();
     if (v === 'exportar') vistaExportar();
   }
   if (v === 'ajuda') vistaAjuda();
@@ -605,8 +638,10 @@ rotear();
 Promise.all([
   fetch('dados/hosts.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   fetch('dados/agentes.json').then(r => r.ok ? r.json() : []).catch(() => []),
-]).then(([bruto, fichas]) => {
+  fetch('dados/alertas.json').then(r => r.ok ? r.json() : null).catch(() => null),
+]).then(([bruto, fichas, alertas]) => {
   montar(bruto, fichas);
+  montarAlertas(alertas);
   const gerado = Date.parse(bruto.meta.gerado);
   $('#estado-texto').textContent = !bruto.hosts.length ? 'Base aguardando a primeira coleta' : gerado ? `Base atualizada ${new Date(gerado).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: FUSO })} (Brasília)` : 'Base ainda sem coleta';
   panorama();

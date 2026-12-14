@@ -24,6 +24,7 @@
       <a href="#panorama"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zm10 8h8V11h-8zM3 21h8v-6H3zm10-18v6h8V3z"/></svg>Panorama</a>
       <a href="#cacada"><svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2m0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7"/></svg>Caçada</a>
       <a href="#indicadores"><svg viewBox="0 0 24 24"><path d="M4 5h16v2H4zm0 6h16v2H4zm0 6h10v2H4z"/></svg>Indicadores</a>
+      <a href="#alertas"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5zm-1 5h2v6h-2zm0 8h2v2h-2z"/></svg>Alertas oficiais</a>
       <a href="#agentes"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 1 5 5v1h1a3 3 0 0 1 0 6h-1v1a5 5 0 0 1-10 0v-1H6a3 3 0 0 1 0-6h1V7a5 5 0 0 1 5-5m-2.5 8a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3"/></svg>Agentes</a>
       <a href="#exportar"><svg viewBox="0 0 24 24"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg>Exportar</a>
       <a href="#relatar"><svg viewBox="0 0 24 24"><path d="M5 3h2v18H5zm4 1h10l-2 4 2 4H9z"/></svg>Relatar</a>
@@ -117,6 +118,14 @@
       <div class="painel sem-respiro">
         <div class="scroll"><table class="fila" id="tabela"><thead><tr><th>Indicador</th><th>Agente</th><th>Local</th><th>Provedor</th><th>Score</th><th>Visto</th></tr></thead><tbody></tbody></table></div>
         <div class="paginas" id="paginas"></div>
+      </div>
+    </section>
+
+    <section class="vista" data-vista="alertas" hidden>
+      <p class="intro">IPs de origem de ataque citados em alertas oficiais de governo sobre agentes de IA ofensivos. Ficam à parte da base: não são painéis conferidos pela Panthera IA, e cada alerta sai da lista quando vence o prazo. O próprio órgão recomenda conferir antes de bloquear, porque esses endereços podem voltar a ter dono legítimo.</p>
+      <div class="cartoes" id="al-cartoes"></div>
+      <div class="painel sem-respiro mt16">
+        <div class="scroll"><table class="fila" id="tabela-alertas"><thead><tr><th>IP</th><th>Alerta</th><th>Local</th><th>Provedor</th><th>Na base</th></tr></thead><tbody></tbody></table></div>
       </div>
     </section>
 

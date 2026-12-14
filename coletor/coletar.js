@@ -17,6 +17,8 @@ const ARQ_ASSINATURAS = caminho.join(__dirname, 'assinaturas.json');
 const ARQ_HOSTS = caminho.join(RAIZ, 'dados', 'hosts.json');
 const ARQ_AGENTES = caminho.join(RAIZ, 'dados', 'agentes.json');
 const ARQ_RELATOS = caminho.join(__dirname, 'relatos.txt');
+const ARQ_ALERTAS = caminho.join(__dirname, 'alertas.json');
+const ARQ_ALERTAS_SAIDA = caminho.join(RAIZ, 'dados', 'alertas.json');
 const CAMPOS = ['ip', 'dominio', 'agentes', 'conf', 'score', 'portas', 'pais', 'cidade', 'lat', 'lon', 'asn', 'provedor', 'primeiro', 'ultimo', 'fontes', 'sinais', 'tags', 'abuso', 'dias', 'abertas', 'nomes'];
 const DIAS_PARA_SAIR = 30;
 const MIN_SINAIS_PROVAVEL = 2;
@@ -112,6 +114,25 @@ async function buscarInternetDb(hosts) {
   }
 }
 
+// Alertas oficiais (coletor/alertas.json): só os que ainda estão no prazo, só IPs públicos e fora do nunca-listar.
+function lerAlertas(hoje) {
+  const lista = [];
+  const porIp = new Map();
+  const orgaos = new Set();
+  for (const a of lerJson(ARQ_ALERTAS, { alertas: [] }).alertas || []) {
+    if (!a.orgao || !/^[A-Za-z0-9 -]{2,20}$/.test(a.orgao)) continue;
+    orgaos.add(a.orgao);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(a.data || '')) continue;
+    const expira = new Date(Date.parse(a.data) + (Number(a.dias_validade) || 90) * DIA).toISOString().slice(0, 10);
+    if (expira < hoje) continue;
+    const ips = [...new Set((a.ips || []).map(String).map(s => s.trim()))].filter(ip => enderecoPublico(ip) && !NUNCA_LISTAR.has(ip));
+    const item = { id: limpar(a.id, 40), orgao: a.orgao, titulo: limpar(a.titulo, 200), data: a.data, url: /^https:\/\/[^\s"<>]+$/.test(a.url || '') ? a.url : '', agentes: (a.agentes || []).map(x => limpar(x, 60)), papel: limpar(a.papel || 'origem de ataque', 60), expira, ips };
+    lista.push(item);
+    for (const ip of ips) porIp.set(ip, [...(porIp.get(ip) || []), item]);
+  }
+  return { lista, porIp, orgaos };
+}
+
 async function emLotes(itens, n, tarefa) {
   let k = 0;
   await Promise.all(Array.from({ length: n }, async () => { while (k < itens.length) await tarefa(itens[k++]); }));
@@ -190,6 +211,9 @@ async function principal() {
   // 3b. portas abertas e nomes de host (InternetDB)
   await buscarInternetDb([...base.values()].filter(h => h.ultimo === hoje).slice(0, 300));
 
+  // 3c. alertas oficiais em vigor (lista à parte, não entram como host confirmado)
+  const alertas = lerAlertas(hoje);
+
   // 4. localização, score e limpeza
   const anteriores = new Set(carregarBase().keys());
   const saida = [];
@@ -204,6 +228,9 @@ async function principal() {
     h.score = calcularScore(h, confianca);
     h.conf = h.score >= 50 ? 'c' : 'p';
     h.ativo = (Date.parse(hoje) - Date.parse(h.ultimo)) / DIA < 7;
+    // etiqueta do órgão quando o IP também está num alerta oficial em vigor (e só enquanto estiver)
+    h.tags = (h.tags || []).filter(t => !alertas.orgaos.has(t));
+    for (const o of alertas.porIp.get(h.ip) || []) if (!h.tags.includes(o.orgao)) h.tags.push(o.orgao);
     final.push(h);
     saida.push(CAMPOS.map(c => {
       const v = h[c];
@@ -220,6 +247,22 @@ async function principal() {
   fs.writeFileSync(ARQ_HOSTS, JSON.stringify({ meta: { gerado, total: saida.length, versao: 1, mudancas }, campos: CAMPOS, hosts: saida }));
   gerarFeeds(final.sort((a, b) => b.ultimo.localeCompare(a.ultimo) || b.score - a.score), gerado);
   console.log(`desde a coleta anterior: ${mudancas.novos} novos, ${mudancas.sairam} saíram`);
+
+  // 4b. lista de alertas oficiais, com localização, e feed próprio
+  const naBase = new Set(final.map(h => h.ip));
+  const ipsAlerta = [...alertas.porIp.keys()].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  const linhasAlerta = ipsAlerta.map(ip => {
+    const g = geo(ip);
+    return [ip, alertas.porIp.get(ip).map(a => a.id).join('|'), g.pais || '', limpar(g.cidade || ''), g.asn || 0, limpar(g.provedor || ''), naBase.has(ip) ? 1 : 0];
+  });
+  fs.writeFileSync(ARQ_ALERTAS_SAIDA, JSON.stringify({
+    meta: { gerado, total: linhasAlerta.length, versao: 1 },
+    alertas: alertas.lista.map(a => ({ id: a.id, orgao: a.orgao, titulo: a.titulo, data: a.data, url: a.url, agentes: a.agentes, papel: a.papel, expira: a.expira, total: a.ips.length })),
+    campos: ['ip', 'alertas', 'pais', 'cidade', 'asn', 'provedor', 'na_base'],
+    ips: linhasAlerta,
+  }));
+  fs.writeFileSync(caminho.join(RAIZ, 'dados', 'feeds', 'ips-alertas-oficiais.txt'), ipsAlerta.join('\n') + (ipsAlerta.length ? '\n' : ''));
+  console.log(`alertas oficiais em vigor: ${alertas.lista.length}, com ${ipsAlerta.length} IPs`);
 
   // 5. ficha pública dos agentes (sem as consultas)
   const fichas = lerJson(ARQ_ASSINATURAS, []).map(a => ({ nome: a.nome, slug: a.slug, papel: a.papel, descricao: a.descricao, repo: a.repo, portas: a.portas }));

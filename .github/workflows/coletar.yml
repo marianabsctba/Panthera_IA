@@ -84,7 +84,7 @@ jobs:
           git config user.email "62853909+marianabsctba@users.noreply.github.com"
           fora=$(git status --porcelain | grep -v ' dados/' || true)
           if [ -n "$fora" ]; then echo "arquivo fora de dados/ mudou, nada publicado:"; echo "$fora"; exit 1; fi
-          git add dados/hosts.json dados/agentes.json dados/feeds
+          git add dados/hosts.json dados/agentes.json dados/alertas.json dados/feeds
           git diff --cached --quiet && { echo "sem mudanças"; exit 0; }
           git commit -m "chore(dados): atualiza a base de hosts"
           git push
