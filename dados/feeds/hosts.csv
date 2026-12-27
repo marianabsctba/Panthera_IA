@@ -7,7 +7,6 @@ ip,dominio,agente,confianca,score,portas,pais,cidade,asn,provedor,primeiro,ultim
 31.42.188.139,,ScopeWeaver,confirmado,85,8787,NL,Amsterdam,50673,Serverius Holding B.V.,2026-12-17,2026-12-27
 203.205.6.175,,ScopeWeaver,confirmado,85,3000,VN,Hanoi,45903,CMC Telecom Infrastructure Company,2026-12-17,2026-12-27
 207.254.31.62,,ScopeWeaver,confirmado,85,8787,IE,Dublin,30377,"MacStadium, Inc.",2026-12-18,2026-12-27
-150.40.117.48,,ScopeWeaver,confirmado,85,8787,HU,Nyíregyháza,215659,Aokigahara SRL,2026-12-18,2026-12-27
 146.56.172.0,,AntiFox,confirmado,85,443,KR,Yangcheondong,31898,Oracle Corporation,2026-12-13,2026-12-27
 176.65.132.187,,ScopeWeaver,confirmado,85,8443,NL,Amsterdam,197170,TechTies Inc.,2026-12-13,2026-12-27
 217.76.54.42,bb.o4.rs,ScopeWeaver,confirmado,85,443,DE,Frankfurt am Main,51167,Contabo GmbH,2026-12-13,2026-12-27
@@ -53,6 +52,10 @@ ip,dominio,agente,confianca,score,portas,pais,cidade,asn,provedor,primeiro,ultim
 91.224.92.16,xx.xiaoxiaocby.com,CyberStrikeAI,confirmado,78,443,LT,Vilnius,209605,UAB Host Baltic,2026-12-23,2026-12-27
 152.67.137.108,monitor.edwintuan.com,Cairn,confirmado,78,80,GB,Slough,31898,Oracle Corporation,2026-12-25,2026-12-27
 202.61.130.253,,Cairn,confirmado,78,8000,JP,Chiyoda City,152194,CTG Server Limited,2026-12-27,2026-12-27
+134.122.155.145,x7x8w.gayet7.com,CyberStrikeAI,confirmado,78,443,JP,Chiyoda City,152194,CTG Server Limited,2026-12-13,2026-12-27
+134.122.155.166,,CyberStrikeAI,confirmado,78,443,JP,Chiyoda City,152194,CTG Server Limited,2026-12-16,2026-12-27
+134.122.155.170,,CyberStrikeAI,confirmado,78,443,JP,Chiyoda City,152194,CTG Server Limited,2026-12-16,2026-12-27
+45.221.118.136,,CyberStrikeAI,confirmado,78,443|8080,TW,Daan,55933,Cloudie Limited,2026-12-16,2026-12-27
 3.74.140.72,artex.bojemoi.me,ARTEX,confirmado,76,443,DE,Frankfurt am Main,16509,"Amazon.com, Inc.",2026-12-13,2026-12-27
 82.64.4.131,dl.pdnx.fr,ARTEX,confirmado,76,443,FR,Paris,12322,Free SAS,2026-12-13,2026-12-27
 161.114.112.166,,ARTEX,confirmado,76,8787,US,Los Angeles,206300,YUNYOO LTD,2026-12-14,2026-12-27
@@ -89,8 +92,6 @@ ip,dominio,agente,confianca,score,portas,pais,cidade,asn,provedor,primeiro,ultim
 213.177.179.175,,ARTEX,confirmado,76,8787,NL,Eygelshoven,208137,Feo Prest SRL,2026-12-24,2026-12-27
 92.118.234.247,,ARTEX,confirmado,76,8090,SE,Stockholm,212171,Local NCC Ltd.,2026-12-24,2026-12-27
 193.112.176.210,,ARTEX,confirmado,76,1194,CN,Guangzhou,45090,Shenzhen Tencent Computer Systems Company Limited,2026-12-24,2026-12-27
-45.115.26.23,,ARTEX,confirmado,76,8080,NL,Eygelshoven,199457,SolidCore Hosting LTD,2026-12-24,2026-12-27
-62.60.226.185,,ARTEX,confirmado,76,443,DE,Frankfurt am Main,214351,FEMO IT SOLUTIONS LIMITED,2026-12-13,2026-12-27
 74.89.103.35,,ARTEX,confirmado,76,8789,US,Riverhead (North Fork),6128,Cablevision Systems Corp.,2026-12-17,2026-12-27
 5.199.164.76,,ARTEX,confirmado,76,8787,SG,Singapore,216444,UAB Cherry Servers,2026-12-16,2026-12-27
 185.125.50.112,,ARTEX,confirmado,76,8787,DE,Frankfurt am Main,215730,H2NEXUS CLOUD SERVICES - FZCO,2026-12-13,2026-12-27
@@ -113,7 +114,6 @@ ip,dominio,agente,confianca,score,portas,pais,cidade,asn,provedor,primeiro,ultim
 179.43.140.215,,ARTEX,confirmado,76,443,CH,Zurich,51852,Private Layer INC,2026-12-17,2026-12-27
 161.153.110.200,,ARTEX,confirmado,76,443,US,Phoenix,31898,Oracle Corporation,2026-12-17,2026-12-27
 153.79.251.234,,ARTEX,confirmado,76,443,US,Chicago,22612,"Namecheap, Inc.",2026-12-17,2026-12-27
-136.176.65.227,,ARTEX,confirmado,76,8787,US,Miami,63023,GTHost,2026-12-17,2026-12-27
 169.58.233.233,,ARTEX,confirmado,76,80,GB,London,51167,Contabo GmbH,2026-12-17,2026-12-27
 137.184.148.159,,ARTEX,confirmado,76,8787,US,North Bergen,14061,"DigitalOcean, LLC",2026-12-18,2026-12-27
 169.58.9.174,,ARTEX,confirmado,76,8790,GB,London,51167,Contabo GmbH,2026-12-18,2026-12-27
@@ -127,12 +127,13 @@ ip,dominio,agente,confianca,score,portas,pais,cidade,asn,provedor,primeiro,ultim
 162.19.113.17,mon.id.lv,ARTEX,confirmado,76,443,FR,Gravelines,16276,OVH SAS,2026-12-25,2026-12-27
 168.107.71.189,,ARTEX,confirmado,76,8787,SG,Singapore (Loyang),31898,Oracle Corporation,2026-12-25,2026-12-27
 104.207.73.249,getdeployer.fun,ARTEX,confirmado,76,443|8787,US,Chicago,22612,"Namecheap, Inc.",2026-12-13,2026-12-27
-213.199.51.191,,ARTEX,confirmado,76,7474,DE,Frankfurt am Main,51167,Contabo GmbH,2026-12-14,2026-12-27
+161.97.88.30,luno.com.zsdsh.xyz,ARTEX,confirmado,76,443,DE,Frankfurt am Main,51167,Contabo GmbH,2026-12-27,2026-12-27
+185.242.3.143,,ARTEX,confirmado,76,443,DE,Frankfurt am Main,218063,RAIHAN-AS,2026-12-27,2026-12-27
 202.61.140.53,,CyberStrikeAI,confirmado,74,443,SG,Singapore,152194,CTG Server Limited,2026-12-16,2026-12-27
 46.19.143.118,,ARTEX,confirmado,73,443,CH,Bern,51852,Private Layer INC,2026-12-18,2026-12-27
 194.238.24.233,,ARTEX,confirmado,73,10000,US,Chicago,40021,Contabo Inc.,2026-12-25,2026-12-27
 43.160.244.142,,ARTEX,confirmado,73,8080,SG,Singapore,132203,Shenzhen Tencent Computer Systems Company Limited,2026-12-14,2026-12-27
-65.49.236.227,,CyberStrikeAI,confirmado,71,8080,JP,Shibuya City,21887,Fiber Logic Inc.,2026-12-13,2026-12-27
+161.97.92.68,vmi3868209.contaboserver.net,PentAGI,confirmado,73,443,GB,London,51167,Contabo GmbH,2026-12-27,2026-12-27
 144.76.236.118,hermes.sama-odo.com,Hermes Agent,confirmado,69,443,DE,Falkenstein,24940,Hetzner Online GmbH,2026-12-13,2026-12-27
 49.128.181.220,hermes.sehatbersamagroup.com,Hermes Agent,confirmado,69,443|9119,ID,Yogyakarta,55666,PT Media Sarana Data,2026-12-14,2026-12-27
 2.27.60.36,,ARTEX,confirmado,69,8787,DE,Frankfurt am Main,210457,Kyonix Networks Limited,2026-12-14,2026-12-27
@@ -170,17 +171,16 @@ ip,dominio,agente,confianca,score,portas,pais,cidade,asn,provedor,primeiro,ultim
 5.39.13.25,,ARTEX,confirmado,69,8787,FR,Roubaix,16276,OVH SAS,2026-12-16,2026-12-27
 5.39.46.40,,ARTEX,confirmado,69,8787,FR,Paris,16276,OVH SAS,2026-12-16,2026-12-27
 129.150.41.229,,ARTEX,confirmado,69,8787,SG,Singapore (Loyang),31898,Oracle Corporation,2026-12-16,2026-12-27
-156.240.52.124,,ARTEX,confirmado,69,443,HK,Hong Kong,54801,Zillion Network Inc.,2026-12-16,2026-12-27
 195.201.5.200,,ARTEX,confirmado,69,443,DE,Nuremberg,24940,Hetzner Online GmbH,2026-12-17,2026-12-27
 217.76.59.204,,ARTEX,confirmado,69,80,DE,Frankfurt am Main,51167,Contabo GmbH,2026-12-17,2026-12-27
-156.240.52.133,,ARTEX,confirmado,69,443,HK,Hong Kong,54801,Zillion Network Inc.,2026-12-18,2026-12-27
-151.243.18.14,,ARTEX,confirmado,69,8787,US,Washington,207043,DEDIK SERVICES LIMITED,2026-12-22,2026-12-27
-129.146.76.181,hermes.linqingyun.org,Hermes Agent,confirmado,69,443|9119,US,Phoenix,31898,Oracle Corporation,2026-12-27,2026-12-27
 34.4.226.58,hermes.luckhermes.cloud,Hermes Agent,confirmado,69,443|9119,US,Mountain View,43515,Google Ireland Limited,2026-12-27,2026-12-27
+116.203.70.67,hermes.pogorelyi.com,Hermes Agent,confirmado,69,443,DE,Nuremberg,24940,Hetzner Online GmbH,2026-12-27,2026-12-27
+155.212.144.173,itluyekuding.beget.app,Hermes Agent,confirmado,69,443,RU,Moscow,198610,Beget LLC,2026-12-27,2026-12-27
 45.115.217.5,okimono-staging.ktm.yetiappcloud.com,Xalgorix,confirmado,68,11015,NP,Kathmandu (Thapathali),18222,Data Hub Pvt. Ltd.,2026-12-14,2026-12-27
 104.233.217.155,,DeepAudit,confirmado,68,3000,US,San Jose,54600,PEG TECH INC,2026-12-14,2026-12-27
 103.88.49.61,,DeepAudit,confirmado,68,3000,MM,Yangon,136442,"Ocean Wave Communication Co., Ltd",2026-12-22,2026-12-27
 178.254.25.153,ssh-ca.lmtzgr.de,Agent Zero,confirmado,67,443,DE,Berlin (Bezirk Mitte),42730,EVANZO e-commerce GmbH,2026-12-26,2026-12-27
+101.96.200.5,,CyberStrikeAI,confirmado,67,8081,CN,Haidian (Haidian Qu),137718,"Beijing Volcano Engine Technology Co., Ltd.",2026-12-27,2026-12-27
 169.58.50.19,hermes.fashiongroup.online,Hermes Agent,confirmado,65,443|9119,GB,London,51167,Contabo GmbH,2026-12-20,2026-12-27
 51.170.57.72,hermes.raincity.es,Hermes Agent,confirmado,65,443|9119,ES,Madrid,31898,Oracle Corporation,2026-12-14,2026-12-27
 161.33.39.110,djk-hermes.duckdns.org,Hermes Agent,confirmado,65,443|9119,JP,Minoh (Saitoaokita),31898,Oracle Corporation,2026-12-16,2026-12-27
@@ -215,14 +215,22 @@ ip,dominio,agente,confianca,score,portas,pais,cidade,asn,provedor,primeiro,ultim
 46.167.43.52,hermes.lan.embernet.de,Hermes Agent,confirmado,65,443,DE,Bad Salzuflen,209040,SeWiKom GmbH,2026-12-26,2026-12-27
 111.229.116.170,hermes-webui.alayedong.cn,Hermes Agent,confirmado,65,443|9119,CN,Shanghai,45090,Shenzhen Tencent Computer Systems Company Limited,2026-12-26,2026-12-27
 5.201.165.200,hermes.hoorab.ir,Hermes Agent,confirmado,65,443|9119,IR,Tehran,50810,Mobin Net Communication Company (Private Joint Stock),2026-12-26,2026-12-27
+72.61.198.148,hermes.kairnrh.cloud,Hermes Agent,confirmado,65,443,FR,Paris,47583,Hostinger International Limited,2026-12-27,2026-12-27
 161.118.212.121,,Z3r0,confirmado,64,8000,SG,Singapore (Loyang),31898,Oracle Corporation,2026-12-15,2026-12-27
+150.40.117.48,,ScopeWeaver,confirmado,60,8787,HU,Nyíregyháza,215659,Aokigahara SRL,2026-12-18,2026-12-27
+45.115.26.23,,ARTEX,confirmado,60,8080,NL,Eygelshoven,199457,SolidCore Hosting LTD,2026-12-24,2026-12-27
+62.60.226.185,,ARTEX,confirmado,60,443,DE,Frankfurt am Main,214351,FEMO IT SOLUTIONS LIMITED,2026-12-13,2026-12-27
+136.176.65.227,,ARTEX,confirmado,60,8787,US,Miami,63023,GTHost,2026-12-17,2026-12-27
+213.199.51.191,,ARTEX,confirmado,60,7474,DE,Frankfurt am Main,51167,Contabo GmbH,2026-12-14,2026-12-27
+65.49.236.227,,CyberStrikeAI,confirmado,60,8080,JP,Shibuya City,21887,Fiber Logic Inc.,2026-12-13,2026-12-27
+156.240.52.124,,ARTEX,confirmado,60,443,HK,Hong Kong,54801,Zillion Network Inc.,2026-12-16,2026-12-27
+156.240.52.133,,ARTEX,confirmado,60,443,HK,Hong Kong,54801,Zillion Network Inc.,2026-12-18,2026-12-27
+151.243.18.14,,ARTEX,confirmado,60,8787,US,Washington,207043,DEDIK SERVICES LIMITED,2026-12-22,2026-12-27
 157.245.21.25,status.openmediabanners.shop,Antares,confirmado,58,443,DE,Frankfurt am Main,14061,"DigitalOcean, LLC",2026-12-13,2026-12-27
+129.146.76.181,hermes.linqingyun.org,Hermes Agent,confirmado,51,443|9119,US,Phoenix,31898,Oracle Corporation,2026-12-27,2026-12-27
 154.84.19.185,,ARTEX,provavel,25,443,US,Washington D.C.,209242,"Cloudflare London, LLC",2026-12-16,2026-12-27
 69.164.211.86,artex.novapowerhub.com.br,ARTEX,provavel,25,443,US,Hanover (Cedar Knolls),63949,"Akamai Technologies, Inc.",2026-12-23,2026-12-27
 98.158.30.244,,CyberStrikeAI,confirmado,59,8080,US,Rancho Cucamonga,8796,FASTNET DATA INC,2026-12-24,2026-12-26
-134.122.155.145,x7x8w.gayet7.com,CyberStrikeAI,confirmado,59,443,JP,Chiyoda City,152194,CTG Server Limited,2026-12-13,2026-12-26
-134.122.155.166,,CyberStrikeAI,confirmado,59,443,JP,Chiyoda City,152194,CTG Server Limited,2026-12-16,2026-12-26
-134.122.155.170,,CyberStrikeAI,confirmado,59,443,JP,Chiyoda City,152194,CTG Server Limited,2026-12-16,2026-12-26
 162.246.21.100,,ARTEX,confirmado,59,8787,US,Secaucus,19318,"Interserver, Inc",2026-12-17,2026-12-26
 43.134.66.218,,ARTEX,confirmado,59,80,SG,Singapore,132203,Shenzhen Tencent Computer Systems Company Limited,2026-12-17,2026-12-26
 8.221.137.226,argocd.sec.xiaolian.link,AntiFox,confirmado,58,443,JP,Shibuya City,45102,"Alibaba (US) Technology Co., Ltd.",2026-12-25,2026-12-25
@@ -230,11 +238,10 @@ ip,dominio,agente,confianca,score,portas,pais,cidade,asn,provedor,primeiro,ultim
 47.87.92.85,,AntiFox,confirmado,58,443,TH,Bangkok,45102,"Alibaba (US) Technology Co., Ltd.",2026-12-15,2026-12-25
 47.250.213.81,47-250-213-81.sslip.io,AntiFox,confirmado,58,443,MY,Kuala Lumpur,45102,"Alibaba (US) Technology Co., Ltd.",2026-12-25,2026-12-25
 202.95.9.223,fargocyberstrikeai.com,CyberStrikeAI,confirmado,58,443|8080,SG,Singapore,152194,CTG Server Limited,2026-12-13,2026-12-25
-45.221.118.136,,CyberStrikeAI,confirmado,58,443|8080,TW,Daan,55933,Cloudie Limited,2026-12-16,2026-12-25
 98.142.247.31,,ARTEX,confirmado,58,80,US,El Segundo,213186,Yanoor Islam Khan,2026-12-18,2026-12-25
 38.190.224.57,,ARTEX,confirmado,58,8787,HK,Tai Wo Hau,133199,SonderCloud Limited,2026-12-13,2026-12-25
 38.49.218.121,,ARTEX,confirmado,58,8787,CA,Montreal,26832,Rica Web Services,2026-12-17,2026-12-25
-163.61.30.237,hermes.korex.ovh,Hermes Agent,provavel,49,443|9119,IN,Navi Mumbai (Rabale),150623,HOSTDZIRE WEB SERVICES PRIVATE LIMITED,2026-12-18,2026-12-25
+163.61.30.237,hermes.korex.ovh,Hermes Agent,provavel,45,443|9119,IN,Navi Mumbai (Rabale),150623,HOSTDZIRE WEB SERVICES PRIVATE LIMITED,2026-12-18,2026-12-25
 8.211.117.30,8-211-117-30.sslip.io,AntiFox,confirmado,57,443,DE,Frankfurt am Main,45102,"Alibaba (US) Technology Co., Ltd.",2026-12-21,2026-12-24
 47.250.112.80,47-250-112-80.sslip.io,AntiFox,confirmado,57,443,MY,Kuala Lumpur,45102,"Alibaba (US) Technology Co., Ltd.",2026-12-24,2026-12-24
 208.113.209.69,vm2345.dreamhost.com,ARTEX,confirmado,57,443,US,Ashburn,26347,"New Dream Network, LLC",2026-12-13,2026-12-24
