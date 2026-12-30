@@ -8,7 +8,7 @@ const fs = require('fs');
 const caminho = require('path');
 const { buscarCandidatos, fontesConfiguradas } = require('./fontes');
 const { buscarAbertas } = require('./fontes-abertas');
-const { conferir, enderecoPublico } = require('./conferir');
+const { conferir, enderecoPublico, portaValida } = require('./conferir');
 const { abrirGeo } = require('./geo');
 const { gerarFeeds } = require('./feeds');
 
@@ -198,15 +198,19 @@ async function principal() {
 
   // agrupa por ip e agente, juntando as fontes que viram
   const grupos = new Map();
+  let portasInvalidas = 0;
   for (const c of candidatos) {
     if (!enderecoPublico(c.ip) || NUNCA_LISTAR.has(c.ip)) continue;
+    // Fontes externas podem retornar portas fora da faixa TCP; descarte só esse candidato.
+    if (c.porta != null && c.porta !== 0 && !portaValida(c.porta)) { portasInvalidas++; continue; }
     const k = c.ip + '|' + c.agente;
     const g = grupos.get(k) || { ip: c.ip, agente: c.agente, portas: new Set(), dominio: '', fontes: new Set() };
-    if (c.porta) g.portas.add(c.porta);
+    if (portaValida(c.porta)) g.portas.add(c.porta);
     if (c.dominio && !g.dominio) g.dominio = c.dominio;
     if (c.fonte !== 'base') g.fontes.add(c.fonte);
     grupos.set(k, g);
   }
+  if (portasInvalidas) console.warn(`${portasInvalidas} candidatos ignorados por porta inválida`);
   console.log(`${grupos.size} candidatos para conferir`);
 
   // 2. conferência

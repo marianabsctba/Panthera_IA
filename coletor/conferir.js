@@ -19,7 +19,12 @@ function enderecoPublico(ip) {
   return false;
 }
 
+function portaValida(porta) {
+  return Number.isInteger(porta) && porta >= 1 && porta <= 65535;
+}
+
 function pedir(protocolo, ip, porta, caminho) {
+  if (!portaValida(porta)) return Promise.resolve(null);
   return new Promise(resolver => {
     const modulo = protocolo === 'https' ? https : http;
     const req = modulo.request({
@@ -62,7 +67,9 @@ function hashFavicon(buf) {
 async function conferir(candidato, assinatura) {
   const { ip, porta } = candidato;
   if (!enderecoPublico(ip)) return { ok: false, motivo: 'endereço não público' };
-  const portas = [...new Set([porta, ...(assinatura.portas || [])].filter(Boolean))].slice(0, 3);
+  // Uma porta ausente (0) permite as portas da assinatura; uma porta inválida não é sondada.
+  if (porta != null && porta !== 0 && !portaValida(porta)) return { ok: false, motivo: 'porta inválida' };
+  const portas = [...new Set([porta, ...(assinatura.portas || [])].filter(portaValida))].slice(0, 3);
   const conf = assinatura.confirmacao || {};
   for (const p of portas) {
     for (const protocolo of assinatura.tls_autoassinado || p === 443 || p === 8443 ? ['https', 'http'] : ['http', 'https']) {
@@ -95,4 +102,4 @@ async function conferir(candidato, assinatura) {
   return { ok: false, motivo: 'não respondeu como o painel' };
 }
 
-module.exports = { conferir, enderecoPublico, mmh3, hashFavicon };
+module.exports = { conferir, enderecoPublico, portaValida, mmh3, hashFavicon };
